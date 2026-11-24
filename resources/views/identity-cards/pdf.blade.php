@@ -1,10 +1,28 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 
 <head>
     <meta charset="UTF-8">
-
     <style>
+        @font-face {
+            font-family: 'CardArabic';
+            src: url("{{ str_replace('\\', '/', public_path('fonts/tahoma.ttf')) }}") format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'CardArabic';
+            src: url("{{ str_replace('\\', '/', public_path('fonts/tahomabd.ttf')) }}") format('truetype');
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        body {
+            font-family: 'CardArabic', sans-serif;
+            color: #1f2937;
+            text-align: right;
+        }
         @page {
             size: A4 portrait;
             margin: 8mm;
@@ -20,21 +38,24 @@
             height: 281mm;
             margin: 0;
             padding: 0;
-            direction: rtl;
+            direction: ltr;
         }
 
         body {
-            font-family: 'DejaVu Sans', sans-serif;
-            color: #222;
+            font-family: 'CardArabic', sans-serif;
+            color: #1f2937;
             text-align: right;
+        }
+
+        table {
+            direction: ltr;
+            border-collapse: collapse;
         }
 
         .page-layout {
             width: 100%;
             height: 281mm;
-            border-collapse: collapse;
             table-layout: fixed;
-            direction: rtl;
             page-break-inside: avoid;
             page-break-after: avoid;
         }
@@ -43,326 +64,369 @@
             height: 140.5mm;
             vertical-align: middle;
             text-align: center;
-            direction: rtl;
             page-break-inside: avoid;
         }
 
         .card {
-            width: 135mm;
-            height: 85mm;
+            width: 106mm;
+            height: auto;
             margin: 0 auto;
             overflow: hidden;
-            border: 1px solid #b0b0b0;
+            border: 1px solid #cbd5e1;
             border-radius: 3mm;
-            background: #f4f6f8;
+            background: #f2f5f7;
             position: relative;
-            direction: rtl;
+            text-align: right;
             page-break-inside: avoid;
         }
 
-        /* ==================== الوجه الأمامي ==================== */
         .front {
-            padding: 3mm 4mm 2mm;
+            padding: 2.5mm 3.5mm;
+        }
+
+        .card-watermark {
+            position: absolute;
+            top: 15mm;
+            left: 36mm;
+            width: 34mm;
+            height: auto;
+            opacity: 0.08;
+            z-index: 0;
+        }
+
+        .front-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .front-photo-fixed {
+            position: absolute;
+            top: 2.5mm;
+            left: 3.5mm;
+            z-index: 3;
+        }
+
+        .photo-box {
+            width: 19.5mm;
+            height: 24mm;
+            object-fit: cover;
+            border-radius: 1mm;
+            display: block;
+        }
+
+        .photo-placeholder {
+            width: 19.5mm;
+            height: 24mm;
+            border: 1px dashed #94a3b8;
+            border-radius: 1mm;
+            text-align: center;
+            line-height: 24mm;
+            color: #64748b;
+            font-size: 7.5px;
+            background: #e2e8f0;
         }
 
         .front-header {
             width: 100%;
-            height: 24mm;
-            border-collapse: collapse;
-            direction: rtl;
+            height: 15mm;
         }
 
-        .front-heading-cell {
-            width: 45%;
-            text-align: right;
-            vertical-align: top;
+        .front-photo-spacer {
+            width: 21%;
         }
 
         .front-logo-cell {
-            width: 25%;
+            width: 28%;
             text-align: center;
             vertical-align: top;
         }
 
-        .front-photo-cell {
-            width: 30%;
-            text-align: left;
+        .front-heading-cell {
+            width: 51%;
+            text-align: center;
             vertical-align: top;
         }
 
-        .government-name {
-            font-size: 9px;
+        .gov-line-1 {
+            font-size: 10.2px;
             font-weight: bold;
-            line-height: 1.6;
-            color: #222;
+            line-height: 1.15;
+            color: #1f2937;
+        }
+
+        .gov-line-2 {
+            font-size: 9.8px;
+            font-weight: bold;
+            line-height: 1.15;
+            color: #1f2937;
+        }
+
+        .gov-line-3 {
+            font-size: 8px;
+            font-weight: bold;
+            line-height: 1.15;
+            color: #1f2937;
+            white-space: nowrap;
+        }
+
+        .front-logo {
+            width: 26mm;
+            height: 14mm;
         }
 
         .card-title {
             text-align: center;
-            font-size: 12px;
+            padding-left: 15mm;
+            font-size: 13px;
             font-weight: bold;
-            color: #20406e;
-            margin-top: 2mm;
-            margin-right: 15mm;
-        }
-
-        .front-logo {
-            width: 18mm;
-            height: 18mm;
-            object-fit: contain;
-        }
-
-        .photo-box {
-            width: 18mm;
-            height: 22mm;
-            object-fit: cover;
-            border: 1px solid #999;
-            border-radius: 1mm;
-        }
-
-        .photo-placeholder {
-            width: 18mm;
-            height: 22mm;
-            border: 1px dashed #999;
-            text-align: center;
-            line-height: 22mm;
-            color: #777;
-            font-size: 6px;
-            background: #eaeaea;
+            line-height: 1.1;
+            color: #36506e;
+            margin: 0.5mm 0 1mm;
         }
 
         .front-info {
             width: 100%;
-            border-collapse: collapse;
-            margin-top: 2mm;
         }
 
         .front-info td {
-            padding: 1mm 0;
+            padding: 0.4mm 0;
+            line-height: 1.15;
             vertical-align: middle;
         }
 
-        .national-id-row {
-            text-align: center;
-            margin-bottom: 2mm;
+        .info-value-cell {
+            width: 68%;
+            text-align: right;
+            padding-right: 2.5mm;
         }
 
-        .national-label {
-            font-size: 9px;
+        .info-label-cell {
+            width: 32%;
+            text-align: right;
+            font-size: 9.2px;
             font-weight: bold;
-            color: #333;
-            margin-left: 5px;
+            color: #2c3e50;
+            white-space: nowrap;
         }
 
         .national-number {
             font-size: 16px;
             font-weight: bold;
             letter-spacing: 1px;
-            color: #20406e;
-            direction: ltr;
+            line-height: 1.05;
+            color: #36506e;
             display: inline-block;
         }
 
         .full-name {
             text-align: center;
-            font-size: 11px;
+            font-size: 12.5px;
             font-weight: bold;
-            color: #111;
+            line-height: 1.15;
+            color: #111827;
+            padding: 0.6mm 0 !important;
         }
 
-        /* تنسيق سطر الميلاد */
-        .birth-row {
-            text-align: center;
-            font-size: 9px;
+        .birth-value {
+            font-size: 9.5px;
             font-weight: bold;
-            color: #333;
+            line-height: 1.15;
+            color: #1f2937;
         }
 
         .date-ltr {
-            direction: ltr;
-            unicode-bidi: embed;
             display: inline-block;
+        }
+
+        .front-footer-wrapper {
+            position: relative;
+            z-index: 2;
+            margin-top: 1.8mm;
         }
 
         .front-footer {
             width: 100%;
-            border-collapse: collapse;
-            margin-top: 2mm;
-            position: absolute;
-            bottom: 2mm;
-            left: 0;
-            padding: 0 4mm;
         }
 
         .front-footer td {
+            padding: 0;
             vertical-align: bottom;
-        }
-
-        .blood-type-cell {
-            width: 25%;
-            text-align: right;
-            font-size: 9px;
-            font-weight: bold;
-        }
-
-        .blood-value {
-            color: #b23b3b;
-            font-size: 12px;
-            margin-right: 5px;
-        }
-
-        .front-barcode-cell {
-            width: 50%;
-            text-align: center;
-            direction: ltr;
-        }
-
-        .front-barcode-cell img {
-            width: 60mm;
-            height: 8mm;
+            line-height: 1;
         }
 
         .serial-cell {
-            width: 25%;
+            width: 20%;
             text-align: left;
-            font-size: 11px;
+            vertical-align: middle !important;
+            padding-left: 1.5mm !important;
+            font-size: 10.5px;
             font-weight: bold;
-            direction: ltr;
+            color: #2c3e50;
         }
 
-        /* ==================== الوجه الخلفي ==================== */
+        .front-barcode-cell {
+            width: 56%;
+            text-align: center;
+        }
+
+        .front-barcode-cell img {
+            width: 53mm;
+            height: 12.5mm;
+            object-fit: fill;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .blood-type-cell {
+            width: 24%;
+            text-align: center;
+            vertical-align: middle !important;
+        }
+
+        .blood-label {
+            font-size: 8.8px;
+            font-weight: bold;
+            line-height: 1.15;
+            color: #2c3e50;
+            margin-bottom: 0.5mm;
+        }
+
+        .blood-value {
+            color: #b84050;
+            font-size: 11.5px;
+            font-weight: bold;
+            line-height: 1;
+            display: inline-block;
+        }
+
         .back {
-            padding: 4mm 4mm 2mm;
+            padding: 2.5mm 3.5mm;
         }
 
         .back-top {
             width: 100%;
-            height: 25mm;
-            border-collapse: collapse;
-            direction: rtl;
-        }
-
-        .back-info-cell {
-            width: 65%;
-            vertical-align: top;
+            height: 15.5mm;
         }
 
         .back-logo-cell {
-            width: 35%;
+            width: 32%;
             text-align: left;
             vertical-align: top;
         }
 
+        .back-info-cell {
+            width: 68%;
+            vertical-align: top;
+        }
+
         .back-logo {
-            width: 25mm;
-            height: 22mm;
-            object-fit: contain;
-            opacity: 0.7;
-            filter: sepia(1) hue-rotate(340deg) saturate(0.5) brightness(0.6);
+            width: 28mm;
+            height: 15mm;
+            opacity: 0.65;
         }
 
         .dates-table {
             width: 100%;
-            border-collapse: collapse;
-            direction: rtl;
         }
 
         .dates-table td {
-            padding: 1mm 0;
+            padding: 0.4mm 0;
+            line-height: 1.15;
             vertical-align: middle;
         }
 
-        .back-label {
-            width: 35%;
+        .back-value {
+            width: 64%;
             text-align: right;
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: bold;
-            color: #222;
+            color: #0f172a;
+            padding-right: 2.5mm;
         }
 
-        /* تنسيق قيم التواريخ في الوجه الخلفي */
-        .back-value {
-            width: 65%;
-            text-align: left; /* محاذاة لليسار لتكون بجانب اللابل */
-            font-size: 11px;
+        .back-label {
+            width: 36%;
+            text-align: right;
+            font-size: 9.2px;
             font-weight: bold;
-            color: #222;
-            direction: ltr; /* إجبار الاتجاه من اليسار لليمين */
-            unicode-bidi: embed;
-            padding-left: 5mm; /* مسافة بسيطة لليسار */
+            color: #475569;
+            white-space: nowrap;
         }
 
         .instructions {
             width: 100%;
-            border-collapse: collapse;
-            margin-top: 2mm;
+            margin-top: 1mm;
+            padding: 0.5mm 0;
+            border-top: 1px solid #dce4ee;
+            border-bottom: 1px solid #dce4ee;
             text-align: center;
         }
 
         .instructions td {
-            font-size: 10px;
+            font-size: 8.5px;
             font-weight: bold;
-            line-height: 1.8;
-            color: #222;
+            line-height: 1.2;
+            padding: 0.25mm 0;
+            color: #334155;
             text-align: center;
         }
 
         .barcode-area {
             width: 100%;
-            height: 35mm;
             text-align: center;
-            vertical-align: middle;
-            margin-top: 1mm;
+            margin-top: 1.5mm;
         }
 
         .pdf417-image {
-            width: 115mm;
-            height: 28mm;
+            width: 96mm;
+            height: 20mm;
             object-fit: fill;
+            display: block;
+            margin: 0 auto;
         }
 
         .barcode-placeholder {
-            width: 115mm;
-            height: 25mm;
-            margin: auto;
-            border: 1px dashed #aaa;
+            width: 96mm;
+            height: 20mm;
+            margin: 0 auto;
+            border: 1px dashed #94a3b8;
             text-align: center;
-            line-height: 25mm;
-            color: #777;
-            font-size: 8px;
-            direction: rtl;
+            line-height: 20mm;
+            color: #64748b;
+            font-size: 8.5px;
+        }
+
+        .back-footer-wrapper {
+            margin-top: 1.2mm;
         }
 
         .back-footer {
             width: 100%;
-            border-collapse: collapse;
-            position: absolute;
-            bottom: 3mm;
-            left: 0;
-            padding: 0 4mm;
         }
 
         .back-footer td {
             width: 50%;
+            padding: 0;
             vertical-align: bottom;
+            line-height: 1;
         }
 
         .control-number {
             text-align: left;
-            font-size: 14px;
+            font-size: 11px;
             font-weight: bold;
-            direction: ltr;
-            color: #333;
+            color: #1f2937;
         }
 
         .reference-number {
             text-align: right;
-            font-size: 14px;
+            font-size: 11px;
             font-weight: bold;
-            direction: ltr;
-            color: #333;
+            color: #1f2937;
+            letter-spacing: 0.5px;
         }
     </style>
+    <title></title>
 </head>
 
 <body>
@@ -379,12 +443,23 @@
 
         $text = (string) $text;
 
-        // التأكد من وجود حروف عربية قبل معالجتها
         if (! preg_match('/[\x{0600}-\x{06FF}]/u', $text)) {
             return $text;
         }
 
         return $arabic->utf8Glyphs($text);
+    };
+
+    $formatDate = function (mixed $date): ?string {
+        if ($date instanceof \DateTimeInterface) {
+            return $date->format('Y/m/d');
+        }
+
+        if (filled($date)) {
+            return (string) $date;
+        }
+
+        return null;
     };
 
     $toDataUri = function (?string $path): ?string {
@@ -416,32 +491,52 @@
 
     $nationalId = $identityCard->national_id;
 
-    // --- معالجة تاريخ ومكان الميلاد ---
-    $birthPlace = $shapeArabic($citizen?->place_of_birth);
-    $birthDate = $citizen?->date_of_birth?->format('Y/m/d');
-    // -----------------------------------
+    $rawBirthPlace = $citizen?->place_of_birth
+        ?? $citizen?->birth_place
+        ?? $identityCard->place_of_birth
+        ?? $identityCard->birth_place
+        ?? null;
+
+    $birthPlace = filled($rawBirthPlace) ? $shapeArabic($rawBirthPlace) : null;
+
+    $birthDate = $formatDate(
+        $citizen?->date_of_birth
+            ?? $citizen?->birth_date
+            ?? $identityCard->date_of_birth
+            ?? $identityCard->birth_date
+            ?? null
+    );
 
     $bloodType = $citizen?->blood_type;
 
     $photoPath = $citizen?->photo
-        ? storage_path('app/private/' . $citizen->photo)
+        ? storage_path('app/public/' . $citizen->photo)
         : null;
 
-    $photoData = $toDataUri($photoPath);
+    $photoData = $toDataUri($photoPath)
+        ?? $toDataUri(public_path('images/default-citizen.png'));
 
-    $serialNumber = $identityCard->serial_number;
+    $serialNumber = '7/A';
 
-    $issuePlace = $shapeArabic($identityCard->issue_place);
-    $issueDate = $identityCard->issue_date?->format('Y/m/d');
-    $expiryDate = $identityCard->expiry_date?->format('Y/m/d');
+    $rawIssuePlace = $identityCard->branch?->name
+        ?? $identityCard->branch?->title
+        ?? null;
+
+    $issuePlace = filled($rawIssuePlace)
+        ? $shapeArabic($rawIssuePlace)
+        : (filled($authority ?? null) ? $authority : '-');
+
+    $issueDate = $formatDate($identityCard->issue_date);
+    $expiryDate = $formatDate($identityCard->expiry_date);
 
     $barcodeReference = $identityCard->barcode_reference;
+    $controlNumber = '645120';
 
-    $controlNumber = $identityCard->control_number;
+    $frontLogoPath = public_path('images/front-logo.png');
+    $backLogoPath = public_path('images/back-logo.png');
 
-    $logoPath = public_path('images/eagle-logo.png');
-
-    $logoData = $toDataUri($logoPath);
+    $frontLogoData = $toDataUri($frontLogoPath);
+    $backLogoData = $toDataUri($backLogoPath);
 
     $frontBarcodeData = filled($frontBarcode ?? null)
         ? 'data:image/png;base64,' . $frontBarcode
@@ -465,136 +560,150 @@
     $expiryDateLabel = $shapeArabic('تاريخ الانتهاء');
 
     $instruction1 = $shapeArabic('البطاقة وثيقة هامة يجب الحفاظ عليها');
-    $instruction2 = $shapeArabic('في حالة فقدان البطاقة او تلفها يجب إبلاغ أقرب مركز شرطة');
+    $instruction2 = $shapeArabic('في حالة فقدان البطاقة يجب إبلاغ أقرب مركز شرطة');
 
-    $barcodePlaceholder = $shapeArabic('لا يتوفر رمز الباركود');
+    $barcodePlaceholder = $shapeArabic('لا يتوفر رمز البار كود');
 @endphp
 
 <table class="page-layout">
 
-    <!-- ==================== البطاقة (الوجه الأمامي) ==================== -->
     <tr>
         <td class="page-half">
             <div class="card front">
 
-                <table class="front-header">
-                    <tr>
-                        <td class="front-heading-cell">
-                            <div class="government-name">
-                                {{ $repText }}<br>
-                                {{ $minText }}<br>
-                                {{ $authText }}
-                            </div>
-                        </td>
+                @if ($frontLogoData)
+                    <img src="{{ $frontLogoData }}" class="card-watermark" alt="">
+                @endif
 
-                        <td class="front-logo-cell">
-                            @if ($logoData)
-                                <img src="{{ $logoData }}" class="front-logo" alt="Logo">
-                            @endif
-                        </td>
-
-                        <td class="front-photo-cell">
-                            @if ($photoData)
-                                <img src="{{ $photoData }}" class="photo-box" alt="Photo">
-                            @else
-                                <div class="photo-placeholder">
-                                    {{ $photoPlaceholder }}
-                                </div>
-                            @endif
-                        </td>
-                    </tr>
-                </table>
-
-                <div class="card-title">
-                    {{ $cardTitle }}
+                <div class="front-photo-fixed">
+                    @if ($photoData)
+                        <img src="{{ $photoData }}" class="photo-box" alt="Photo">
+                    @else
+                        <div class="photo-placeholder">
+                            {{ $photoPlaceholder }}
+                        </div>
+                    @endif
                 </div>
 
-                <table class="front-info">
-                    <tr>
-                        <td class="national-id-row">
-                            <span class="national-number">{{ $nationalId ?: '-' }}</span>
-                            <span class="national-label">{{ $nationalIdLabel }}</span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="full-name">
-                            {{ $fullName }}
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="birth-row">
-                            <!-- عرض مكان الميلاد (عربي) ثم التاريخ (انجليزي) -->
-                            {{ $birthPlace }}
-                            @if($birthPlace && $birthDate) - @endif
-                            <span class="date-ltr" dir="ltr">{{ $birthDate }}</span>
-                        </td>
-                    </tr>
-                </table>
+                <div class="front-content">
+                    <table class="front-header">
+                        <tr>
+                            <td class="front-photo-spacer"></td>
 
-                <table class="front-footer">
-                    <tr>
-                        <td class="blood-type-cell">
-                            {{ $bloodLabel }} <span class="blood-value">{{ $bloodType ?: '-' }}</span>
-                        </td>
+                            <td class="front-logo-cell">
+                                @if ($frontLogoData)
+                                    <img src="{{ $frontLogoData }}" class="front-logo" alt="Logo">
+                                @endif
+                            </td>
 
-                        <td class="front-barcode-cell">
-                            @if ($frontBarcodeData)
-                                <img src="{{ $frontBarcodeData }}" alt="Barcode">
-                            @else
-                                {{ $nationalId ?: '-' }}
-                            @endif
-                        </td>
+                            <td class="front-heading-cell">
+                                <div class="gov-line-1">{{ $repText }}</div>
+                                <div class="gov-line-2">{{ $minText }}</div>
+                                <div class="gov-line-3">{{ $authText }}</div>
+                            </td>
+                        </tr>
+                    </table>
 
-                        <td class="serial-cell">
-                            {{ $serialNumber ?: '-' }}
-                        </td>
-                    </tr>
-                </table>
+                    <div class="card-title">
+                        {{ $cardTitle }}
+                    </div>
+
+                    <table class="front-info">
+                        <tr>
+                            <td class="info-value-cell">
+                                <span class="national-number">{{ $nationalId ?: '-' }}</span>
+                            </td>
+                            <td class="info-label-cell">{{ $nationalIdLabel }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" class="full-name">
+                                {{ $fullName }}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="info-value-cell birth-value">
+                                @if ($birthDate)
+                                    <span class="date-ltr">{{ $birthDate }}</span>
+                                @endif
+                                @if ($birthPlace && $birthDate)
+                                    -
+                                @endif
+                                @if ($birthPlace)
+                                    {{ $birthPlace }}
+                                @endif
+                                @if (! $birthPlace && ! $birthDate)
+                                    -
+                                @endif
+                            </td>
+                            <td class="info-label-cell">{{ $birthLabel }}</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="front-footer-wrapper">
+                    <table class="front-footer">
+                        <tr>
+                            <td class="serial-cell">
+                                {{ $serialNumber ?: '-' }}
+                            </td>
+
+                            <td class="front-barcode-cell">
+                                @if ($frontBarcodeData)
+                                    <img src="{{ $frontBarcodeData }}" alt="Barcode">
+                                @else
+                                    {{ $nationalId ?: '-' }}
+                                @endif
+                            </td>
+
+                            <td class="blood-type-cell">
+                                <div class="blood-label">{{ $bloodLabel }}</div>
+                                <div class="blood-value">{{ $bloodType ?: '-' }}</div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
 
             </div>
         </td>
     </tr>
 
-    <!-- ==================== البطاقة (الوجه الخلفي) ==================== -->
     <tr>
         <td class="page-half">
             <div class="card back">
 
                 <table class="back-top">
                     <tr>
+                        <td class="back-logo-cell">
+                            @if ($backLogoData)
+                                <img src="{{ $backLogoData }}" class="back-logo" alt="Logo">
+                            @endif
+                        </td>
+
                         <td class="back-info-cell">
                             <table class="dates-table">
                                 <tr>
-                                    <td class="back-label">{{ $issuePlaceLabel }}</td>
                                     <td class="back-value">{{ $issuePlace }}</td>
+                                    <td class="back-label">{{ $issuePlaceLabel }}</td>
                                 </tr>
                                 <tr>
+                                    <td class="back-value">{{ $issueDate ?: '-' }}</td>
                                     <td class="back-label">{{ $issueDateLabel }}</td>
-                                    <!-- إضافة dir="ltr" للتاريخ -->
-                                    <td class="back-value" dir="ltr">{{ $issueDate ?: '-' }}</td>
                                 </tr>
                                 <tr>
+                                    <td class="back-value">{{ $expiryDate ?: '-' }}</td>
                                     <td class="back-label">{{ $expiryDateLabel }}</td>
-                                    <!-- إضافة dir="ltr" للتاريخ -->
-                                    <td class="back-value" dir="ltr">{{ $expiryDate ?: '-' }}</td>
                                 </tr>
                             </table>
-                        </td>
-
-                        <td class="back-logo-cell">
-                            @if ($logoData)
-                                <img src="{{ $logoData }}" class="back-logo" alt="Logo">
-                            @endif
                         </td>
                     </tr>
                 </table>
 
                 <table class="instructions">
                     <tr>
-                        <td>- {{ $instruction1 }}</td>
+                        <td>{{ $instruction1 }} </td>
                     </tr>
                     <tr>
-                        <td>- {{ $instruction2 }}</td>
+                        <td>{{ $instruction2 }} </td>
                     </tr>
                 </table>
 
@@ -606,16 +715,18 @@
                     @endif
                 </div>
 
-                <table class="back-footer">
-                    <tr>
-                        <td class="reference-number">
-                            {{ $barcodeReference ?: '-' }}
-                        </td>
-                        <td class="control-number">
-                            {{ $controlNumber ?: '-' }}
-                        </td>
-                    </tr>
-                </table>
+                <div class="back-footer-wrapper">
+                    <table class="back-footer">
+                        <tr>
+                            <td class="control-number">
+                                {{ $controlNumber ?: '-' }}
+                            </td>
+                            <td class="reference-number">
+                                {{ $nationalId ?: ($barcodeReference ?: '-') }}
+                            </td>
+                        </tr>
+                    </table>
+                </div>
 
             </div>
         </td>

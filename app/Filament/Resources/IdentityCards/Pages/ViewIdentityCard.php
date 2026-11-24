@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\IdentityCards\Pages;
 
 use App\Filament\Resources\IdentityCards\IdentityCardResource;
+use App\Services\BarcodeService;
 use ArPHP\I18N\Arabic;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Filament\Actions\Action;
@@ -211,7 +212,7 @@ class ViewIdentityCard extends ViewRecord
                         return;
                     }
 
-                    $this->record->load('citizen');
+                    $this->record->load(['citizen', 'branch']);
 
                     $citizen = $this->record->citizen;
 
@@ -235,11 +236,19 @@ class ViewIdentityCard extends ViewRecord
                         default => 'غير محدد',
                     };
 
+                    $pdf417Barcode = app(BarcodeService::class)
+                        ->generateIdentityCardBarcode($this->record->id);
+
+                    $frontBarcode = app(BarcodeService::class)
+                        ->generateNationalIdBarcode((string) $this->record->national_id);
+
                     $pdf = Pdf::loadView(
                         'identity-cards.pdf',
                         [
                             'identityCard' => $this->record,
                             'citizen' => $citizen,
+                            'pdf417Barcode' => $pdf417Barcode,
+                            'frontBarcode' => $frontBarcode,
                             'fullName' => $this->arabicText($fullName),
                             'status' => $this->arabicText($status),
                             'authority' => $this->arabicText(
@@ -294,7 +303,11 @@ class ViewIdentityCard extends ViewRecord
                                 'رمز التحقق الإلكتروني'
                             ),
                         ]
-                    );
+                    )->setOptions([
+                        'isRemoteEnabled' => false,
+                        'isFontSubsettingEnabled' => false,
+                        'chroot' => public_path(),
+                    ]);
 
                     $this->record->increment('print_count');
 

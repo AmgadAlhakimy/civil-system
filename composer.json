@@ -7,6 +7,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "ext-zip": "*",
         "barryvdh/laravel-dompdf": "^3.1",
         "filament/filament": "4.0",
         "khaled.alshamaa/ar-php": "^7.0",
@@ -20,7 +21,7 @@
         "spatie/laravel-activitylog": "^4.12",
         "spatie/laravel-backup": "^9.3",
         "spatie/laravel-permission": "^6.25",
-      "ext-zip": "*"
+        "tecnickcom/tc-lib-barcode": "^2.17"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

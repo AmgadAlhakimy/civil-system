@@ -147,15 +147,15 @@ class CitizenForm
                                         ->image()
                                         ->imageEditor()
                                         ->imagePreviewHeight('220')
-                                        ->maxSize(2048)
+                                        ->maxSize(5120)
                                         ->disk('public')
                                         ->directory('citizens/photos')
                                         ->visibility('public')
-                                        ->required()
+                                        ->required(fn (string $operation): bool => $operation === 'create')
                                         ->validationMessages([
                                             'required' => 'الصورة الشخصية مطلوبة',
                                             'image' => 'يجب أن يكون الملف صورة صحيحة',
-                                            'max' => 'يجب ألا يتجاوز حجم الصورة 2 ميجابايت',
+                                            'max' => 'يجب ألا يتجاوز حجم الصورة 5 ميجابايت',
                                         ])
                                         ->columnSpanFull(),
                                 ])
@@ -373,9 +373,7 @@ class CitizenForm
                 ])
                     ->submitAction(
                         new HtmlString(
-                            '<button type="submit" class="fi-btn fi-btn-color-primary fi-btn-size-md" style="background-color: var(--app-primary) !important; color: #ffffff !important;">
-                                إضافة المواطن
-                            </button>'
+                            '<button type="submit" class="fi-btn fi-btn-color-primary fi-btn-size-md" style="background-color: var(--app-primary) !important; color: #ffffff !important;">حفظ البيانات</button>'
                         )
                     )
                     ->columnSpanFull(),
