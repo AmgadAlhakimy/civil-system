@@ -11,6 +11,7 @@ use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -71,6 +72,14 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::define('use-face-recognition', function ($user) {
             return $user->hasRole('query_officer') && $user->status === 'active';
+        });
+
+        URL::resolveMissingNamedRoutesUsing(function (string $name, array $parameters, bool $absolute) {
+            if ($name === 'dashboard') {
+                return route('filament.admin.home', $parameters, $absolute);
+            }
+
+            return null;
         });
     }
 }

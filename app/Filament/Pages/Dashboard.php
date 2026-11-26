@@ -3,6 +3,8 @@
 namespace App\Filament\Pages;
 
 use Filament\Pages\Page;
+use Filament\Panel;
+use Spatie\Permission\Models\Permission;
 
 class Dashboard extends Page
 {
@@ -12,9 +14,12 @@ class Dashboard extends Page
 
     protected static ?string $navigationLabel = 'لوحة المعلومات';
 
-    protected static ?string $slug = 'dashboard';
-
     protected string $view = 'filament.pages.dashboard';
+
+    public static function getSlug(?Panel $panel = null): string
+    {
+        return '/';
+    }
 
     public function getHeading(): string
     {
@@ -32,7 +37,19 @@ class Dashboard extends Page
     {
         $user = auth()->user();
 
-        return $user !== null
-            && $user->hasPermissionTo('access_dashboard', 'web');
+        if ($user === null) {
+            return false;
+        }
+
+        $permissionExists = Permission::query()
+            ->where('name', 'access_dashboard')
+            ->where('guard_name', 'web')
+            ->exists();
+
+        if (! $permissionExists) {
+            return false;
+        }
+
+        return $user->hasPermissionTo('access_dashboard', 'web');
     }
 }
