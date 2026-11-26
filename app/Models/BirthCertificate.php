@@ -1,5 +1,6 @@
 <?php
 
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -22,6 +23,8 @@ class BirthCertificate extends Model
         'child_id',
         'father_id',
         'mother_id',
+        'father_full_name',
+        'mother_full_name',
         'certificate_number',
         'branch_id',
         'witness_1_front',
