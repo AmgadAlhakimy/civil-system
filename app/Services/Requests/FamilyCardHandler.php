@@ -2,11 +2,12 @@
 
 namespace App\Services\Requests;
 
-use App\Models\Citizen;
 use App\Models\FamilyCard;
 use App\Models\FamilyMember;
 use App\Models\ServiceRequest;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class FamilyCardHandler extends BaseServiceHandler
 {
@@ -15,110 +16,276 @@ class FamilyCardHandler extends BaseServiceHandler
         return 'family_cards';
     }
 
+    /**
+     * اعتماد طلب البطاقة العائلية.
+     * يتم اعتماد المواطن فقط، وتبقى البطاقة pending
+     * حتى اعتمادها من صفحة سجل البطاقة.
+     */
     public function approve(ServiceRequest $request, User $reviewer): array
     {
-        \DB::beginTransaction();
-
         try {
-            $data = $request->data ?? [];
+            return DB::transaction(function () use ($request, $reviewer) {
 
-            // 1. رب الأسرة
-            $head = null;
+                $data = $request->data ?? [];
 
-            if (!empty($data['fatherNationalId'])) {
-                $head = Citizen::whereHas('identityCards', function ($q) use ($data) {
-                    $q->where('national_id', $data['fatherNationalId']);
-                })->first();
-            }
+                if (is_string($data)) {
+                    $data = json_decode($data, true) ?: [];
+                }
 
-            if (!$head) {
-                $head = $this->createCitizen([
-                    'fatherFullName' => $data['fatherFullName'] ?? null,
-                    'phone'          => $data['fatherPhone']    ?? null,
-                    'area'           => $data['area']           ?? null,
-                    'village'        => $data['village']        ?? null,
-                ]);
+                if (!is_array($data)) {
+                    $data = (array) $data;
+                }
+
+                // التحقق من الفرع قبل إنشاء السجلات.
+                if (empty($request->branch_id)) {
+                    return [
+                        'success' => false,
+                        'error' => 'يجب تحديد فرع إصدار البطاقة العائلية',
+                    ];
+                }
+
+                // ==========================================
+                // 1. تجهيز بيانات رب الأسرة
+                // ==========================================
+
+                $headFullName = trim(
+                    (string) ($data['fatherFullName'] ?? '')
+                );
+
+                $headPhone = $data['fatherPhone']
+                    ?? $data['phone']
+                    ?? null;
+
+                if ($headFullName === '' || empty($headPhone)) {
+                    return [
+                        'success' => false,
+                        'error' => 'اسم رب الأسرة ورقم هاتفه مطلوبان',
+                    ];
+                }
+
+                $headNameParts = $this->splitFullName($headFullName);
+
+                $headData = [
+                    'firstName' => $headNameParts[0] ?? null,
+                    'fatherName' => $headNameParts[1] ?? null,
+                    'grandfatherName' => $headNameParts[2] ?? null,
+                    'familyName' => $headNameParts[3] ?? null,
+                    'phone' => $headPhone,
+                ];
+
+                // ==========================================
+                // 2. البحث عن رب الأسرة
+                // ==========================================
+
+                $head = $this->findCitizenByNameAndPhone($headData);
 
                 if (!$head) {
-                    \DB::rollBack();
-                    return ['success' => false, 'error' => 'رب الأسرة غير موجود ولا يمكن إنشاؤه'];
-                }
-            }
-
-            // 2. البطاقة العائلية
-            $card = FamilyCard::create([
-                'head_id'     => $head->id,
-                'branch_id'   => $request->branch_id,
-                'issue_date'  => now(),
-                'expiry_date' => now()->addYears(10),
-                'status'      => 'active',
-                'issued_by'   => $reviewer->id,
-                'approved_by' => $reviewer->id,
-                'approved_at' => now(),
-            ]);
-
-            // 3. الأعضاء
-            $members = $data['familyMembers'] ?? [];
-            $membersCount = 0;
-
-            foreach ($members as $memberData) {
-                if (empty($memberData['fullName'])) continue;
-
-                $memberCitizen = Citizen::where('first_name', $memberData['fullName'])
-                    ->where('birth_date', $memberData['birthDate'] ?? null)
-                    ->first();
-
-                if (!$memberCitizen) {
-                    $memberCitizen = $this->createCitizen([
-                        'firstName' => $memberData['fullName'],
-                        'birthDate' => $memberData['birthDate'] ?? null,
-                        'gender'    => $memberData['gender']    ?? 'male',
+                    $head = $this->createCitizen([
+                        'firstName' => $headNameParts[0] ?? null,
+                        'fatherName' => $headNameParts[1] ?? null,
+                        'grandfatherName' => $headNameParts[2] ?? null,
+                        'familyName' => $headNameParts[3] ?? null,
+                        'phone' => $headPhone,
+                        'area' => $data['area'] ?? null,
+                        'village' => $data['village'] ?? null,
+                        'residenceGovernorateName' =>
+                            $data['residenceGovernorateName'] ?? null,
+                        'residenceDistrictName' =>
+                            $data['residenceDistrictName'] ?? null,
                     ]);
-
-                    if (!$memberCitizen) {
-                        \Log::warning('FamilyCard: failed to create member, skipping', [
-                            'member' => $memberData,
-                        ]);
-                        continue;
-                    }
                 }
 
-                FamilyMember::create([
-                    'family_card_id' => $card->id,
-                    'citizen_id'     => $memberCitizen->id,
-                    'relationship'   => $this->parseRelationship($memberData['relation'] ?? null),
-                    'is_active'      => true,
-                    'added_by'       => $reviewer->id,
+                if (!$head) {
+                    throw new \RuntimeException(
+                        'تعذر إنشاء سجل رب الأسرة'
+                    );
+                }
+
+                // اعتماد المواطن مستقلاً عن اعتماد البطاقة.
+                $head->update([
+                    'verification_status' => 'approved',
+                    'is_active' => true,
+                    'verified_at' => $head->verified_at ?? now(),
+                    'verified_by' => $head->verified_by ?? $reviewer->id,
                 ]);
 
-                $membersCount++;
-            }
+                // ==========================================
+                // 3. إنشاء البطاقة بحالة انتظار
+                // ==========================================
 
-            $request->update(['citizen_id' => $head->id]);
+                $card = FamilyCard::create([
+                    'head_id' => $head->id,
+                    'branch_id' => $request->branch_id,
 
-            \DB::commit();
+                    // يحدد تاريخ الإصدار عند الاعتماد النهائي.
+                    'issue_date' => null,
+                    'expiry_date' => null,
 
-            return [
-                'success'           => true,
-                'citizen_id'        => $head->id,
-                'service_record_id' => $card->id,
-                'members_added'     => $membersCount,
-            ];
+                    'status' => 'pending',
+
+                    // رقم البطاقة يتولد تلقائياً في FamilyCard Model.
+                    'issued_by' => $reviewer->id,
+
+                    // لم يتم اعتماد البطاقة بعد.
+                    'approved_by' => null,
+                    'approved_at' => null,
+                ]);
+
+                // ==========================================
+                // 4. إضافة أفراد الأسرة
+                // ==========================================
+
+                $members = $data['familyMembers'] ?? [];
+
+                if (!is_array($members)) {
+                    $members = [];
+                }
+
+                $membersCount = 0;
+
+                foreach ($members as $memberData) {
+
+                    if (!is_array($memberData)) {
+                        continue;
+                    }
+
+                    $fullName = trim(
+                        (string) ($memberData['fullName'] ?? '')
+                    );
+
+                    if ($fullName === '') {
+                        continue;
+                    }
+
+                    $memberNameParts = $this->splitFullName(
+                        $fullName
+                    );
+
+                    $memberPhone = $memberData['phone']
+                        ?? $memberData['memberPhone']
+                        ?? null;
+
+                    $memberSearchData = [
+                        'firstName' => $memberData['firstName']
+                            ?? ($memberNameParts[0] ?? null),
+
+                        'fatherName' => $memberData['fatherName']
+                            ?? ($memberNameParts[1] ?? null),
+
+                        'grandfatherName' => $memberData['grandfatherName']
+                            ?? ($memberNameParts[2] ?? null),
+
+                        'familyName' => $memberData['familyName']
+                            ?? ($memberNameParts[3] ?? null),
+
+                        'phone' => $memberPhone,
+                    ];
+
+                    $memberCitizen = null;
+
+                    // لا نبحث عن عضو موجود إلا عند توفر
+                    // الاسم الرباعي ورقم هاتفه معاً.
+                    if (
+                        !empty($memberPhone) &&
+                        !empty($memberSearchData['firstName']) &&
+                        !empty($memberSearchData['fatherName']) &&
+                        !empty($memberSearchData['grandfatherName']) &&
+                        !empty($memberSearchData['familyName'])
+                    ) {
+                        $memberCitizen = $this->findCitizenByNameAndPhone(
+                            $memberSearchData
+                        );
+                    }
+
+                    // عدم وجود تطابق كامل يعني إنشاء سجل جديد.
+                    if (!$memberCitizen) {
+                        $memberCitizen = $this->createCitizen([
+                            'firstName' => $memberSearchData['firstName'],
+                            'fatherName' => $memberSearchData['fatherName'],
+                            'grandfatherName' => $memberSearchData['grandfatherName'],
+                            'familyName' => $memberSearchData['familyName'],
+                            'birthDate' => $memberData['birthDate'] ?? null,
+                            'gender' => $memberData['gender'] ?? 'male',
+                            'phone' => $memberPhone,
+                        ]);
+                    }
+
+                    if (!$memberCitizen) {
+                        Log::warning(
+                            'FamilyCard: failed to create member',
+                            [
+                                'member_name' => $fullName,
+                                'request_id' => $request->id,
+                            ]
+                        );
+
+                        continue;
+                    }
+
+                    FamilyMember::create([
+                        'family_card_id' => $card->id,
+                        'citizen_id' => $memberCitizen->id,
+                        'relationship' => $this->parseRelationship(
+                            $memberData['relation'] ?? null
+                        ),
+                        'is_active' => true,
+                        'added_by' => $reviewer->id,
+                    ]);
+
+                    $membersCount++;
+                }
+
+                // ==========================================
+                // 5. ربط الطلب بالمواطن
+                // ==========================================
+
+                $request->update([
+                    'citizen_id' => $head->id,
+                ]);
+
+                return [
+                    'success' => true,
+                    'citizen_id' => $head->id,
+                    'service_record_id' => $card->id,
+                    'card_number' => $card->card_number,
+                    'members_added' => $membersCount,
+                    'service_status' => 'pending',
+                    'message' => 'تم حفظ البطاقة العائلية وهي بانتظار الاعتماد النهائي',
+                ];
+            });
+
         } catch (\Throwable $e) {
-            \DB::rollBack();
-            \Log::error('FamilyCardHandler failed', [
+
+            Log::error('FamilyCardHandler failed', [
                 'error' => $e->getMessage(),
-                'file'  => $e->getFile(),
-                'line'  => $e->getLine(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'request_id' => $request->id,
             ]);
 
-            return ['success' => false, 'error' => $e->getMessage()];
+            return [
+                'success' => false,
+                'error' => 'حدث خطأ أثناء معالجة البطاقة العائلية: '
+                    . $e->getMessage(),
+            ];
         }
     }
 
     /**
-     * تحويل العلاقة العربية/الإنجليزية إلى قيم ENUM:
-     * spouse | child | father | mother | brother | sister | other
+     * تقسيم الاسم الرباعي.
+     */
+    private function splitFullName(string $fullName): array
+    {
+        $parts = preg_split('/\s+/u', trim($fullName));
+
+        return array_values(array_filter(
+            $parts,
+            fn ($part) => trim($part) !== ''
+        ));
+    }
+
+    /**
+     * تحويل العلاقة العربية والإنجليزية إلى قيم ENUM.
      */
     private function parseRelationship(?string $relation): string
     {
@@ -126,12 +293,12 @@ class FamilyCardHandler extends BaseServiceHandler
 
         return match ($normalized) {
             'ابن', 'ابنة', 'بنت', 'son', 'daughter', 'child' => 'child',
-            'زوج', 'زوجة', 'spouse', 'husband', 'wife'       => 'spouse',
-            'أب', 'father'                                    => 'father',
-            'أم', 'mother'                                    => 'mother',
-            'أخ', 'brother'                                   => 'brother',
-            'أخت', 'sister'                                   => 'sister',
-            default                                            => 'other',
+            'زوج', 'زوجة', 'spouse', 'husband', 'wife' => 'spouse',
+            'أب', 'father' => 'father',
+            'أم', 'mother' => 'mother',
+            'أخ', 'brother' => 'brother',
+            'أخت', 'sister' => 'sister',
+            default => 'other',
         };
     }
 }
