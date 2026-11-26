@@ -18,11 +18,6 @@
             font-style: normal;
         }
 
-        body {
-            font-family: 'CardArabic', sans-serif;
-            color: #1f2937;
-            text-align: right;
-        }
         @page {
             size: A4 portrait;
             margin: 8mm;
@@ -34,14 +29,11 @@
 
         html,
         body {
-            width: 194mm;
+            width: 100%;
             height: 281mm;
             margin: 0;
             padding: 0;
             direction: ltr;
-        }
-
-        body {
             font-family: 'CardArabic', sans-serif;
             color: #1f2937;
             text-align: right;
@@ -55,6 +47,7 @@
         .page-layout {
             width: 100%;
             height: 281mm;
+            margin: 0 auto;
             table-layout: fixed;
             page-break-inside: avoid;
             page-break-after: avoid;
@@ -232,10 +225,15 @@
             font-weight: bold;
             line-height: 1.15;
             color: #1f2937;
+            vertical-align: middle;
         }
 
         .date-ltr {
             display: inline-block;
+            vertical-align: middle;
+            line-height: 1.15;
+            position: relative;
+            top: 0.35mm;
         }
 
         .front-footer-wrapper {

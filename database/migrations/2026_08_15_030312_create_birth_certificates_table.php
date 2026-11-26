@@ -33,7 +33,6 @@ return new class extends Migration
 
             $table->text('notes')->nullable();
             $table->text('rejection_reason')->nullable();
-            $table->text('qr_code')->nullable();
 
             $table->unsignedInteger('print_count')->default(0);
 

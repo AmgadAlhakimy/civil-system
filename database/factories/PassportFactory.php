@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Passport;
 use App\Models\User;
+use App\Models\Governorate;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PassportFactory extends Factory
@@ -14,13 +15,11 @@ class PassportFactory extends Factory
     {
         return [
             'citizen_id' => null,
-            'passport_number' => fake()->unique()->numerify('########'),
-            'issuing_authority_ar' => 'مصلحة الهجرة والجوازات',
-            'issuing_authority_en' => 'Immigration and Passport Authority',
-            'witness_1_front' => 'citizens/photos/01M6FZTNPPZ4754M6GSDJHD2RB.png',
-            'witness_1_back' => 'citizens/photos/01M6FZTNPPZ4754M6GSDJHD2RB.png',
-            'witness_2_front' => 'citizens/photos/01M6FZTNPPZ4754M6GSDJHD2RB.png',
-            'witness_2_back' => 'citizens/photos/01M6FZTNPPZ4754M6GSDJHD2RB.png',
+            'governorate_id' => Governorate::inRandomOrder()->value('id'),
+            'witness_1_front' => 'passports/witnesses/01M86YSXF60256X628D1YBPP9G.jpg',
+            'witness_1_back' => 'passports/witnesses/01M86YSXFA0VRAXMXWRGXMQR38.jpg',
+            'witness_2_front' => 'passports/witnesses/01M86YSXFF2AES9B2S5SK0XQ9A.jpeg',
+            'witness_2_back' => 'passports/witnesses/01M86YSXFKAZVMBV371XGXHKGN.jpeg',
             'issue_date' => null,
             'expiry_date' => null,
             'type' => fake()->randomElement([

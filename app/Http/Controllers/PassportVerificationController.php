@@ -10,6 +10,7 @@ class PassportVerificationController extends Controller
     public function show(string $passport): View
     {
         $record = Passport::query()
+            ->with('citizen')
             ->whereKey($passport)
             ->first();
 

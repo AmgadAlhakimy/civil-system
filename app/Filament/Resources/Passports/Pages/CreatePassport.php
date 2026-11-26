@@ -18,32 +18,32 @@ class CreatePassport extends CreateRecord
     {
         parent::authorizeAccess();
 
-        if (! auth()->user()?->can("passports.create")) {
+        if (! auth()->user()?->can('passports.create')) {
             throw new AuthorizationException(
-                "ليس لديك صلاحية إنشاء جوازات السفر."
+                'ليس لديك صلاحية إنشاء جوازات السفر.'
             );
         }
     }
 
     protected function getRedirectUrl(): string
     {
-        return $this->getResource()::getUrl("index");
+        return $this->getResource()::getUrl('index');
     }
 
     protected function handleRecordCreation(array $data): Passport
     {
         $existingPassport = Passport::query()
-            ->where("citizen_id", $data["citizen_id"])
-            ->where("type", $data["type"])
-            ->whereIn("status", ["pending", "active"])
+            ->where('citizen_id', $data['citizen_id'])
+            ->where('type', $data['type'])
+            ->whereIn('status', ['pending', 'active'])
             ->exists();
 
         if ($existingPassport) {
             Notification::make()
                 ->danger()
-                ->title("لا يمكن إنشاء الجواز")
+                ->title('لا يمكن إنشاء الجواز')
                 ->body(
-                    "هذا المواطن لديه بالفعل طلب جواز من نفس النوع قيد المعالجة أو جواز ساري المفعول."
+                    'هذا المواطن لديه بالفعل طلب جواز من نفس النوع قيد المعالجة أو جواز ساري المفعول.'
                 )
                 ->send();
 
@@ -52,14 +52,14 @@ class CreatePassport extends CreateRecord
 
         return DB::transaction(function () use ($data): Passport {
             $citizen = Citizen::query()
-                ->findOrFail($data["citizen_id"]);
+                ->findOrFail($data['citizen_id']);
 
-            $citizen->first_name_en = $data["citizen_first_name_en"];
-            $citizen->father_name_en = $data["citizen_father_name_en"];
-            $citizen->middle_name_en = $data["citizen_middle_name_en"];
-            $citizen->last_name_en = $data["citizen_last_name_en"];
-            $citizen->birth_place_en = $data["citizen_birth_place_en"];
-            $citizen->occupation_en = $data["citizen_occupation_en"];
+            $citizen->first_name_en = $data['citizen_first_name_en'];
+            $citizen->father_name_en = $data['citizen_father_name_en'];
+            $citizen->middle_name_en = $data['citizen_middle_name_en'];
+            $citizen->last_name_en = $data['citizen_last_name_en'];
+            $citizen->birth_place_en = $data['citizen_birth_place_en'];
+            $citizen->occupation_en = $data['citizen_occupation_en'];
 
             $citizen->save();
 
@@ -67,16 +67,18 @@ class CreatePassport extends CreateRecord
 
             $passport = new Passport();
 
-            $passport->citizen_id = $data["citizen_id"];
-            $passport->passport_number = $data["passport_number"];
-            $passport->type = $data["type"];
-            $passport->issuing_authority_ar = $data["issuing_authority_ar"];
-            $passport->issuing_authority_en = $data["issuing_authority_en"];
-            $passport->notes = $data["notes"] ?? null;
+            $passport->citizen_id = $data['citizen_id'];
+            $passport->governorate_id = $data['governorate_id'];
+            $passport->type = $data['type'];
+            $passport->witness_1_front = $data['witness_1_front'] ?? null;
+            $passport->witness_1_back = $data['witness_1_back'] ?? null;
+            $passport->witness_2_front = $data['witness_2_front'] ?? null;
+            $passport->witness_2_back = $data['witness_2_back'] ?? null;
+            $passport->notes = $data['notes'] ?? null;
 
             $passport->issued_by = auth()->id();
 
-            $passport->status = "active";
+            $passport->status = 'active';
             $passport->issue_date = $issueDate->toDateString();
             $passport->expiry_date = $issueDate
                 ->copy()

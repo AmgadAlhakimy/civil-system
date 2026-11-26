@@ -3,6 +3,59 @@
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
 
+
+/*
+|--------------------------------------------------------------------------
+| Hide the Scroll Bar
+|--------------------------------------------------------------------------
+*/
+html,
+body,
+.fi-main {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scrollbar-gutter: auto;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.fi-main::-webkit-scrollbar {
+    display: none;
+}
+
+
+.fi-sidebar-nav,
+.fi-sidebar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scrollbar-gutter: auto;
+}
+
+.fi-sidebar-nav::-webkit-scrollbar,
+.fi-sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Hide the Scroll Bar from tables
+|--------------------------------------------------------------------------
+*/
+
+/*@layer utilities {*/
+/*    [class*="fi-ta"],*/
+/*    [class*="fi-ta"] * {*/
+/*        scrollbar-width: none;*/
+/*        -ms-overflow-style: none;*/
+/*    }*/
+
+/*    [class*="fi-ta"]::-webkit-scrollbar,*/
+/*    [class*="fi-ta"] *::-webkit-scrollbar {*/
+/*        display: none;*/
+/*    }*/
+/*}*/
+
 /*
 |--------------------------------------------------------------------------
 | Civil Registry Theme

@@ -31,7 +31,6 @@ class DeathCertificate extends Model
         'status',
         'notes',
         'rejection_reason',
-        'qr_code',
         'print_count',
         'issued_by',
         'approved_by',

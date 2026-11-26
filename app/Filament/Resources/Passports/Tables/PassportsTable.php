@@ -72,7 +72,7 @@ class PassportsTable
                         }
                     ),
 
-                TextColumn::make('issuing_authority_ar')
+                TextColumn::make('governorate.name_ar')
                     ->label('جهة الإصدار')
                     ->searchable()
                     ->sortable()

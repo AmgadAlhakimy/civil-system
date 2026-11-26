@@ -4,9 +4,9 @@
 
 
         <section class="civil-dashboard-stats">
-            <div class="civil-bottom-card">
-                <div class="civil-bottom-info">
-                    <span>المعاملات قيد الانتظار</span>
+            <div class="civil-stat-card">
+                <div class="civil-stat-info">
+                    <span>قيد الانتظار</span>
                     <strong>
                         {{ number_format(
                             \App\Models\Citizen::where('verification_status', 'pending')->count()
@@ -278,8 +278,8 @@
         </section>
 
         <section class="civil-dashboard-bottom">
-            <div class="civil-stat-card">
-                <div class="civil-stat-info">
+            <div class="civil-bottom-card">
+                <div class="civil-bottom-info">
                     <span>إجمالي المواطنين</span>
                     <strong>{{ number_format(\App\Models\Citizen::count()) }}</strong>
                     <small>إجمالي السجلات المسجلة</small>

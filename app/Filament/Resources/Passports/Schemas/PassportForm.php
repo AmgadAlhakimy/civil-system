@@ -21,7 +21,7 @@ class PassportForm
                     ->description('المعلومات الأساسية لجواز السفر')
                     ->icon('heroicon-o-book-open')
                     ->schema([
-                        Grid::make(6)
+                        Grid::make(3)
                             ->schema([
 
                                 Select::make('citizen_id')
@@ -57,7 +57,6 @@ class PassportForm
                                     ->optionsLimit(50)
                                     ->required()
                                     ->native(false)
-                                    ->columnSpan(3)
                                     ->disabled(
                                         fn ($record, string $operation): bool => $operation === 'edit'
                                             || (
@@ -71,33 +70,6 @@ class PassportForm
                                     ->dehydrated()
                                     ->validationMessages([
                                         'required' => 'يرجى اختيار المواطن',
-                                    ]),
-
-                                TextInput::make('passport_number')
-                                    ->label('رقم الجواز')
-                                    ->required()
-                                    ->minLength(8)
-                                    ->maxLength(8)
-                                    ->rule('regex:/^[0-9]{8}$/')
-                                    ->unique(ignoreRecord: true)
-                                    ->columnSpan(2)
-                                    ->disabled(
-                                        fn ($record, string $operation): bool => $operation === 'edit'
-                                            || (
-                                                $record?->status !== null
-                                                && ! in_array($record->status, [
-                                                    'pending',
-                                                    'rejected',
-                                                ], true)
-                                            )
-                                    )
-                                    ->dehydrated()
-                                    ->validationMessages([
-                                        'required' => 'رقم الجواز مطلوب',
-                                        'min' => 'يجب أن يتكون رقم الجواز من 8 أرقام',
-                                        'max' => 'يجب أن يتكون رقم الجواز من 8 أرقام',
-                                        'regex' => 'رقم الجواز يجب أن يحتوي على أرقام فقط',
-                                        'unique' => 'رقم الجواز مسجل مسبقاً',
                                     ]),
 
                                 Select::make('type')
@@ -114,7 +86,6 @@ class PassportForm
                                         'official',
                                     ])
                                     ->native(false)
-                                    ->columnSpan(1)
                                     ->disabled(
                                         fn ($record, string $operation): bool => $operation === 'edit'
                                             || (
@@ -129,6 +100,23 @@ class PassportForm
                                     ->validationMessages([
                                         'required' => 'يرجى اختيار نوع الجواز',
                                         'in' => 'نوع الجواز المحدد غير صالح',
+                                    ]),
+
+                                Select::make('governorate_id')
+                                    ->label('جهة الإصدار')
+                                    ->relationship(
+                                        name: 'governorate',
+                                        titleAttribute: 'name_ar',
+                                        modifyQueryUsing: fn ($query) => $query
+                                            ->active()
+                                            ->ordered(),
+                                    )
+                                    ->searchable()
+                                    ->preload()
+                                    ->required()
+                                    ->native(false)
+                                    ->validationMessages([
+                                        'required' => 'يرجى اختيار محافظة جهة الإصدار',
                                     ]),
 
                             ]),
@@ -212,39 +200,6 @@ class PassportForm
                     ])
                     ->columnSpanFull(),
 
-                Section::make('جهة إصدار الجواز')
-                    ->description('بيانات الجهة المصدرة للجواز')
-                    ->icon('heroicon-o-building-office')
-                    ->schema([
-                        Grid::make(2)
-                            ->schema([
-
-                                TextInput::make('issuing_authority_ar')
-                                    ->label('جهة الإصدار بالعربية')
-                                    ->required()
-                                    ->maxLength(100)
-                                    ->rule("regex:/^[\p{Arabic}\sـ\\-،.()]+$/u")
-                                    ->validationMessages([
-                                        'required' => 'جهة الإصدار بالعربية مطلوبة',
-                                        'max' => 'يجب ألا تتجاوز جهة الإصدار 100 حرف',
-                                        'regex' => 'يرجى إدخال جهة الإصدار بالأحرف العربية فقط',
-                                    ]),
-
-                                TextInput::make('issuing_authority_en')
-                                    ->label('جهة الإصدار بالإنجليزية')
-                                    ->required()
-                                    ->maxLength(100)
-                                    ->rule("regex:/^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/")
-                                    ->validationMessages([
-                                        'required' => 'جهة الإصدار بالإنجليزية مطلوبة',
-                                        'max' => 'يجب ألا تتجاوز جهة الإصدار 100 حرف',
-                                        'regex' => 'يرجى إدخال جهة الإصدار بالأحرف الإنجليزية فقط',
-                                    ]),
-
-                            ]),
-                    ])
-                    ->columnSpanFull(),
-
                 Section::make('صور بطاقات الشاهدين')
                     ->description('صور الوجه الأمامي والخلفي لبطاقتي الشاهدين')
                     ->icon('heroicon-o-camera')
@@ -306,6 +261,7 @@ class PassportForm
                                     ->maxSize(2048)
                                     ->imagePreviewHeight('150')
                                     ->required(fn (string $operation): bool => $operation === 'create'),
+
                             ]),
                     ])
                     ->columnSpanFull(),

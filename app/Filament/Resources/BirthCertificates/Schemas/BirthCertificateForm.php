@@ -3,13 +3,11 @@
 namespace App\Filament\Resources\BirthCertificates\Schemas;
 
 use App\Models\Citizen;
-use Closure;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
-use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 
@@ -24,10 +22,8 @@ class BirthCertificateForm
                     ->description('المعلومات الأساسية لشهادة الميلاد')
                     ->icon('heroicon-o-document-text')
                     ->schema([
-
                         Grid::make(2)
                             ->schema([
-
                                 Select::make('child_id')
                                     ->label('الطفل')
                                     ->relationship(
@@ -87,7 +83,6 @@ class BirthCertificateForm
                                     ->validationMessages([
                                         'required' => 'يرجى اختيار الفرع المُصدِر للشهادة',
                                     ]),
-
                             ]),
                     ])
                     ->columnSpanFull(),
@@ -164,39 +159,6 @@ class BirthCertificateForm
                                     ->required()
                                     ->native(false)
                                     ->live()
-                                    ->rules(
-                                        fn (Get $get): array => [
-                                            function (
-                                                string $attribute,
-                                                       $value,
-                                                Closure $fail
-                                            ) use ($get): void {
-
-                                                $child = Citizen::query()
-                                                    ->find($get('child_id'));
-
-                                                $father = Citizen::query()
-                                                    ->find($value);
-
-                                                if (! $child || ! $father) {
-                                                    $fail('تعذر التحقق من بيانات الطفل أو الأب.');
-                                                    return;
-                                                }
-
-                                                if (
-                                                    $father->verification_status !== 'approved' ||
-                                                    $father->gender !== 'male' ||
-                                                    $father->id == $child->id ||
-                                                    $father->first_name !== $child->father_name ||
-                                                    $father->father_name !== $child->middle_name
-                                                ) {
-                                                    $fail(
-                                                        'اسم الأب غير مطابق لبيانات الطفل. يجب أن يتطابق الاسم الأول والثاني للأب مع اسم الأب واسم الجد المسجلين في بيانات الطفل.'
-                                                    );
-                                                }
-                                            },
-                                        ]
-                                    )
                                     ->validationMessages([
                                         'required' => 'يرجى اختيار الأب',
                                         'exists' => 'الأب المحدد غير صالح',
@@ -251,7 +213,6 @@ class BirthCertificateForm
                                         'required' => 'يرجى اختيار الأم',
                                         'exists' => 'الأم المحددة غير صالحة',
                                     ]),
-
                             ]),
                     ])
                     ->columnSpanFull(),
@@ -325,7 +286,6 @@ class BirthCertificateForm
                     ->description('ملاحظات وبيانات إضافية مرتبطة بالشهادة')
                     ->icon('heroicon-o-information-circle')
                     ->schema([
-
                         Grid::make(1)
                             ->schema([
                                 Textarea::make('notes')
@@ -333,7 +293,6 @@ class BirthCertificateForm
                                     ->rows(4)
                                     ->maxLength(1000),
                             ]),
-
                     ])
                     ->columnSpanFull(),
 

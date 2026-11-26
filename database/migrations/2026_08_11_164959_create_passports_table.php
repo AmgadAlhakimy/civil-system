@@ -19,8 +19,7 @@ return new class extends Migration
             $table->string('witness_2_back')->nullable();
 
             $table->string('passport_number', 8)->unique();
-            $table->string('issuing_authority_ar', 100);
-            $table->string('issuing_authority_en', 100);
+            $table->uuid('governorate_id');
 
             $table->enum('type', [
                 'ordinary',
@@ -66,6 +65,11 @@ return new class extends Migration
                 ->references('id')
                 ->on('users')
                 ->onDelete('set null');
+
+            $table->foreign('governorate_id')
+                ->references('id')
+                ->on('governorates')
+                ->onDelete('restrict');
 
             $table->index('status');
             $table->index('issue_date');

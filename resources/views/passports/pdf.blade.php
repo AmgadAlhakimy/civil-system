@@ -1,220 +1,344 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 
 <head>
     <meta charset="UTF-8">
-
     <style>
+        @font-face {
+            font-family: 'CardArabic';
+            src: url("{{ str_replace('\\', '/', public_path('fonts/tahoma.ttf')) }}") format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'CardArabic';
+            src: url("{{ str_replace('\\', '/', public_path('fonts/tahomabd.ttf')) }}") format('truetype');
+            font-weight: bold;
+            font-style: normal;
+        }
+
         @page {
             size: A4 portrait;
-            margin: 30px 25px;
+            margin: 10mm;
         }
 
         * {
             box-sizing: border-box;
         }
 
+        html,
         body {
-            font-family: DejaVu Sans, sans-serif;
-            direction: rtl;
-            text-align: right;
-            font-size: 11px;
-            color: #222222;
+            width: 100%;
             margin: 0;
             padding: 0;
+            direction: ltr;
+            font-family: 'CardArabic', sans-serif;
+            color: #1e293b;
         }
 
-        .document-wrapper {
+        .page-wrapper {
             width: 100%;
-            border: 1.5px solid #2c3e50;
-            padding: 18px;
-            background-color: #ffffff;
+            padding-top: 8mm;
         }
 
-        .header {
-            text-align: center;
-            border-bottom: 1.5px solid #e0e0e0;
-            padding-bottom: 12px;
-            margin-bottom: 15px;
+        .passport-page {
+            width: 186mm;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1.5px solid #94a3b8;
+            border-radius: 3mm;
+            padding: 4mm 5mm;
+            background: #eef3f7;
+            position: relative;
+            overflow: hidden;
+            page-break-inside: avoid;
         }
 
-        .header h1 {
-            font-size: 20px;
-            margin: 0 0 5px;
-            font-weight: bold;
-            text-align: center;
+        .passport-watermark {
+            position: absolute;
+            top: 22mm;
+            left: 58mm;
+            width: 70mm;
+            height: auto;
+            opacity: 0.08;
+            z-index: 0;
         }
 
-        .header h2 {
-            font-size: 13px;
-            margin: 0;
-            text-align: center;
+        .passport-content {
+            position: relative;
+            z-index: 2;
         }
 
-        .layout-table {
-            width: 100%;
+        table {
             border-collapse: collapse;
-            direction: rtl;
-            margin-bottom: 15px;
+            direction: ltr;
+            font-family: 'CardArabic', sans-serif;
         }
 
-        .data-column {
-            width: 76%;
+        .top-header {
+            width: 100%;
+            margin-bottom: 2mm;
+        }
+
+        .top-left {
+            width: 34%;
             vertical-align: top;
-            padding: 0 0 0 12px;
+            text-align: left;
         }
 
-        .photo-column {
+        .top-center {
             width: 24%;
             vertical-align: top;
             text-align: center;
-            padding: 0;
         }
 
-        .info-table {
+        .top-right {
+            width: 42%;
+            vertical-align: top;
+            text-align: right;
+        }
+
+        .en-country {
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 0.4px;
+            color: #1e293b;
+            line-height: 1.2;
+        }
+
+        .en-doc-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .ar-country {
+            font-size: 13.5px;
+            font-weight: bold;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .ar-doc-title {
+            font-size: 11px;
+            font-weight: bold;
+            color: #1e293b;
+            line-height: 1.2;
+        }
+
+        .emblem-img {
+            width: 22mm;
+            height: 13mm;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .meta-strip {
             width: 100%;
-            border-collapse: collapse;
-            direction: rtl;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 1.5mm;
+            margin-bottom: 2.5mm;
         }
 
-        .info-table th,
-        .info-table td {
-            border: 1px solid #d1d5db;
-            padding: 7px 8px;
+        .meta-cell {
+            vertical-align: top;
+            padding: 0 1mm;
+        }
+
+        .lbl-pair {
+            font-size: 7.5px;
+            color: #475569;
+            font-weight: bold;
+            line-height: 1.15;
+            white-space: nowrap;
+        }
+
+        .lbl-pair-right {
+            text-align: right;
+        }
+
+        .lbl-en {
+            display: inline-block;
             vertical-align: middle;
         }
 
-        .info-table th {
-            width: 34%;
-            background-color: #f3f4f6;
-            color: #374151;
-            font-size: 10px;
+        .lbl-ar {
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+
+        .meta-val-en {
+            font-size: 10.5px;
             font-weight: bold;
-            text-align: right;
+            color: #0f172a;
+            line-height: 1.25;
+            padding-top: 0.5mm;
         }
 
-        .info-table td {
-            width: 66%;
-            font-size: 11px;
+        .passport-no-val {
+            font-size: 12px;
             font-weight: bold;
-            color: #111827;
+            color: #991b1b;
+            letter-spacing: 0.8px;
             text-align: right;
-            direction: rtl;
+            line-height: 1.25;
+            padding-top: 0.5mm;
         }
 
-        .arabic-text {
-            direction: rtl;
-            text-align: right;
+        .main-body {
+            width: 100%;
         }
 
-        .ltr-text {
-            direction: ltr;
-            text-align: left;
-            display: inline-block;
-            font-family: DejaVu Sans, sans-serif;
-            font-size: 11px;
-        }
-
-        .english-text {
-            direction: ltr;
-            text-align: left;
-            display: inline-block;
-            font-family: DejaVu Sans, sans-serif;
-            font-size: 10px;
-        }
-
-        .label-en {
-            direction: ltr;
-            display: inline-block;
-            font-size: 8px;
-            font-weight: normal;
-        }
-
-        .photo-container {
+        .photo-col {
+            width: 31mm;
+            vertical-align: top;
             text-align: center;
-            direction: rtl;
+            padding-right: 3mm;
         }
 
         .photo-box {
-            width: 105px;
-            height: 135px;
-            border: 1.5px solid #9ca3af;
-            border-radius: 5px;
+            width: 28mm;
+            height: 36mm;
+            object-fit: cover;
+            border: 1px solid #94a3b8;
+            border-radius: 1.5mm;
+            display: block;
+            margin: 0 auto;
         }
 
         .photo-placeholder {
-            width: 105px;
-            height: 135px;
-            border: 1.5px dashed #9ca3af;
-            border-radius: 5px;
-            display: inline-block;
-            line-height: 135px;
+            width: 28mm;
+            height: 36mm;
+            border: 1px dashed #94a3b8;
+            border-radius: 1.5mm;
             text-align: center;
-            color: #6b7280;
-            font-size: 9px;
-            background-color: #f9fafb;
-        }
-
-        .photo-label {
-            margin-top: 7px;
-            font-size: 9px;
-            color: #4b5563;
-            font-weight: bold;
-            text-align: center;
-        }
-
-        .badge {
-            display: inline-block;
-            background-color: #dcfce7;
-            color: #166534;
-            padding: 3px 8px;
-            border: 1px solid #bbf7d0;
-            border-radius: 3px;
-            font-size: 9px;
-            direction: rtl;
-        }
-
-        .footer-section {
-            text-align: center;
-            border-top: 1.5px solid #e0e0e0;
-            padding-top: 12px;
-            margin-top: 8px;
-            direction: rtl;
-        }
-
-        .qr-title {
-            margin-bottom: 6px;
-            font-size: 10px;
-            font-weight: bold;
-            text-align: center;
-        }
-
-        .qr-box {
-            display: inline-block;
-            background-color: #ffffff;
-            border: 1px solid #d1d5db;
-            padding: 7px 14px;
-            border-radius: 4px;
-            font-family: DejaVu Sans, sans-serif;
-            font-size: 10px;
-            direction: ltr;
-        }
-
-        .footer-text {
-            margin-top: 9px;
+            line-height: 36mm;
+            color: #64748b;
             font-size: 8px;
-            color: #6b7280;
-            line-height: 1.7;
-            text-align: center;
-            direction: rtl;
+            background: #e2e8f0;
+            margin: 0 auto;
         }
 
-        .document-number,
-        .national-id {
-            direction: ltr;
-            display: inline-block;
+        .fields-col {
+            width: 145mm;
+            vertical-align: top;
+        }
+
+        .fields-table {
+            width: 100%;
+        }
+
+        .field-block td {
+            padding: 0.7mm 1mm;
+            vertical-align: middle;
+            border-bottom: 1px dotted #cbd5e1;
+        }
+
+        .f-en-label {
+            width: 24%;
+            font-size: 7.2px;
+            font-weight: bold;
+            color: #475569;
+            text-align: left;
+        }
+
+        .f-en-val {
+            width: 34%;
+            font-size: 9.5px;
+            font-weight: bold;
+            color: #0f172a;
+            text-align: left;
+            letter-spacing: 0.3px;
+        }
+
+        .f-ar-val {
+            width: 26%;
+            font-size: 10px;
+            font-weight: bold;
+            color: #0f172a;
+            text-align: right;
+        }
+
+        .f-ar-label {
+            width: 16%;
+            font-size: 7.5px;
+            font-weight: bold;
+            color: #475569;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .split-en-left {
+            width: 29%;
+            text-align: left;
+        }
+
+        .split-en-right {
+            width: 29%;
+            text-align: left;
+        }
+
+        .split-ar-left {
+            width: 21%;
+            text-align: right;
+        }
+
+        .split-ar-right {
+            width: 21%;
+            text-align: right;
+        }
+
+        .mini-lbl-en {
+            font-size: 6.8px;
+            color: #475569;
+            font-weight: bold;
+            display: block;
+            line-height: 1.1;
+        }
+
+        .mini-val-en {
+            font-size: 9.2px;
+            color: #0f172a;
+            font-weight: bold;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .mini-lbl-ar {
+            font-size: 7px;
+            color: #475569;
+            font-weight: bold;
+            display: block;
+            line-height: 1.1;
+        }
+
+        .mini-val-ar {
+            font-size: 9.5px;
+            color: #0f172a;
+            font-weight: bold;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .mrz-box {
+            margin-top: 3.5mm;
+            padding: 2mm 2.5mm;
+            border-top: 1.5px solid #64748b;
+            background: rgba(255, 255, 255, 0.55);
+            font-family: "DejaVu Sans Mono", monospace;
+            font-size: 10.5px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            color: #0f172a;
+            line-height: 1.45;
+            text-align: left;
+            word-break: break-all;
         }
     </style>
+    <title></title>
 </head>
 
 <body>
@@ -238,301 +362,264 @@
         return $arabic->utf8Glyphs($text);
     };
 
+    $formatDate = function (mixed $date): string {
+        if ($date instanceof \DateTimeInterface) {
+            return $date->format('Y/m/d');
+        }
+
+        if (filled($date)) {
+            return (string) $date;
+        }
+
+        return '-';
+    };
+
+    $toDataUri = function (?string $path): ?string {
+        if (! $path || ! is_file($path)) {
+            return null;
+        }
+
+        $mime = mime_content_type($path);
+
+        if (! in_array($mime, ['image/jpeg', 'image/png', 'image/gif'], true)) {
+            return null;
+        }
+
+        return 'data:' . $mime . ';base64,' . base64_encode(file_get_contents($path));
+    };
+
     $citizen = $passport->citizen;
 
-    $fullName = collect([
+    $givenNameAr = collect([
         $citizen?->first_name,
         $citizen?->father_name,
         $citizen?->middle_name,
-        $citizen?->last_name,
     ])
-        ->filter()
+        ->filter(fn ($v) => filled($v))
         ->join(' ');
 
-    $fullNameEn = collect([
+    $surnameAr = filled($citizen?->last_name)
+        ? $citizen->last_name
+        : ($citizen?->surname ?? '');
+
+    if (! filled($givenNameAr) && filled($citizen?->full_name)) {
+        $givenNameAr = $citizen->full_name;
+    }
+
+    $givenNameEn = strtoupper(trim(collect([
         $citizen?->first_name_en,
         $citizen?->father_name_en,
         $citizen?->middle_name_en,
-        $citizen?->last_name_en,
-    ])
-        ->filter()
-        ->join(' ');
+    ])->filter(fn ($v) => filled($v))->join(' '))) ?: '-';
 
-    $fullName = $shapeArabic($fullName);
+    $surnameEn = strtoupper(trim((string) ($citizen?->last_name_en ?? $citizen?->surname_en ?? ''))) ?: '-';
 
-    $type = match ($passport->type) {
-        'ordinary' => $shapeArabic('عادي'),
-        'diplomatic' => $shapeArabic('دبلوماسي'),
-        'official' => $shapeArabic('رسمي'),
-        default => $shapeArabic('غير محدد'),
+    $typeCode = match ($passport->type) {
+        'diplomatic' => 'D',
+        'official' => 'O',
+        default => 'P',
     };
 
-    $status = match ($passport->status) {
-        'pending' => $shapeArabic('قيد الانتظار'),
-        'rejected' => $shapeArabic('مرفوض'),
-        'active' => $shapeArabic('ساري'),
-        'expired' => $shapeArabic('منتهي'),
-        'cancelled' => $shapeArabic('ملغي'),
-        'lost' => $shapeArabic('مفقود'),
-        'damaged' => $shapeArabic('تالف'),
-        default => $shapeArabic('غير محدد'),
-    };
+    $genderRaw = strtolower((string) ($citizen?->gender ?? $citizen?->sex ?? ''));
+    $sexCode = in_array($genderRaw, ['f', 'female', 'أنثى', 'انثى'], true) ? 'F' : 'M';
+    $sexAr = $sexCode === 'F' ? 'أنثى' : 'ذكر';
 
-    $authority = $shapeArabic(
-        $passport->issuing_authority_ar
-            ?: 'مصلحة الهجرة والجوازات - اليمن'
+    $occupationAr = $citizen?->occupation_ar ?? $citizen?->occupation ?? '-';
+    $occupationEn = strtoupper((string) ($citizen?->occupation_en ?: '-'));
+
+    $birthPlaceAr = $citizen?->birth_place_ar ?? $citizen?->place_of_birth ?? $citizen?->birth_place ?? '-';
+    $birthPlaceEn = strtoupper((string) ($citizen?->birth_place_en ?: '-'));
+
+    $authorityAr = $authorityAr
+        ?? ($passport->issuing_authority_ar ?: ($passport->branch?->name ?? 'مصلحة الهجرة والجوازات'));
+
+    $authorityEn = $authorityEn
+        ?? strtoupper((string) ($passport->issuing_authority_en ?: '-'));
+
+    $issueDateStr = $formatDate($passport->issue_date);
+    $expiryDateStr = $formatDate($passport->expiry_date);
+    $birthDateStr = $formatDate($citizen?->date_of_birth ?? $citizen?->birth_date);
+
+    $photoPath = $citizen?->photo
+        ? (is_file(storage_path('app/public/' . $citizen->photo))
+            ? storage_path('app/public/' . $citizen->photo)
+            : storage_path('app/private/' . $citizen->photo))
+        : null;
+
+    $photoData = $toDataUri($photoPath) ?? $toDataUri(public_path('images/default-citizen.png'));
+    $logoData = $toDataUri(public_path('images/front-logo.png'));
+
+    $passportNoClean = preg_replace('/[^A-Z0-9]/', '', strtoupper((string) ($passport->passport_number ?? '')));
+    $surnameMrz = preg_replace('/[^A-Z]/', '', strtoupper($surnameEn === '-' ? '' : $surnameEn));
+    $givenMrz = str_replace(' ', '<', preg_replace('/[^A-Z ]/', '', strtoupper($givenNameEn === '-' ? '' : $givenNameEn)));
+
+    $mrzLine1 = substr('P<YEM' . $surnameMrz . '<<' . $givenMrz . str_repeat('<', 44), 0, 44);
+
+    $birthMrz = $passport->citizen?->date_of_birth
+        ? $passport->citizen->date_of_birth->format('ymd')
+        : '000000';
+    $expiryMrz = $passport->expiry_date
+        ? $passport->expiry_date->format('ymd')
+        : '000000';
+
+    $mrzLine2 = substr(
+        str_pad($passportNoClean, 9, '<') . '<YEM' . $birthMrz . '<' . $sexCode . $expiryMrz . str_repeat('<', 22),
+        0,
+        44
     );
-
-    $authorityEn = $passport->issuing_authority_en ?: '-';
-
-    $birthPlaceEn = $citizen?->birth_place_en ?: '-';
-
-    $occupationEn = $citizen?->occupation_en ?: '-';
-
-    $photoPlaceholder = $shapeArabic('صورة غير متوفرة');
-    $photoLabel = $shapeArabic('صورة صاحب الجواز');
-    $qrTitle = $shapeArabic('رمز التحقق الإلكتروني');
-
-    $footerText1 = $shapeArabic(
-        'هذه الوثيقة مستخرجة إلكترونياً من نظام السجل المدني والجوازات بالجمهورية اليمنية.'
-    );
-
-    $footerText2 = $shapeArabic(
-        'أي كشط أو تعديل في هذه الوثيقة يلغي صحتها.'
-    );
-
-    $passportNumberLabel = $shapeArabic('رقم الجواز');
-    $nationalIdLabel = $shapeArabic('الرقم الوطني');
-    $fullNameLabel = $shapeArabic('الاسم الكامل');
-    $typeLabel = $shapeArabic('نوع الجواز');
-    $statusLabel = $shapeArabic('حالة الجواز');
-    $issueDateLabel = $shapeArabic('تاريخ الإصدار');
-    $expiryDateLabel = $shapeArabic('تاريخ الانتهاء');
-    $authorityLabel = $shapeArabic('جهة الإصدار');
-    $birthPlaceLabel = $shapeArabic('مكان الميلاد');
-    $occupationLabel = $shapeArabic('المهنة');
-
-    $documentTitle = $shapeArabic('الجمهورية اليمنية');
-    $documentSubtitle = $shapeArabic('مستخرج بيانات جواز سفر');
-
-    $photo = $citizen?->photo;
 @endphp
 
-<div class="document-wrapper">
+<div class="page-wrapper">
+    <div class="passport-page">
 
-    <div class="header">
-        <h1>{{ $documentTitle }}</h1>
-        <h2>{{ $documentSubtitle }}</h2>
-    </div>
+        @if ($logoData)
+            <img src="{{ $logoData }}" class="passport-watermark" alt="">
+        @endif
 
-    <table class="layout-table">
-        <tr>
-            <td class="data-column">
+        <div class="passport-content">
 
-                <table class="info-table">
+            <table class="top-header">
+                <tr>
+                    <td class="top-left">
+                        <div class="en-country">REPUBLIC OF YEMEN</div>
+                        <div class="en-doc-title">PASSPORT</div>
+                    </td>
+                    <td class="top-center">
+                        @if ($logoData)
+                            <img src="{{ $logoData }}" class="emblem-img" alt="Emblem">
+                        @endif
+                    </td>
+                    <td class="top-right">
+                        <div class="ar-country">{{ $shapeArabic('الجمهورية اليمنية') }}</div>
+                        <div class="ar-doc-title">{{ $shapeArabic('جواز سفر') }}</div>
+                    </td>
+                </tr>
+            </table>
 
-                    <tr>
-                        <th>
-                            {{ $passportNumberLabel }}
-                            <br>
-                            <span class="label-en">Passport No.</span>
-                        </th>
-                        <td>
-                            <span class="document-number">
-                                {{ $passport->passport_number }}
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>
-                            {{ $nationalIdLabel }}
-                            <br>
-                            <span class="label-en">National ID</span>
-                        </th>
-                        <td>
-                            <span class="national-id">
-                                {{ $citizen?->national_id ?? '---' }}
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>
-                            {{ $fullNameLabel }}
-                            <br>
-                            <span class="label-en">Full Name</span>
-                        </th>
-                        <td>
-                            <span class="arabic-text">
-                                {{ $fullName ?: '---' }}
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>
-                            الاسم الكامل بالإنجليزية
-                            <br>
-                            <span class="label-en">Full Name in English</span>
-                        </th>
-                        <td>
-                            <span class="english-text">
-                                {{ $fullNameEn ?: '---' }}
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>
-                            {{ $birthPlaceLabel }}
-                            <br>
-                            <span class="label-en">Place of Birth</span>
-                        </th>
-                        <td>
-                            <span class="english-text">
-                                {{ $birthPlaceEn }}
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>
-                            {{ $occupationLabel }}
-                            <br>
-                            <span class="label-en">Occupation</span>
-                        </th>
-                        <td>
-                            <span class="english-text">
-                                {{ $occupationEn }}
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>
-                            {{ $typeLabel }}
-                            <br>
-                            <span class="label-en">Type</span>
-                        </th>
-                        <td>
-                            <span class="arabic-text">
-                                {{ $type }}
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>
-                            {{ $statusLabel }}
-                            <br>
-                            <span class="label-en">Status</span>
-                        </th>
-                        <td>
-                            <span class="badge">
-                                {{ $status }}
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>
-                            {{ $issueDateLabel }}
-                            <br>
-                            <span class="label-en">Date of Issue</span>
-                        </th>
-                        <td>
-                            <span class="ltr-text">
-                                {{ $passport->issue_date?->format('Y-m-d') ?? '---' }}
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>
-                            {{ $expiryDateLabel }}
-                            <br>
-                            <span class="label-en">Date of Expiry</span>
-                        </th>
-                        <td>
-                            <span class="ltr-text">
-                                {{ $passport->expiry_date?->format('Y-m-d') ?? '---' }}
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>
-                            {{ $authorityLabel }}
-                            <br>
-                            <span class="label-en">Issuing Authority</span>
-                        </th>
-                        <td>
-                            <span class="arabic-text">
-                                {{ $authority }}
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>
-                            جهة الإصدار بالإنجليزية
-                            <br>
-                            <span class="label-en">Issuing Authority in English</span>
-                        </th>
-                        <td>
-                            <span class="english-text">
-                                {{ $authorityEn }}
-                            </span>
-                        </td>
-                    </tr>
-
-                </table>
-
-            </td>
-
-            <td class="photo-column">
-                <div class="photo-container">
-
-                    @if ($photo && file_exists(storage_path('app/private/' . $photo)))
-                        <img
-                            src="{{ storage_path('app/private/' . $photo) }}"
-                            class="photo-box"
-                        >
-                    @else
-                        <div class="photo-placeholder">
-                            {{ $photoPlaceholder }}
+            <table class="meta-strip">
+                <tr>
+                    <td class="meta-cell" style="width: 18%;">
+                        <div class="lbl-pair">
+                            <span class="lbl-en">TYPE</span>
+                            <span class="lbl-ar">{{ $shapeArabic('النوع') }}</span>
                         </div>
-                    @endif
+                        <div class="meta-val-en">{{ $typeCode }}</div>
+                    </td>
 
-                    <div class="photo-label">
-                        {{ $photoLabel }}
-                    </div>
+                    <td class="meta-cell" style="width: 34%;">
+                        <div class="lbl-pair">
+                            <span class="lbl-en">COUNTRY CODE</span>
+                            <span class="lbl-ar">{{ $shapeArabic('رمز البلد') }}</span>
+                        </div>
+                        <div class="meta-val-en">YEM</div>
+                    </td>
 
-                </div>
-            </td>
-        </tr>
-    </table>
+                    <td class="meta-cell" style="width: 48%;">
+                        <div class="lbl-pair lbl-pair-right">
+                            <span class="lbl-en">PASSPORT NO.</span>
+                            <span class="lbl-ar">{{ $shapeArabic('رقم جواز السفر') }}</span>
+                        </div>
+                        <div class="passport-no-val">{{ $passport->passport_number ?: '-' }}</div>
+                    </td>
+                </tr>
+            </table>
 
-    <div class="footer-section">
+            <table class="main-body">
+                <tr>
+                    <td class="photo-col">
+                        @if ($photoData)
+                            <img src="{{ $photoData }}" class="photo-box" alt="Passport Photo">
+                        @else
+                            <div class="photo-placeholder">{{ $shapeArabic('صورة') }}</div>
+                        @endif
+                    </td>
 
-        <div class="qr-title">
-            {{ $qrTitle }}
-            <span class="english-text">(QR / Code)</span>
+                    <td class="fields-col">
+                        <table class="fields-table">
+                            <tr class="field-block">
+                                <td class="f-en-label">SURNAME</td>
+                                <td class="f-en-val">{{ $surnameEn }}</td>
+                                <td class="f-ar-val">{{ $shapeArabic($surnameAr ?: '-') }}</td>
+                                <td class="f-ar-label">{{ $shapeArabic('اللقب') }}</td>
+                            </tr>
+
+                            <tr class="field-block">
+                                <td class="f-en-label">GIVEN NAMES</td>
+                                <td class="f-en-val">{{ $givenNameEn }}</td>
+                                <td class="f-ar-val">{{ $shapeArabic($givenNameAr ?: '-') }}</td>
+                                <td class="f-ar-label">{{ $shapeArabic('الاسم') }}</td>
+                            </tr>
+
+                            <tr class="field-block">
+                                <td class="f-en-label">PROFESSION</td>
+                                <td class="f-en-val">{{ $occupationEn }}</td>
+                                <td class="f-ar-val">{{ $shapeArabic($occupationAr) }}</td>
+                                <td class="f-ar-label">{{ $shapeArabic('المهنة') }}</td>
+                            </tr>
+
+                            <tr class="field-block">
+                                <td class="f-en-label">PLACE OF BIRTH</td>
+                                <td class="f-en-val">{{ $birthPlaceEn }}</td>
+                                <td class="f-ar-val">{{ $shapeArabic($birthPlaceAr) }}</td>
+                                <td class="f-ar-label">{{ $shapeArabic('محل الميلاد') }}</td>
+                            </tr>
+
+                            <tr class="field-block">
+                                <td class="split-en-left">
+                                    <span class="mini-lbl-en">DATE OF BIRTH</span>
+                                    <span class="mini-val-en">{{ $birthDateStr }}</span>
+                                </td>
+                                <td class="split-en-right">
+                                    <span class="mini-lbl-en">SEX</span>
+                                    <span class="mini-val-en">{{ $sexCode }}</span>
+                                </td>
+                                <td class="split-ar-left">
+                                    <span class="mini-lbl-ar">{{ $shapeArabic('الجنس') }}</span>
+                                    <span class="mini-val-ar">{{ $shapeArabic($sexAr) }}</span>
+                                </td>
+                                <td class="split-ar-right">
+                                    <span class="mini-lbl-ar">{{ $shapeArabic('تاريخ الميلاد') }}</span>
+                                    <span class="mini-val-ar">{{ $birthDateStr }}</span>
+                                </td>
+                            </tr>
+
+                            <tr class="field-block">
+                                <td class="split-en-left">
+                                    <span class="mini-lbl-en">DATE OF ISSUE</span>
+                                    <span class="mini-val-en">{{ $issueDateStr }}</span>
+                                </td>
+                                <td class="split-en-right">
+                                    <span class="mini-lbl-en">DATE OF EXPIRY</span>
+                                    <span class="mini-val-en">{{ $expiryDateStr }}</span>
+                                </td>
+                                <td class="split-ar-left">
+                                    <span class="mini-lbl-ar">{{ $shapeArabic('تاريخ الانتهاء') }}</span>
+                                    <span class="mini-val-ar">{{ $expiryDateStr }}</span>
+                                </td>
+                                <td class="split-ar-right">
+                                    <span class="mini-lbl-ar">{{ $shapeArabic('تاريخ الإصدار') }}</span>
+                                    <span class="mini-val-ar">{{ $issueDateStr }}</span>
+                                </td>
+                            </tr>
+
+                            <tr class="field-block">
+                                <td class="f-en-label">ISSUING AUTHORITY</td>
+                                <td class="f-en-val">{{ $authorityEn }}</td>
+                                <td class="f-ar-val">{{ $shapeArabic($authorityAr) }}</td>
+                                <td class="f-ar-label">{{ $shapeArabic('جهة الإصدار') }}</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="mrz-box">
+                <div>{{ $mrzLine1 }}</div>
+                <div>{{ $mrzLine2 }}</div>
+            </div>
+
         </div>
-
-        <div class="qr-box">
-            {{ $passport->qr_code ?: $passport->passport_number }}
-        </div>
-
-        <div class="footer-text">
-            {{ $footerText1 }}
-            <br>
-            {{ $footerText2 }}
-        </div>
-
     </div>
-
 </div>
 
 </body>
