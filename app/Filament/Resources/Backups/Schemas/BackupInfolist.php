@@ -16,7 +16,7 @@ class BackupInfolist
         return $schema
             ->components([
                 Section::make('معلومات النسخة الاحتياطية')
-                    ->description('المعلومات الأساسية للنسخة الاحتياطية')
+                    ->description('المعلومات الأساسية للنسخة الاحتياطية الكاملة')
                     ->icon('heroicon-o-archive-box')
                     ->schema([
                         Grid::make(2)
@@ -32,16 +32,6 @@ class BackupInfolist
                                             'manual' => 'يدوية',
                                             'automatic' => 'تلقائية',
                                             default => $state ?? 'غير محدد',
-                                        }
-                                    ),
-
-                                TextEntry::make('backup_scope')
-                                    ->label('نطاق النسخة')
-                                    ->formatStateUsing(
-                                        fn (?string $state): string => match ($state) {
-                                            'database' => 'قاعدة البيانات فقط',
-                                            'full' => 'قاعدة البيانات وملفات النظام',
-                                            default => 'غير محدد',
                                         }
                                     ),
 

@@ -57,13 +57,6 @@ class CitizenFactory extends Factory
 
             'gender' => $gender,
 
-            'marital_status' => $this->faker->randomElement([
-                'single',
-                'married',
-                'divorced',
-                'widowed',
-            ]),
-
             'occupation' => $faker->jobTitle(),
             'occupation_en' => null,
 

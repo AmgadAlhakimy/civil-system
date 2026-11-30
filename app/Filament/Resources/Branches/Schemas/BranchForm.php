@@ -150,13 +150,15 @@ class BranchForm
                                     ->relationship(
                                         name: 'manager',
                                         titleAttribute: 'full_name',
-                                        modifyQueryUsing: fn (Builder $query) => $query
+                                        modifyQueryUsing: fn (Builder $query, $record) => $query
                                             ->where('account_type', 'employee')
+                                            ->where('branch_id', $record->getKey())
                                             ->orderBy('full_name')
                                     )
                                     ->searchable()
                                     ->preload()
                                     ->nullable()
+                                    ->visibleOn('edit')
                                     ->columnSpan(2),
                             ]),
                     ])

@@ -9,6 +9,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ListRecords;
 use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 use Throwable;
 
 class ListBackups extends ListRecords
@@ -28,26 +29,12 @@ class ListBackups extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            Action::make('createDatabaseBackup')
-                ->label('إنشاء نسخة لقاعدة البيانات')
-                ->icon('heroicon-o-circle-stack')
-                ->url(
-                    fn (): string => BackupResource::getUrl('create', [
-                        'scope' => 'database',
-                    ])
-                )
-                ->visible(
-                    fn (): bool => auth()->user()?->can('backups.create_database') ?? false
-                ),
-
             Action::make('createFullBackup')
-                ->label('إنشاء نسخة كاملة للنظام')
+                ->label('إنشاء نسخة احتياطية')
                 ->icon('heroicon-o-server-stack')
                 ->color('success')
                 ->url(
-                    fn (): string => BackupResource::getUrl('create', [
-                        'scope' => 'full',
-                    ])
+                    fn (): string => BackupResource::getUrl('create')
                 )
                 ->visible(
                     fn (): bool => auth()->user()?->can('backups.create_full') ?? false
@@ -62,7 +49,7 @@ class ListBackups extends ListRecords
                 )
                 ->schema([
                     FileUpload::make('archive')
-                        ->label('ملف النسخة الاحتياطية')
+                        ->label('ملف النسخة الاحتياطية الكاملة')
                         ->disk('local')
                         ->directory('backup-temp/external-restore')
                         ->visibility('private')
@@ -73,9 +60,9 @@ class ListBackups extends ListRecords
                         ->required()
                         ->live(),
                 ])
-                ->modalHeading('استعادة نسخة احتياطية خارجية')
+                ->modalHeading('استعادة نسخة احتياطية كاملة')
                 ->modalDescription(
-                    'ارفع ملف النسخة الاحتياطية. سيحدد النظام نطاق الاستعادة تلقائيًا حسب محتويات الملف، وستُنشأ نسخة وقائية قبل تنفيذ الاستعادة.'
+                    'ارفع ملف النسخة الاحتياطية الكاملة. سيستعيد النظام قاعدة البيانات وملفات التخزين، وستُنشأ نسخة وقائية قبل تنفيذ الاستعادة.'
                 )
                 ->modalSubmitActionLabel('بدء الاستعادة')
                 ->modalCancelActionLabel('إلغاء')
@@ -99,42 +86,25 @@ class ListBackups extends ListRecords
 
                     try {
                         if (! $disk->exists($archivePath)) {
-                            throw new \RuntimeException(
+                            throw new RuntimeException(
                                 'ملف النسخة الاحتياطية غير موجود.'
                             );
                         }
 
-                        $service = app(BackupRestoreService::class);
-
                         $absolutePath = $disk->path($archivePath);
 
-                        $inspection = $service->inspectArchive($absolutePath);
-
-                        $availableScopes = array_keys(
-                            $inspection['scopes'] ?? []
-                        );
-
-                        if (in_array('full', $availableScopes, true)) {
-                            $scope = 'full';
-                        } elseif (in_array('database', $availableScopes, true)) {
-                            $scope = 'database';
-                        } else {
-                            throw new \RuntimeException(
-                                'لم يتم العثور على نطاق استعادة صالح في النسخة الاحتياطية.'
-                            );
-                        }
-
-                        $service->restoreExternal(
-                            $absolutePath,
-                            $scope
+                        app(BackupRestoreService::class)->restoreExternal(
+                            $absolutePath
                         );
 
                         Notification::make()
-                            ->title('تمت الاستعادة بنجاح')
+                            ->title('تمت استعادة النسخة الاحتياطية الكاملة بنجاح')
                             ->success()
                             ->send();
 
                     } catch (Throwable $exception) {
+                        report($exception);
+
                         Notification::make()
                             ->title('تعذرت استعادة النسخة الاحتياطية')
                             ->body($exception->getMessage())

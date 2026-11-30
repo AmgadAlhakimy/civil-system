@@ -4,7 +4,6 @@ namespace App\Filament\Pages;
 
 use Filament\Pages\Page;
 use Filament\Panel;
-use Spatie\Permission\Models\Permission;
 
 class Dashboard extends Page
 {
@@ -33,23 +32,23 @@ class Dashboard extends Page
         return 'نظرة عامة على نظام السجل المدني';
     }
 
+    // Any logged-in user can open the URL, so the 403 page never appears
     public static function canAccess(): bool
     {
-        $user = auth()->user();
+        return auth()->check();
+    }
 
-        if ($user === null) {
-            return false;
+    // The sidebar item shows only for users with the permission
+    public static function shouldRegisterNavigation(): bool
+    {
+        return auth()->user()?->can('access_dashboard') ?? false;
+    }
+
+    // Users without the permission are sent to another page
+    public function mount(): void
+    {
+        if (! auth()->user()->can('access_dashboard')) {
+            $this->redirect(\App\Filament\Resources\Citizens\CitizenResource::getUrl('index'));
         }
-
-        $permissionExists = Permission::query()
-            ->where('name', 'access_dashboard')
-            ->where('guard_name', 'web')
-            ->exists();
-
-        if (! $permissionExists) {
-            return false;
-        }
-
-        return $user->hasPermissionTo('access_dashboard', 'web');
     }
 }

@@ -25,65 +25,14 @@ class BackupRestoreService
     ) {
     }
 
-    public function inspectArchive(string $archivePath): array
+    public function restore(Backup $backup): void
     {
-        if (! File::exists($archivePath)) {
-            throw new RuntimeException('ملف النسخة الاحتياطية غير موجود.');
-        }
-
-        $workingDirectory = storage_path(
-            'framework/backup-restore/inspect-' . Str::uuid()
-        );
-
-        try {
-            File::makeDirectory($workingDirectory, 0755, true);
-
-            $extractedPath = $workingDirectory .
-                DIRECTORY_SEPARATOR . 'selected';
-
-            $this->extractArchive($archivePath, $extractedPath);
-
-            $sqlPath = $this->getDatabaseSqlPath($extractedPath);
-
-            $this->validateSqlDump($sqlPath);
-
-            $scopes = [
-                'database' => 'قاعدة البيانات فقط',
-            ];
-
-            if ($this->supportsFullRestore($extractedPath)) {
-                $scopes['full'] = 'النظام كاملًا';
-            }
-
-            return [
-                'scopes' => $scopes,
-                'supports_full' => isset($scopes['full']),
-            ];
-        } finally {
-            File::deleteDirectory($workingDirectory);
-        }
-    }
-
-    public function restore(
-        Backup $backup,
-        string $scope = 'full'
-    ): void {
-        if (! in_array($scope, ['database', 'full'], true)) {
-            throw new RuntimeException('نطاق الاستعادة غير صالح.');
-        }
-
         if ($backup->status !== 'completed') {
             throw new RuntimeException('لا يمكن استعادة نسخة لم تكتمل.');
         }
 
         if (! $backup->file_path) {
             throw new RuntimeException('مسار النسخة الاحتياطية غير موجود.');
-        }
-
-        if ($scope === 'full' && $backup->backup_scope !== 'full') {
-            throw new RuntimeException(
-                'لا يمكن تنفيذ استعادة كاملة من نسخة قاعدة بيانات فقط.'
-            );
         }
 
         $diskName = config(
@@ -101,34 +50,25 @@ class BackupRestoreService
 
         $this->restoreArchive(
             $disk->path($backup->file_path),
-            $scope,
             $backup->name,
             $backup
         );
     }
 
-    public function restoreExternal(
-        string $archivePath,
-        string $scope
-    ): void {
-        if (! in_array($scope, ['database', 'full'], true)) {
-            throw new RuntimeException('نطاق الاستعادة غير صالح.');
-        }
-
+    public function restoreExternal(string $archivePath): void
+    {
         if (! File::exists($archivePath)) {
             throw new RuntimeException('ملف النسخة الخارجية غير موجود.');
         }
 
         $this->restoreArchive(
             $archivePath,
-            $scope,
             basename($archivePath)
         );
     }
 
     private function restoreArchive(
         string $archivePath,
-        string $scope,
         string $backupName,
         ?Backup $backup = null
     ): void {
@@ -177,16 +117,6 @@ class BackupRestoreService
 
             $this->validateSqlDump($sqlPath);
 
-            $availableScopes = $this->getAvailableScopes($extractedPath);
-
-            if (! in_array($scope, $availableScopes, true)) {
-                throw new RuntimeException(
-                    $scope === 'full'
-                        ? 'لا يمكن استعادة النظام كاملًا؛ النسخة لا تحتوي على ملفات النظام المطلوبة.'
-                        : 'نطاق الاستعادة غير متاح في هذه النسخة.'
-                );
-            }
-
             $this->validateDatabaseConnection();
 
             $diskName = config(
@@ -199,8 +129,7 @@ class BackupRestoreService
             $safetyBackup = $this->backupService->create(
                 'automatic',
                 'نسخة وقائية قبل استعادة النسخة: ' . $backupName,
-                auth()->id(),
-                'full'
+                auth()->id()
             );
 
             if (
@@ -229,24 +158,12 @@ class BackupRestoreService
 
             $this->validateSqlDump($rollbackSqlPath);
 
-            if (
-                $scope === 'full' &&
-                ! $this->supportsFullRestore($rollbackExtractedPath)
-            ) {
-                throw new RuntimeException(
-                    'النسخة الوقائية لا تحتوي على ملفات النظام المطلوبة للتراجع.'
-                );
-            }
-
             try {
-                if ($scope === 'full') {
-                    $filesChanged = true;
+                $filesChanged = true;
 
-                    $this->restoreFiles($extractedPath);
-                }
+                $this->restoreFiles($extractedPath);
 
                 $this->restoreDatabase($sqlPath);
-
             } catch (Throwable $exception) {
                 try {
                     if ($filesChanged) {
@@ -254,7 +171,6 @@ class BackupRestoreService
                     }
 
                     $this->restoreDatabase($rollbackSqlPath);
-
                 } catch (Throwable $rollbackException) {
                     $preserveWorkingDirectory = true;
 
@@ -283,10 +199,10 @@ class BackupRestoreService
                     'backup_id' => $backup?->id,
                     'backup_name' => $backupName,
                     'restore_source' => $backup ? 'registered' : 'external',
-                    'restore_scope' => $scope,
+                    'restore_scope' => 'full',
                     'safety_backup_id' => $safetyBackup->id,
                 ])
-                ->log('تم استعادة نسخة احتياطية بنجاح.');
+                ->log('تم استعادة نسخة احتياطية كاملة بنجاح.');
 
         } finally {
             if (! $preserveWorkingDirectory) {
@@ -297,28 +213,6 @@ class BackupRestoreService
 
             fclose($lock);
         }
-    }
-
-    private function getAvailableScopes(string $extractedPath): array
-    {
-        $scopes = ['database'];
-
-        if ($this->supportsFullRestore($extractedPath)) {
-            $scopes[] = 'full';
-        }
-
-        return $scopes;
-    }
-
-    private function supportsFullRestore(string $extractedPath): bool
-    {
-        return
-            File::isDirectory(
-                $extractedPath . DIRECTORY_SEPARATOR . 'private'
-            ) &&
-            File::isDirectory(
-                $extractedPath . DIRECTORY_SEPARATOR . 'public'
-            );
     }
 
     private function getDatabaseSqlPath(string $extractedPath): string
@@ -399,7 +293,7 @@ class BackupRestoreService
                 if (
                     $relativePath === '' ||
                     str_starts_with($relativePath, '/') ||
-                    preg_match('/^[A-Za-z]:/', $relativePath) ||
+                    preg_match('/^[A-Za-z]\:/', $relativePath) ||
                     in_array('..', explode('/', $relativePath), true) ||
                     str_contains($relativePath, "\0")
                 ) {
@@ -505,7 +399,7 @@ class BackupRestoreService
 
                 if (
                     preg_match(
-                        '/^\s*(?:\/\*!\s*\d+\s*)?(?:CREATE\s+(?:DATABASE|SCHEMA)\b|USE\s+[`"\']?[a-zA-Z0-9_$-]+[`"\']?\s*;)/i',
+                        "/^\\s*(?:\\/\\*!\\s*\\d+\\s*)?(?:CREATE\\s+(?:DATABASE|SCHEMA)\\b|USE\\s+[`\"']?[a-zA-Z0-9_$-]+[`\"']?\\s*;)/i",
                         $line
                     )
                 ) {

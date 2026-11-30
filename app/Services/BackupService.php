@@ -12,13 +12,8 @@ class BackupService
     public function create(
         string $type = 'automatic',
         ?string $notes = null,
-        ?string $userId = null,
-        string $scope = 'database'
+        ?string $userId = null
     ): Backup {
-        if (! in_array($scope, ['database', 'full'], true)) {
-            throw new RuntimeException('نطاق النسخة الاحتياطية غير صالح.');
-        }
-
         $diskName = config(
             'backup.backup.destination.disks.0',
             'local'
@@ -63,11 +58,7 @@ class BackupService
         $_SERVER['SystemRoot'] = $systemRoot;
         $_SERVER['WINDIR'] = $windir;
 
-        $commandOptions = $scope === 'database'
-            ? ['--only-db' => true]
-            : [];
-
-        $exitCode = Artisan::call('backup:run', $commandOptions);
+        $exitCode = Artisan::call('backup:run');
 
         if ($exitCode !== 0) {
             $output = Artisan::output();
@@ -133,7 +124,6 @@ class BackupService
             'file_path' => $filePath,
             'file_size' => $fileSize,
             'type' => $type,
-            'backup_scope' => $scope,
             'status' => 'completed',
             'notes' => $notes,
             'created_by' => $userId,

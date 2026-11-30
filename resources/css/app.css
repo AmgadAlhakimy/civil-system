@@ -28,6 +28,20 @@
     --color-accent-foreground: var(--color-white);
 }
 
+/* ألوان Tailwind الخاصة بالبوابة، وتُربط بالثيم المختار في Blade */
+@theme inline {
+    --color-primary-50: var(--app-primary-50);
+    --color-primary-100: var(--app-primary-100);
+    --color-primary-200: var(--app-primary-200);
+    --color-primary-300: var(--app-primary-300);
+    --color-primary-400: var(--app-primary-400);
+    --color-primary-500: var(--app-primary-500);
+    --color-primary-600: var(--app-primary-600);
+    --color-primary-700: var(--app-primary-700);
+    --color-primary-800: var(--app-primary-800);
+    --color-primary-900: var(--app-primary-900);
+}
+
 @layer theme {
     .dark {
         --color-accent: var(--color-white);
@@ -37,7 +51,6 @@
 }
 
 @layer base {
-
     *,
     ::after,
     ::before,
@@ -47,12 +60,49 @@
     }
 }
 
+/* خط Cairo محلي للبوابة فقط حتى لا يتغير خط لوحة Filament */
+@font-face {
+    font-family: 'Cairo';
+    src: url('/fonts/cairo/Cairo-Regular.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cairo';
+    src: url('/fonts/cairo/Cairo-Medium.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cairo';
+    src: url('/fonts/cairo/Cairo-SemiBold.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cairo';
+    src: url('/fonts/cairo/Cairo-Bold.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 700 800;
+    font-display: swap;
+}
+
+.portal-font {
+    font-family: 'Cairo', sans-serif;
+}
+
 [data-flux-field] {
     @apply grid gap-2;
 }
 
 [data-flux-label] {
-    @apply  !mb-0 !leading-tight;
+    @apply !mb-0 !leading-tight;
 }
 
 input:focus[data-flux-control],

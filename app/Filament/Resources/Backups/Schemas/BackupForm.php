@@ -13,9 +13,9 @@ class BackupForm
     {
         return $schema
             ->components([
-                Section::make('إنشاء نسخة احتياطية')
+                Section::make('إنشاء نسخة احتياطية كاملة')
                     ->description(
-                        'سيتم تحديد نطاق النسخة الاحتياطية تلقائيًا حسب زر الإنشاء الذي اخترته.'
+                        'سيتم إنشاء نسخة احتياطية تشمل قاعدة البيانات وملفات النظام بالكامل.'
                     )
                     ->icon('heroicon-o-archive-box')
                     ->schema([

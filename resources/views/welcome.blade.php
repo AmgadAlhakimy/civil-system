@@ -7,17 +7,7 @@
 
     <title>السجل المدني | البوابة الإلكترونية</title>
 
-    {{-- الخط --}}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-    {{-- Tailwind CSS --}}
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css'])
 
     @php
         use App\Services\SettingService;
@@ -95,40 +85,12 @@
         }
     </style>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
 
-                    fontFamily: {
-                        sans: ['Cairo', 'sans-serif'],
-                    },
-
-                    colors: {
-
-                        primary: {
-                            50: 'var(--app-primary-50)',
-                            100: 'var(--app-primary-100)',
-                            200: 'var(--app-primary-200)',
-                            300: 'var(--app-primary-300)',
-                            400: 'var(--app-primary-400)',
-                            500: 'var(--app-primary-500)',
-                            600: 'var(--app-primary-600)',
-                            700: 'var(--app-primary-700)',
-                            800: 'var(--app-primary-800)',
-                            900: 'var(--app-primary-900)',
-                        },
-
-                    }
-                }
-            }
-        }
-    </script>
 
 </head>
 
 
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+<body class="portal-font bg-slate-50 text-slate-800 antialiased">
 
 
 {{-- =========================================================

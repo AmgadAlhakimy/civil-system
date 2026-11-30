@@ -279,6 +279,7 @@ class RolesAndPermissionsSeeder extends Seeder
             */
 
             ['name' => 'settings.backup', 'name_ar' => 'إدارة إعدادات النسخ الاحتياطي', 'module' => 'settings', 'action' => 'backup', 'description' => 'إدارة إعدادات النسخ الاحتياطي التلقائي'],
+            ['name' => 'settings.general', 'name_ar' => 'إدارة الإعدادات العامة', 'module' => 'settings', 'action' => 'general', 'description' => 'إدارة إعدادات النظام العامة'],
         ];
 
         /*

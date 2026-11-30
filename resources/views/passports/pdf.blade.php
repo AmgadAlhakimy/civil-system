@@ -30,6 +30,7 @@
         html,
         body {
             width: 100%;
+            height: 100%;
             margin: 0;
             padding: 0;
             direction: ltr;
@@ -37,15 +38,24 @@
             color: #1e293b;
         }
 
+        /* حاوية التوسيط العمودي والأفقي لصفحة A4 (297mm - 20mm هوامش = 277mm) */
         .page-wrapper {
             width: 100%;
-            padding-top: 8mm;
+            height: 277mm;
+            display: table;
+        }
+
+        .page-cell {
+            display: table-cell;
+            width: 100%;
+            height: 277mm;
+            vertical-align: middle;
+            text-align: center;
         }
 
         .passport-page {
             width: 186mm;
-            margin-left: auto;
-            margin-right: auto;
+            margin: 0 auto;
             border: 1.5px solid #94a3b8;
             border-radius: 3mm;
             padding: 4mm 5mm;
@@ -53,6 +63,7 @@
             position: relative;
             overflow: hidden;
             page-break-inside: avoid;
+            text-align: left;
         }
 
         .passport-watermark {
@@ -470,154 +481,156 @@
 @endphp
 
 <div class="page-wrapper">
-    <div class="passport-page">
+    <div class="page-cell">
+        <div class="passport-page">
 
-        @if ($logoData)
-            <img src="{{ $logoData }}" class="passport-watermark" alt="">
-        @endif
+            @if ($logoData)
+                <img src="{{ $logoData }}" class="passport-watermark" alt="">
+            @endif
 
-        <div class="passport-content">
+            <div class="passport-content">
 
-            <table class="top-header">
-                <tr>
-                    <td class="top-left">
-                        <div class="en-country">REPUBLIC OF YEMEN</div>
-                        <div class="en-doc-title">PASSPORT</div>
-                    </td>
-                    <td class="top-center">
-                        @if ($logoData)
-                            <img src="{{ $logoData }}" class="emblem-img" alt="Emblem">
-                        @endif
-                    </td>
-                    <td class="top-right">
-                        <div class="ar-country">{{ $shapeArabic('الجمهورية اليمنية') }}</div>
-                        <div class="ar-doc-title">{{ $shapeArabic('جواز سفر') }}</div>
-                    </td>
-                </tr>
-            </table>
+                <table class="top-header">
+                    <tr>
+                        <td class="top-left">
+                            <div class="en-country">REPUBLIC OF YEMEN</div>
+                            <div class="en-doc-title">PASSPORT</div>
+                        </td>
+                        <td class="top-center">
+                            @if ($logoData)
+                                <img src="{{ $logoData }}" class="emblem-img" alt="Emblem">
+                            @endif
+                        </td>
+                        <td class="top-right">
+                            <div class="ar-country">{{ $shapeArabic('الجمهورية اليمنية') }}</div>
+                            <div class="ar-doc-title">{{ $shapeArabic('جواز سفر') }}</div>
+                        </td>
+                    </tr>
+                </table>
 
-            <table class="meta-strip">
-                <tr>
-                    <td class="meta-cell" style="width: 18%;">
-                        <div class="lbl-pair">
-                            <span class="lbl-en">TYPE</span>
-                            <span class="lbl-ar">{{ $shapeArabic('النوع') }}</span>
-                        </div>
-                        <div class="meta-val-en">{{ $typeCode }}</div>
-                    </td>
+                <table class="meta-strip">
+                    <tr>
+                        <td class="meta-cell" style="width: 18%;">
+                            <div class="lbl-pair">
+                                <span class="lbl-en">TYPE</span>
+                                <span class="lbl-ar">{{ $shapeArabic('النوع') }}</span>
+                            </div>
+                            <div class="meta-val-en">{{ $typeCode }}</div>
+                        </td>
 
-                    <td class="meta-cell" style="width: 34%;">
-                        <div class="lbl-pair">
-                            <span class="lbl-en">COUNTRY CODE</span>
-                            <span class="lbl-ar">{{ $shapeArabic('رمز البلد') }}</span>
-                        </div>
-                        <div class="meta-val-en">YEM</div>
-                    </td>
+                        <td class="meta-cell" style="width: 34%;">
+                            <div class="lbl-pair">
+                                <span class="lbl-en">COUNTRY CODE</span>
+                                <span class="lbl-ar">{{ $shapeArabic('رمز البلد') }}</span>
+                            </div>
+                            <div class="meta-val-en">YEM</div>
+                        </td>
 
-                    <td class="meta-cell" style="width: 48%;">
-                        <div class="lbl-pair lbl-pair-right">
-                            <span class="lbl-en">PASSPORT NO.</span>
-                            <span class="lbl-ar">{{ $shapeArabic('رقم جواز السفر') }}</span>
-                        </div>
-                        <div class="passport-no-val">{{ $passport->passport_number ?: '-' }}</div>
-                    </td>
-                </tr>
-            </table>
+                        <td class="meta-cell" style="width: 48%;">
+                            <div class="lbl-pair lbl-pair-right">
+                                <span class="lbl-en">PASSPORT NO.</span>
+                                <span class="lbl-ar">{{ $shapeArabic('رقم جواز السفر') }}</span>
+                            </div>
+                            <div class="passport-no-val">{{ $passport->passport_number ?: '-' }}</div>
+                        </td>
+                    </tr>
+                </table>
 
-            <table class="main-body">
-                <tr>
-                    <td class="photo-col">
-                        @if ($photoData)
-                            <img src="{{ $photoData }}" class="photo-box" alt="Passport Photo">
-                        @else
-                            <div class="photo-placeholder">{{ $shapeArabic('صورة') }}</div>
-                        @endif
-                    </td>
+                <table class="main-body">
+                    <tr>
+                        <td class="photo-col">
+                            @if ($photoData)
+                                <img src="{{ $photoData }}" class="photo-box" alt="Passport Photo">
+                            @else
+                                <div class="photo-placeholder">{{ $shapeArabic('صورة') }}</div>
+                            @endif
+                        </td>
 
-                    <td class="fields-col">
-                        <table class="fields-table">
-                            <tr class="field-block">
-                                <td class="f-en-label">SURNAME</td>
-                                <td class="f-en-val">{{ $surnameEn }}</td>
-                                <td class="f-ar-val">{{ $shapeArabic($surnameAr ?: '-') }}</td>
-                                <td class="f-ar-label">{{ $shapeArabic('اللقب') }}</td>
-                            </tr>
+                        <td class="fields-col">
+                            <table class="fields-table">
+                                <tr class="field-block">
+                                    <td class="f-en-label">SURNAME</td>
+                                    <td class="f-en-val">{{ $surnameEn }}</td>
+                                    <td class="f-ar-val">{{ $shapeArabic($surnameAr ?: '-') }}</td>
+                                    <td class="f-ar-label">{{ $shapeArabic('اللقب') }}</td>
+                                </tr>
 
-                            <tr class="field-block">
-                                <td class="f-en-label">GIVEN NAMES</td>
-                                <td class="f-en-val">{{ $givenNameEn }}</td>
-                                <td class="f-ar-val">{{ $shapeArabic($givenNameAr ?: '-') }}</td>
-                                <td class="f-ar-label">{{ $shapeArabic('الاسم') }}</td>
-                            </tr>
+                                <tr class="field-block">
+                                    <td class="f-en-label">GIVEN NAMES</td>
+                                    <td class="f-en-val">{{ $givenNameEn }}</td>
+                                    <td class="f-ar-val">{{ $shapeArabic($givenNameAr ?: '-') }}</td>
+                                    <td class="f-ar-label">{{ $shapeArabic('الاسم') }}</td>
+                                </tr>
 
-                            <tr class="field-block">
-                                <td class="f-en-label">PROFESSION</td>
-                                <td class="f-en-val">{{ $occupationEn }}</td>
-                                <td class="f-ar-val">{{ $shapeArabic($occupationAr) }}</td>
-                                <td class="f-ar-label">{{ $shapeArabic('المهنة') }}</td>
-                            </tr>
+                                <tr class="field-block">
+                                    <td class="f-en-label">PROFESSION</td>
+                                    <td class="f-en-val">{{ $occupationEn }}</td>
+                                    <td class="f-ar-val">{{ $shapeArabic($occupationAr) }}</td>
+                                    <td class="f-ar-label">{{ $shapeArabic('المهنة') }}</td>
+                                </tr>
 
-                            <tr class="field-block">
-                                <td class="f-en-label">PLACE OF BIRTH</td>
-                                <td class="f-en-val">{{ $birthPlaceEn }}</td>
-                                <td class="f-ar-val">{{ $shapeArabic($birthPlaceAr) }}</td>
-                                <td class="f-ar-label">{{ $shapeArabic('محل الميلاد') }}</td>
-                            </tr>
+                                <tr class="field-block">
+                                    <td class="f-en-label">PLACE OF BIRTH</td>
+                                    <td class="f-en-val">{{ $birthPlaceEn }}</td>
+                                    <td class="f-ar-val">{{ $shapeArabic($birthPlaceAr) }}</td>
+                                    <td class="f-ar-label">{{ $shapeArabic('محل الميلاد') }}</td>
+                                </tr>
 
-                            <tr class="field-block">
-                                <td class="split-en-left">
-                                    <span class="mini-lbl-en">DATE OF BIRTH</span>
-                                    <span class="mini-val-en">{{ $birthDateStr }}</span>
-                                </td>
-                                <td class="split-en-right">
-                                    <span class="mini-lbl-en">SEX</span>
-                                    <span class="mini-val-en">{{ $sexCode }}</span>
-                                </td>
-                                <td class="split-ar-left">
-                                    <span class="mini-lbl-ar">{{ $shapeArabic('الجنس') }}</span>
-                                    <span class="mini-val-ar">{{ $shapeArabic($sexAr) }}</span>
-                                </td>
-                                <td class="split-ar-right">
-                                    <span class="mini-lbl-ar">{{ $shapeArabic('تاريخ الميلاد') }}</span>
-                                    <span class="mini-val-ar">{{ $birthDateStr }}</span>
-                                </td>
-                            </tr>
+                                <tr class="field-block">
+                                    <td class="split-en-left">
+                                        <span class="mini-lbl-en">DATE OF BIRTH</span>
+                                        <span class="mini-val-en">{{ $birthDateStr }}</span>
+                                    </td>
+                                    <td class="split-en-right">
+                                        <span class="mini-lbl-en">SEX</span>
+                                        <span class="mini-val-en">{{ $sexCode }}</span>
+                                    </td>
+                                    <td class="split-ar-left">
+                                        <span class="mini-lbl-ar">{{ $shapeArabic('الجنس') }}</span>
+                                        <span class="mini-val-ar">{{ $shapeArabic($sexAr) }}</span>
+                                    </td>
+                                    <td class="split-ar-right">
+                                        <span class="mini-lbl-ar">{{ $shapeArabic('تاريخ الميلاد') }}</span>
+                                        <span class="mini-val-ar">{{ $birthDateStr }}</span>
+                                    </td>
+                                </tr>
 
-                            <tr class="field-block">
-                                <td class="split-en-left">
-                                    <span class="mini-lbl-en">DATE OF ISSUE</span>
-                                    <span class="mini-val-en">{{ $issueDateStr }}</span>
-                                </td>
-                                <td class="split-en-right">
-                                    <span class="mini-lbl-en">DATE OF EXPIRY</span>
-                                    <span class="mini-val-en">{{ $expiryDateStr }}</span>
-                                </td>
-                                <td class="split-ar-left">
-                                    <span class="mini-lbl-ar">{{ $shapeArabic('تاريخ الانتهاء') }}</span>
-                                    <span class="mini-val-ar">{{ $expiryDateStr }}</span>
-                                </td>
-                                <td class="split-ar-right">
-                                    <span class="mini-lbl-ar">{{ $shapeArabic('تاريخ الإصدار') }}</span>
-                                    <span class="mini-val-ar">{{ $issueDateStr }}</span>
-                                </td>
-                            </tr>
+                                <tr class="field-block">
+                                    <td class="split-en-left">
+                                        <span class="mini-lbl-en">DATE OF ISSUE</span>
+                                        <span class="mini-val-en">{{ $issueDateStr }}</span>
+                                    </td>
+                                    <td class="split-en-right">
+                                        <span class="mini-lbl-en">DATE OF EXPIRY</span>
+                                        <span class="mini-val-en">{{ $expiryDateStr }}</span>
+                                    </td>
+                                    <td class="split-ar-left">
+                                        <span class="mini-lbl-ar">{{ $shapeArabic('تاريخ الانتهاء') }}</span>
+                                        <span class="mini-val-ar">{{ $expiryDateStr }}</span>
+                                    </td>
+                                    <td class="split-ar-right">
+                                        <span class="mini-lbl-ar">{{ $shapeArabic('تاريخ الإصدار') }}</span>
+                                        <span class="mini-val-ar">{{ $issueDateStr }}</span>
+                                    </td>
+                                </tr>
 
-                            <tr class="field-block">
-                                <td class="f-en-label">ISSUING AUTHORITY</td>
-                                <td class="f-en-val">{{ $authorityEn }}</td>
-                                <td class="f-ar-val">{{ $shapeArabic($authorityAr) }}</td>
-                                <td class="f-ar-label">{{ $shapeArabic('جهة الإصدار') }}</td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            </table>
+                                <tr class="field-block">
+                                    <td class="f-en-label">ISSUING AUTHORITY</td>
+                                    <td class="f-en-val">{{ $authorityEn }}</td>
+                                    <td class="f-ar-val">{{ $shapeArabic($authorityAr) }}</td>
+                                    <td class="f-ar-label">{{ $shapeArabic('جهة الإصدار') }}</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
 
-            <div class="mrz-box">
-                <div>{{ $mrzLine1 }}</div>
-                <div>{{ $mrzLine2 }}</div>
+                <div class="mrz-box">
+                    <div>{{ $mrzLine1 }}</div>
+                    <div>{{ $mrzLine2 }}</div>
+                </div>
+
             </div>
-
         </div>
     </div>
 </div>

@@ -23,6 +23,8 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\HtmlString;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class AdminPanelProvider extends PanelProvider
@@ -31,27 +33,37 @@ class AdminPanelProvider extends PanelProvider
     {
         $settings = app(SettingService::class);
 
-        $themeName = $settings->get('theme', 'cyan');
-
-        $theme = Themes::get($themeName);
+        $logo = $settings->get('brand_logo');
+        $systemName = $settings->get('system_name', 'السجل المدني');
+        $name = e($systemName);
 
         return $panel
             ->default()
             ->id('admin')
             ->path('dashboard')
+            ->darkMode(false)
             ->login(\App\Filament\Pages\Auth\Login::class)
-            ->brandName('السجل المدني')
+            ->brandName($systemName)
+            ->brandLogo(new HtmlString(
+                '<div id="civil-brand-container" style="display:flex; align-items:center; gap:8px;">'
+                . ($logo
+                    ? '<img src="' . e(Storage::disk('public')->url($logo)) . '" style="height:2.5rem; object-fit:contain;">'
+                    : '')
+                . '<span class="text-xl font-bold tracking-tight text-gray-950 dark:text-white">'
+                . $name
+                . '</span>'
+                . '</div>'
+            ))
+            ->brandLogoHeight('2.5rem')
+            ->favicon(
+                $logo
+                    ? Storage::disk('public')->url($logo)
+                    : asset('favicon.ico')
+            )
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->renderHook(
                 'panels::head.end',
-                fn (): string => view('filament.theme', [
-                    'theme' => Themes::get(
-                        app(SettingService::class)->get(
-                            'theme',
-                            'cyan'
-                        )
-                    ),
-                ])->render(),
+                fn (): string => view('filament.theme')->render(),
             )
             ->renderHook(
                 'panels::body.end',
@@ -74,10 +86,37 @@ document.addEventListener('livewire:init', function () {
         disableHtmlValidation();
     });
 });
+
+window.addEventListener('civil-brand-updated', function (event) {
+    const container = document.getElementById('civil-brand-container');
+
+    if (!container) {
+        return;
+    }
+
+    container.replaceChildren();
+
+    if (event.detail.logoUrl) {
+        const img = document.createElement('img');
+
+        img.src = event.detail.logoUrl;
+        img.style.height = '2.5rem';
+        img.style.objectFit = 'contain';
+
+        container.appendChild(img);
+    }
+
+    const span = document.createElement('span');
+
+    span.className = 'text-xl font-bold tracking-tight text-gray-950 dark:text-white';
+    span.textContent = event.detail.systemName || 'السجل المدني';
+
+    container.appendChild(span);
+});
 </script>
 HTML
             )
-            ->colors($theme['colors'])
+            ->colors(Themes::get('cyan')['colors'])
             ->sidebarCollapsibleOnDesktop()
             ->sidebarWidth('240px')
             ->globalSearch()

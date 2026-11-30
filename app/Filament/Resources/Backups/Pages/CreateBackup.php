@@ -8,50 +8,39 @@ use App\Services\BackupService;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
-use Livewire\Attributes\Locked;
 use Throwable;
 
 class CreateBackup extends CreateRecord
 {
     protected static string $resource = BackupResource::class;
 
-    #[Locked]
-    public string $backupScope = 'database';
-
     public function mount(): void
     {
-        $scope = request()->query('scope', 'database');
-
         abort_unless(
-            in_array($scope, ['database', 'full'], true),
-            404
-        );
-
-        $permission = $scope === 'database'
-            ? 'backups.create_database'
-            : 'backups.create_full';
-
-        abort_unless(
-            auth()->user()?->can($permission),
+            auth()->user()?->can('backups.create_full'),
             403
         );
 
         parent::mount();
+    }
 
-        $this->backupScope = $scope;
+    protected function getFormActions(): array
+    {
+        return [
+            $this->getCreateFormAction(),
+            $this->getCancelFormAction(),
+        ];
     }
 
     protected function getCreateFormAction(): Action
     {
         return parent::getCreateFormAction()
-            ->label('إنشاء نسخة احتياطية')
+            ->label('إنشاء نسخة احتياطية كاملة')
             ->icon('heroicon-o-archive-box-arrow-down')
             ->requiresConfirmation()
-            ->modalHeading('تأكيد إنشاء نسخة احتياطية')
+            ->modalHeading('تأكيد إنشاء نسخة احتياطية كاملة')
             ->modalDescription(
-                $this->backupScope === 'full'
-                    ? 'سيتم إنشاء نسخة كاملة تشمل قاعدة البيانات وملفات النظام المهمة. قد تستغرق العملية بعض الوقت.'
-                    : 'سيتم إنشاء نسخة من قاعدة البيانات فقط. قد تستغرق العملية بعض الوقت.'
+                'سيتم إنشاء نسخة احتياطية كاملة تشمل قاعدة البيانات وملفات النظام المهمة. قد تستغرق العملية بعض الوقت.'
             )
             ->modalSubmitActionLabel('نعم، إنشاء النسخة')
             ->modalCancelActionLabel('إلغاء');
@@ -59,12 +48,8 @@ class CreateBackup extends CreateRecord
 
     protected function handleRecordCreation(array $data): Backup
     {
-        $permission = $this->backupScope === 'database'
-            ? 'backups.create_database'
-            : 'backups.create_full';
-
         abort_unless(
-            auth()->user()?->can($permission),
+            auth()->user()?->can('backups.create_full'),
             403
         );
 
@@ -72,14 +57,16 @@ class CreateBackup extends CreateRecord
             return app(BackupService::class)->create(
                 type: 'manual',
                 notes: $data['notes'] ?? null,
-                userId: auth()->id(),
-                scope: $this->backupScope
+                userId: auth()->id()
             );
         } catch (Throwable $e) {
+            report($e);
+
             Notification::make()
                 ->title('فشل إنشاء النسخة الاحتياطية')
                 ->body($e->getMessage())
                 ->danger()
+                ->persistent()
                 ->send();
 
             $this->halt();
@@ -90,6 +77,6 @@ class CreateBackup extends CreateRecord
 
     protected function getCreatedNotificationTitle(): ?string
     {
-        return 'تم إنشاء النسخة الاحتياطية بنجاح';
+        return 'تم إنشاء النسخة الاحتياطية الكاملة بنجاح';
     }
 }

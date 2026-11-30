@@ -39,13 +39,6 @@ return new class extends Migration
 
             $table->enum('gender', ['male', 'female']);
 
-            $table->enum('marital_status', [
-                'single',
-                'married',
-                'divorced',
-                'widowed',
-            ]);
-
             $table->string('occupation', 100)->nullable();
             $table->string('occupation_en', 100)->nullable();
 
@@ -55,7 +48,6 @@ return new class extends Migration
             $table->string('email', 100)->nullable();
 
             $table->string('photo')->nullable();
-            $table->longText('face_data')->nullable();
             $table->longText('fingerprint_data')->nullable();
 
             $table->boolean('is_active')->default(false);
