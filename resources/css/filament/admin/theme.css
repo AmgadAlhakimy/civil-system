@@ -36,6 +36,48 @@ body::-webkit-scrollbar,
     display: none;
 }
 
+/*
+|--------------------------------------------------------------------------
+| Full Page Screenshot Sidebar & Topbar Fix
+|--------------------------------------------------------------------------
+*/
+/*.fi-layout {*/
+/*    min-height: 100vh !important;*/
+/*    align-items: stretch !important;*/
+/*}*/
+
+/*.fi-sidebar {*/
+/*    position: sticky !important;*/
+/*    top: 0 !important;*/
+/*    align-self: flex-start !important;*/
+/*    height: auto !important;*/
+/*    min-height: 100vh !important;*/
+/*    max-height: none !important;*/
+/*}*/
+
+/*.fi-sidebar-nav {*/
+/*    height: auto !important;*/
+/*    max-height: none !important;*/
+/*    overflow: visible !important;*/
+/*}*/
+
+/*.fi-topbar {*/
+/*    position: sticky !important;*/
+/*    top: 0 !important;*/
+/*    z-index: 30 !important;*/
+/*    background-color: var(--app-surface) !important;*/
+/*}*/
+/*
+|--------------------------------------------------------------------------
+| Topbar Sticky Fix
+|--------------------------------------------------------------------------
+*/
+/*.fi-topbar {*/
+/*    position: sticky !important;*/
+/*    top: 0 !important;*/
+/*    z-index: 30 !important;*/
+/*    background-color: var(--app-surface) !important;*/
+/*}*/
 
 /*
 |--------------------------------------------------------------------------
