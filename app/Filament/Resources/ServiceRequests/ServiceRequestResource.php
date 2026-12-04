@@ -2,8 +2,6 @@
 
 namespace App\Filament\Resources\ServiceRequests;
 
-use App\Filament\Resources\ServiceRequests\Pages\CreateServiceRequest;
-use App\Filament\Resources\ServiceRequests\Pages\EditServiceRequest;
 use App\Filament\Resources\ServiceRequests\Pages\ListServiceRequests;
 use App\Filament\Resources\ServiceRequests\Pages\ViewServiceRequest;
 use App\Filament\Resources\ServiceRequests\Schemas\ServiceRequestForm;
@@ -35,11 +33,6 @@ class ServiceRequestResource extends Resource
         return auth()->user()?->can('service_requests.view') ?? false;
     }
 
-    public static function canCreate(): bool
-    {
-        return auth()->user()?->can('service_requests.create') ?? false;
-    }
-
     public static function canView(Model $record): bool
     {
         return auth()->user()?->can('service_requests.view') ?? false;
@@ -47,37 +40,37 @@ class ServiceRequestResource extends Resource
 
     public static function canEdit(Model $record): bool
     {
-        return auth()->user()?->can('service_requests.update') ?? false;
+        return false;
     }
 
     public static function canDelete(Model $record): bool
     {
-        return auth()->user()?->can('service_requests.delete') ?? false;
+        return false;
     }
 
     public static function canDeleteAny(): bool
     {
-        return auth()->user()?->can('service_requests.delete') ?? false;
+        return false;
     }
 
     public static function canRestore(Model $record): bool
     {
-        return auth()->user()?->can('service_requests.restore') ?? false;
+        return false;
     }
 
     public static function canRestoreAny(): bool
     {
-        return auth()->user()?->can('service_requests.restore') ?? false;
+        return false;
     }
 
     public static function canForceDelete(Model $record): bool
     {
-        return auth()->user()?->can('service_requests.force_delete') ?? false;
+        return false;
     }
 
     public static function canForceDeleteAny(): bool
     {
-        return auth()->user()?->can('service_requests.force_delete') ?? false;
+        return false;
     }
 
     public static function form(Schema $schema): Schema
@@ -104,9 +97,7 @@ class ServiceRequestResource extends Resource
     {
         return [
             'index' => ListServiceRequests::route('/'),
-            'create' => CreateServiceRequest::route('/create'),
             'view' => ViewServiceRequest::route('/{record}'),
-            'edit' => EditServiceRequest::route('/{record}/edit'),
         ];
     }
 

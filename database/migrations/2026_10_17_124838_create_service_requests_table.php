@@ -22,14 +22,19 @@ return new class extends Migration
             $table->string('category', 50);
             $table->string('title', 255);
 
-            $table->decimal('amount', 10, 2)->default(0);
+            $table->decimal('amount', 12, 2)->default(0);
             $table->string('currency', 3)->default('YER');
             $table->string('payment_method', 50)->nullable();
+            $table->string('payment_reference', 100)->nullable();
             $table->string('payment_status', 20)->default('pending');
+            $table->timestamp('paid_at')->nullable();
 
             $table->string('status', 30)->default('pending');
             $table->text('rejection_reason')->nullable();
+            $table->text('review_notes')->nullable();
+            $table->timestamp('submitted_at')->nullable();
             $table->timestamp('reviewed_at')->nullable();
+            $table->timestamp('approved_at')->nullable();
 
             $table->json('data')->nullable();
             $table->json('documents')->nullable();
@@ -40,7 +45,7 @@ return new class extends Migration
             $table->foreign('user_id')
                 ->references('id')
                 ->on('users')
-                ->cascadeOnDelete();
+                ->restrictOnDelete();
 
             $table->foreign('citizen_id')
                 ->references('id')
@@ -57,13 +62,12 @@ return new class extends Migration
                 ->on('users')
                 ->nullOnDelete();
 
-            $table->index('user_id');
-            $table->index('service_key');
-            $table->index('category');
-            $table->index('status');
-            $table->index('payment_status');
             $table->index(['user_id', 'status']);
             $table->index(['service_key', 'status']);
+            $table->index(['branch_id', 'status']);
+            $table->index(['status', 'created_at']);
+            $table->index('category');
+            $table->index('payment_status');
         });
     }
 

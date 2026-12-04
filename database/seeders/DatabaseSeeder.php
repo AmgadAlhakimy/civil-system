@@ -44,6 +44,7 @@ class DatabaseSeeder extends Seeder
             DeathCertificateSeeder::class,
             SettingSeeder::class,
             ServiceFeeSeeder::class,
+            ServiceRequestSeeder::class,
         ]);
     }
 }

@@ -31,9 +31,14 @@ class ServiceRequest extends Model
         'amount',
         'currency',
         'payment_method',
+        'payment_reference',
         'payment_status',
+        'paid_at',
         'status',
         'rejection_reason',
+        'review_notes',
+        'submitted_at',
+        'approved_at',
         'is_resubmittable',
         'resubmission_count',
         'last_resubmitted_at',
@@ -46,7 +51,10 @@ class ServiceRequest extends Model
         'data' => 'array',
         'documents' => 'array',
         'amount' => 'decimal:2',
+        'paid_at' => 'datetime',
+        'submitted_at' => 'datetime',
         'reviewed_at' => 'datetime',
+        'approved_at' => 'datetime',
         'is_resubmittable' => 'boolean',
         'resubmission_count' => 'integer',
         'last_resubmitted_at' => 'datetime',
@@ -60,9 +68,6 @@ class ServiceRequest extends Model
             ->dontSubmitEmptyLogs();
     }
 
-    // ═══════════════════════════════════════════════════════════
-    // توليد رقم طلب فريد بصيغة REQ-YYYYMMDD-XXXX
-    // ═══════════════════════════════════════════════════════════
     public static function generateRequestNumber(string $prefix = 'REQ'): string
     {
         $date = now()->format('Ymd');
@@ -80,32 +85,29 @@ class ServiceRequest extends Model
             $nextNumber = 1;
         }
 
-        return $fullPrefix . str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
+        return $fullPrefix . str_pad($nextNumber, 4, STR_PAD_LEFT);
     }
 
-    // ═══════════════════════════════════════════════════════════
-    // Accessors
-    // ═══════════════════════════════════════════════════════════
     public function getCategoryLabelAttribute(): string
     {
         return match ($this->category) {
-            'id_card'     => 'بطاقة شخصية',
+            'id_card' => 'بطاقة شخصية',
             'certificate' => 'شهادة',
-            'passport'    => 'جواز سفر',
+            'passport' => 'جواز سفر',
             'family_card' => 'بطاقة عائلية',
             'appointment' => 'موعد',
-            default       => $this->category ?? '',
+            default => $this->category ?? '',
         };
     }
 
     public function getStatusLabelAttribute(): string
     {
         return match ($this->status) {
-            'pending'    => 'قيد الانتظار',
+            'pending' => 'قيد الانتظار',
             'processing' => 'قيد المراجعة',
-            'approved'   => 'مقبول',
-            'rejected'   => 'مرفوض',
-            default      => $this->status ?? '',
+            'approved' => 'مقبول',
+            'rejected' => 'مرفوض',
+            default => $this->status ?? '',
         };
     }
 
@@ -113,9 +115,9 @@ class ServiceRequest extends Model
     {
         return match ($this->payment_status) {
             'pending' => 'غير مدفوع',
-            'paid'    => 'مدفوع',
-            'failed'  => 'فشل الدفع',
-            default   => $this->payment_status ?? '',
+            'paid' => 'مدفوع',
+            'failed' => 'فشل الدفع',
+            default => $this->payment_status ?? '',
         };
     }
 
@@ -124,9 +126,6 @@ class ServiceRequest extends Model
         return number_format((float) $this->amount, 0) . ' ' . ($this->currency ?? 'YER');
     }
 
-    // ═══════════════════════════════════════════════════════════
-    // Relations
-    // ═══════════════════════════════════════════════════════════
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');

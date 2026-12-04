@@ -184,6 +184,7 @@ class ViewServiceRequest extends ViewRecord
                         ->maxLength(1000)
                         ->rows(4)
                         ->placeholder('مثال: صورة المستند غير واضحة، يرجى إعادة رفع صورة واضحة للوجهين...'),
+
                     Toggle::make('is_resubmittable')
                         ->label('السماح للمواطن بتعديل الطلب وإعادة إرساله')
                         ->helperText('اترك الخيار مفعّلًا عند وجود مستند ناقص أو صورة غير واضحة أو بيانات قابلة للتصحيح.')
@@ -222,17 +223,6 @@ class ViewServiceRequest extends ViewRecord
                         ->body($result['error'] ?? 'حدث خطأ أثناء تحديث الطلب.')
                         ->send();
                 }),
-
-            Action::make('edit')
-                ->label('تعديل بيانات الطلب')
-                ->icon('heroicon-o-pencil-square')
-                ->color('gray')
-                ->url(fn (ServiceRequest $record): string =>
-                    ServiceRequestResource::getUrl('edit', ['record' => $record])
-                )
-                ->visible(fn (): bool =>
-                    auth()->user()?->can('service_requests.update') ?? false
-                ),
         ];
     }
 }
