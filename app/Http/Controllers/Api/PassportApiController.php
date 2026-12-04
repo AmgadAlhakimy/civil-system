@@ -100,4 +100,81 @@ class PassportApiController extends Controller
             'data' => $passport,
         ]);
     }
+
+    /**
+     * البحث عن جواز السفر برقم الجواز وجلب بيانات المواطن المرتبط به.
+     * يستخدم في نموذج تجديد الجواز لتعبئة البيانات تلقائياً.
+     */
+    public function lookupByPassportNumber(string $passportNumber)
+    {
+        $passportNumber = strtoupper(trim($passportNumber));
+
+        if (! preg_match('/^P[0-9A-F]{8}$/', $passportNumber)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'صيغة رقم الجواز غير صحيحة',
+            ], 422);
+        }
+
+        $passport = Passport::query()
+            ->with('citizen')
+            ->where('passport_number', $passportNumber)
+            ->first();
+
+        if (! $passport) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'لا يوجد جواز بهذا الرقم',
+            ], 404);
+        }
+
+        if (! $passport->citizen) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'الجواز غير مرتبط بسجل مواطن',
+            ], 404);
+        }
+
+        $citizen = $passport->citizen;
+
+        return response()->json([
+            'status' => 'success',
+            'data' => [
+                'passport_number' => $passport->passport_number,
+                'status' => $passport->status,
+                'type' => $passport->type,
+                'issue_date' => $passport->issue_date?->format('Y-m-d'),
+                'expiry_date' => $passport->expiry_date?->format('Y-m-d'),
+                'citizen' => [
+                    'id' => $citizen->id,
+                    'full_name_ar' => trim(implode(' ', array_filter([
+                        $citizen->first_name,
+                        $citizen->father_name,
+                        $citizen->middle_name,
+                        $citizen->last_name,
+                    ]))),
+                    'full_name_en' => trim(implode(' ', array_filter([
+                        $citizen->first_name_en,
+                        $citizen->father_name_en,
+                        $citizen->middle_name_en,
+                        $citizen->last_name_en,
+                    ]))),
+                    'first_name' => $citizen->first_name,
+                    'father_name' => $citizen->father_name,
+                    'middle_name' => $citizen->middle_name,
+                    'last_name' => $citizen->last_name,
+                    'first_name_en' => $citizen->first_name_en,
+                    'father_name_en' => $citizen->father_name_en,
+                    'middle_name_en' => $citizen->middle_name_en,
+                    'last_name_en' => $citizen->last_name_en,
+                    'phone' => $citizen->phone,
+                    'birth_date' => $citizen->birth_date?->format('Y-m-d'),
+                    'birth_place' => $citizen->birth_place,
+                    'address' => $citizen->address,
+                    'gender' => $citizen->gender,
+                ],
+            ],
+        ]);
+    }
+
 }

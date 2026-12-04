@@ -1,4 +1,5 @@
 <?php
+
 use App\Http\Controllers\Api\DocumentVerificationController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\OtpController;
@@ -62,11 +63,9 @@ Route::get('/districts/{id}', [DistrictApiController::class, 'show']);
 // Protected Routes
 // ═══════════════════════════════════════════════════════════
 Route::middleware('auth:sanctum')->group(function () {
-// Document Verification
-Route::post(
-    '/documents/verify',
-    [DocumentVerificationController::class, 'verify']
-)->middleware('throttle:10,1');
+    // Document Verification
+    Route::post('/documents/verify', [DocumentVerificationController::class, 'verify'])
+        ->middleware('throttle:10,1');
 
     // ─── Face Recognition ───
     Route::middleware('can:use-face-recognition')->group(function () {
@@ -100,11 +99,25 @@ Route::post(
     // ─── Identity Cards ───
     Route::get('/identity-cards', [IdentityCardApiController::class, 'index']);
     Route::post('/identity-cards', [IdentityCardApiController::class, 'store']);
+
+    // Lookup must be registered before the dynamic {id} route.
+    Route::get(
+        '/identity-cards/lookup/{nationalId}',
+        [IdentityCardApiController::class, 'lookupByNationalId']
+    );
+
     Route::get('/identity-cards/{id}', [IdentityCardApiController::class, 'show']);
 
     // ─── Passports ───
     Route::get('/passports', [PassportApiController::class, 'index']);
     Route::post('/passports', [PassportApiController::class, 'store']);
+
+    // Lookup by passport number must be before the dynamic {id} route.
+    Route::get(
+        '/passports/lookup/{passportNumber}',
+        [PassportApiController::class, 'lookupByPassportNumber']
+    );
+
     Route::get('/passports/{id}', [PassportApiController::class, 'show']);
 
     // ─── Birth Certificates ───
@@ -120,6 +133,13 @@ Route::post(
     // ─── Family Cards ───
     Route::get('/family-cards', [FamilyCardApiController::class, 'index']);
     Route::post('/family-cards', [FamilyCardApiController::class, 'store']);
+
+    // Lookup by family card number must be before the dynamic {id} route.
+    Route::get(
+        '/family-cards/lookup/{cardNumber}',
+        [FamilyCardApiController::class, 'lookupByCardNumber']
+    )->middleware('throttle:10,1');
+
     Route::get('/family-cards/{id}', [FamilyCardApiController::class, 'show']);
 
     // ─── Notifications ───

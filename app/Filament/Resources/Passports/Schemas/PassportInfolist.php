@@ -8,6 +8,7 @@ use Filament\Infolists\Components\ViewEntry;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Facades\Storage;
 
 class PassportInfolist
 {
@@ -25,11 +26,29 @@ class PassportInfolist
                             'md' => 4,
                         ])
                             ->schema([
+
                                 Section::make()
                                     ->schema([
                                         ImageEntry::make('citizen.photo')
                                             ->label('الصورة الشخصية')
-                                            ->disk('public')
+                                            ->getStateUsing(function ($record) {
+                                                $photo = $record->citizen?->photo;
+
+                                                if (!$photo) {
+                                                    return null;
+                                                }
+
+                                                // Keep absolute URLs unchanged.
+                                                if (filter_var($photo, FILTER_VALIDATE_URL)) {
+                                                    return $photo;
+                                                }
+
+                                                // Resolve stored citizen photos from Laravel's public disk.
+                                                $photo = ltrim($photo, '/');
+                                                $photo = preg_replace('#^(storage/|public/)#', '', $photo);
+
+                                                return Storage::disk('public')->url($photo);
+                                            })
                                             ->circular()
                                             ->imageSize(170)
                                             ->defaultImageUrl(url('/images/default-avatar.png'))
@@ -43,10 +62,11 @@ class PassportInfolist
                                 Grid::make(2)
                                     ->schema([
 
+
                                         TextEntry::make('citizen')
                                             ->label('المواطن')
                                             ->formatStateUsing(
-                                                fn ($record): string => collect([
+                                                fn($record): string => collect([
                                                     $record->citizen?->first_name,
                                                     $record->citizen?->father_name,
                                                     $record->citizen?->middle_name,
@@ -61,10 +81,14 @@ class PassportInfolist
                                             ->label('رقم الجواز')
                                             ->weight('bold'),
 
+                                        TextEntry::make('previousPassport.passport_number')
+                                            ->label('رقم الجواز السابق')
+                                            ->placeholder('إصدار جديد'),
+
                                         TextEntry::make('type')
                                             ->label('نوع الجواز')
                                             ->formatStateUsing(
-                                                fn (?string $state): string => match ($state) {
+                                                fn(?string $state): string => match ($state) {
                                                     'ordinary' => 'عادي',
                                                     'diplomatic' => 'دبلوماسي',
                                                     'official' => 'رسمي',
@@ -72,14 +96,14 @@ class PassportInfolist
                                                 }
                                             ),
 
-                                        TextEntry::make('governorate.name_ar')
+                                        TextEntry::make('issuing_authority_ar')
                                             ->label('جهة إصدار الجواز')
                                             ->placeholder('غير محدد'),
 
                                         TextEntry::make('status')
                                             ->label('حالة الجواز')
                                             ->formatStateUsing(
-                                                fn (?string $state): string => match ($state) {
+                                                fn(?string $state): string => match ($state) {
                                                     'pending' => 'قيد الانتظار',
                                                     'rejected' => 'مرفوض',
                                                     'active' => 'ساري',
@@ -136,35 +160,6 @@ class PassportInfolist
                     ])
                     ->columnSpanFull(),
 
-                Section::make('صور بطاقات الشاهدين')
-                    ->description('صور الوجه الأمامي والخلفي لبطاقتي الشاهدين')
-                    ->icon('heroicon-o-camera')
-                    ->schema([
-                        Grid::make(2)
-                            ->schema([
-                                ImageEntry::make('witness_1_front')
-                                    ->label('الشاهد الأول - الوجه الأمامي')
-                                    ->disk('public')
-                                    ->imageHeight(180),
-
-                                ImageEntry::make('witness_1_back')
-                                    ->label('الشاهد الأول - الوجه الخلفي')
-                                    ->disk('public')
-                                    ->imageHeight(180),
-
-                                ImageEntry::make('witness_2_front')
-                                    ->label('الشاهد الثاني - الوجه الأمامي')
-                                    ->disk('public')
-                                    ->imageHeight(180),
-
-                                ImageEntry::make('witness_2_back')
-                                    ->label('الشاهد الثاني - الوجه الخلفي')
-                                    ->disk('public')
-                                    ->imageHeight(180),
-                            ]),
-                    ])
-                    ->columnSpanFull(),
-
                 Section::make('معلومات إضافية')
                     ->description('الملاحظات وسبب الرفض والبيانات الإضافية المرتبطة بالجواز')
                     ->icon('heroicon-o-information-circle')
@@ -184,7 +179,7 @@ class PassportInfolist
                                     ->placeholder('لم يتم تسجيل سبب الرفض')
                                     ->columnSpan(1)
                                     ->visible(
-                                        fn ($record): bool => $record?->status === 'rejected'
+                                        fn($record): bool => $record?->status === 'rejected'
                                     ),
 
                             ]),
@@ -218,7 +213,7 @@ class PassportInfolist
                             ->hiddenLabel()
                             ->view('filament.infolists.passport-verification-qr')
                             ->state(
-                                fn ($record): array => [
+                                fn($record): array => [
                                     'url' => route(
                                         'passports.verify',
                                         ['passport' => $record->getKey()]

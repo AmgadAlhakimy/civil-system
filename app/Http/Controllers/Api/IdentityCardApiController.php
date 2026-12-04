@@ -79,6 +79,71 @@ class IdentityCardApiController extends Controller
         }
     }
 
+
+    /**
+     * البحث عن البطاقة الشخصية برقمها وجلب بيانات المواطن المرتبط بها.
+     * يستخدم هذا المسار في نموذج تجديد البطاقة لتعبئة الاسم ورقم الهاتف.
+     */
+    public function lookupByNationalId(string $nationalId)
+    {
+        $nationalId = trim($nationalId);
+
+        if (! preg_match('/^[0-9]{11}$/', $nationalId)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'رقم البطاقة يجب أن يتكون من 11 رقماً',
+            ], 422);
+        }
+
+        $card = IdentityCard::query()
+            ->with('citizen')
+            ->where('national_id', $nationalId)
+            ->latest()
+            ->first();
+
+        if (! $card) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'لا توجد بطاقة بهذا الرقم',
+            ], 404);
+        }
+
+        if (! $card->citizen) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'البطاقة غير مرتبطة بسجل مواطن',
+            ], 404);
+        }
+
+        $citizen = $card->citizen;
+
+        return response()->json([
+            'status' => 'success',
+            'data' => [
+                'card_number' => $card->national_id,
+                'card_status' => $card->status,
+                'citizen' => [
+                    'id' => $citizen->id,
+                    'full_name' => trim(implode(' ', array_filter([
+                        $citizen->first_name,
+                        $citizen->father_name,
+                        $citizen->middle_name,
+                        $citizen->last_name,
+                    ]))),
+                    'first_name' => $citizen->first_name,
+                    'father_name' => $citizen->father_name,
+                    'middle_name' => $citizen->middle_name,
+                    'last_name' => $citizen->last_name,
+                    'phone' => $citizen->phone,
+                    'birth_date' => $citizen->birth_date?->format('Y-m-d'),
+                    'birth_place' => $citizen->birth_place,
+                    'address' => $citizen->address,
+                    'gender' => $citizen->gender,
+                ],
+            ],
+        ]);
+    }
+
     // ═══════════════════════════════════════════════════════════
     // جلب طلب واحد
     // ═══════════════════════════════════════════════════════════

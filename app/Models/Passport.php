@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
 
@@ -16,12 +17,14 @@ class Passport extends Model
 
     protected $fillable = [
         'citizen_id',
+        'previous_passport_id',
         'passport_number',
         'witness_1_front',
         'witness_1_back',
         'witness_2_front',
         'witness_2_back',
-        'governorate_id',
+        'issuing_authority_ar',
+        'issuing_authority_en',
         'issue_date',
         'expiry_date',
         'type',
@@ -33,36 +36,12 @@ class Passport extends Model
         'approved_by',
         'approved_at',
     ];
-
     protected $casts = [
         'issue_date' => 'date',
         'expiry_date' => 'date',
         'approved_at' => 'datetime',
         'print_count' => 'integer',
     ];
-
-    protected static function booted(): void
-    {
-        static::creating(function (Passport $passport): void {
-            if (filled($passport->passport_number)) {
-                return;
-            }
-
-            do {
-                $passportNumber = '';
-
-                for ($i = 0; $i < 8; $i++) {
-                    $passportNumber .= (string) random_int(0, 9);
-                }
-            } while (
-                static::withTrashed()
-                    ->where('passport_number', $passportNumber)
-                    ->exists()
-            );
-
-            $passport->passport_number = $passportNumber;
-        });
-    }
 
     public function getActivitylogOptions(): LogOptions
     {
@@ -77,9 +56,20 @@ class Passport extends Model
         return $this->belongsTo(Citizen::class);
     }
 
-    public function governorate(): BelongsTo
+    /**
+     * الجواز السابق الذي تم تجديده بهذا الجواز، إن وجد.
+     */
+    public function previousPassport(): BelongsTo
     {
-        return $this->belongsTo(Governorate::class, 'governorate_id');
+        return $this->belongsTo(self::class, 'previous_passport_id');
+    }
+
+    /**
+     * الجوازات الجديدة التي صدرت كتجديد لهذا الجواز.
+     */
+    public function renewedPassports(): HasMany
+    {
+        return $this->hasMany(self::class, 'previous_passport_id');
     }
 
     public function issuedBy(): BelongsTo

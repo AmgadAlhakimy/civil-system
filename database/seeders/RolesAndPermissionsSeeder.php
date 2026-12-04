@@ -25,10 +25,10 @@ class RolesAndPermissionsSeeder extends Seeder
 
             [
                 'name' => 'access_dashboard',
-                'name_ar' => 'دخول لوحة المعلومات',
+                'name_ar' => '╪»╪«┘ê┘ ┘┘ê╪ص╪ر ╪د┘┘à╪╣┘┘ê┘à╪د╪ز',
                 'module' => 'dashboard',
                 'action' => 'access',
-                'description' => 'السماح بدخول لوحة المعلومات',
+                'description' => '╪د┘╪│┘à╪د╪ص ╪ذ╪»╪«┘ê┘ ┘┘ê╪ص╪ر ╪د┘┘à╪╣┘┘ê┘à╪د╪ز',
             ],
 
 
@@ -38,15 +38,15 @@ class RolesAndPermissionsSeeder extends Seeder
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'citizens.view', 'name_ar' => 'عرض المواطنين', 'module' => 'citizens', 'action' => 'view', 'description' => 'عرض بيانات المواطنين'],
-            ['name' => 'citizens.create', 'name_ar' => 'إضافة المواطنين', 'module' => 'citizens', 'action' => 'create', 'description' => 'إضافة مواطن جديد'],
-            ['name' => 'citizens.update', 'name_ar' => 'تعديل المواطنين', 'module' => 'citizens', 'action' => 'update', 'description' => 'تعديل بيانات المواطنين'],
-            ['name' => 'citizens.delete', 'name_ar' => 'حذف المواطنين', 'module' => 'citizens', 'action' => 'delete', 'description' => 'حذف بيانات المواطنين'],
-            ['name' => 'citizens.restore', 'name_ar' => 'استعادة المواطنين', 'module' => 'citizens', 'action' => 'restore', 'description' => 'استعادة المواطنين المحذوفين'],
-            ['name' => 'citizens.force_delete', 'name_ar' => 'الحذف النهائي للمواطنين', 'module' => 'citizens', 'action' => 'force_delete', 'description' => 'حذف بيانات المواطنين نهائياً'],
-            ['name' => 'citizens.approve', 'name_ar' => 'اعتماد بيانات المواطنين', 'module' => 'citizens', 'action' => 'approve', 'description' => 'اعتماد بيانات المواطنين بعد مراجعتها'],
-            ['name' => 'citizens.reject', 'name_ar' => 'رفض بيانات المواطنين', 'module' => 'citizens', 'action' => 'reject', 'description' => 'رفض بيانات المواطنين مع توضيح السبب'],
-            ['name' => 'citizens.resubmit', 'name_ar' => 'إعادة تقديم بيانات المواطنين', 'module' => 'citizens', 'action' => 'resubmit', 'description' => 'إعادة تقديم بيانات المواطنين للمراجعة'],
+            ['name' => 'citizens.view', 'name_ar' => '╪╣╪▒╪╢ ╪د┘┘à┘ê╪د╪╖┘┘è┘', 'module' => 'citizens', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ╪ذ┘è╪د┘╪د╪ز ╪د┘┘à┘ê╪د╪╖┘┘è┘'],
+            ['name' => 'citizens.create', 'name_ar' => '╪ح╪╢╪د┘╪ر ╪د┘┘à┘ê╪د╪╖┘┘è┘', 'module' => 'citizens', 'action' => 'create', 'description' => '╪ح╪╢╪د┘╪ر ┘à┘ê╪د╪╖┘ ╪ش╪»┘è╪»'],
+            ['name' => 'citizens.update', 'name_ar' => '╪ز╪╣╪»┘è┘ ╪د┘┘à┘ê╪د╪╖┘┘è┘', 'module' => 'citizens', 'action' => 'update', 'description' => '╪ز╪╣╪»┘è┘ ╪ذ┘è╪د┘╪د╪ز ╪د┘┘à┘ê╪د╪╖┘┘è┘'],
+            ['name' => 'citizens.delete', 'name_ar' => '╪ص╪░┘ ╪د┘┘à┘ê╪د╪╖┘┘è┘', 'module' => 'citizens', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪ذ┘è╪د┘╪د╪ز ╪د┘┘à┘ê╪د╪╖┘┘è┘'],
+            ['name' => 'citizens.restore', 'name_ar' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘┘à┘ê╪د╪╖┘┘è┘', 'module' => 'citizens', 'action' => 'restore', 'description' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘┘à┘ê╪د╪╖┘┘è┘ ╪د┘┘à╪ص╪░┘ê┘┘è┘'],
+            ['name' => 'citizens.force_delete', 'name_ar' => '╪د┘╪ص╪░┘ ╪د┘┘┘ç╪د╪خ┘è ┘┘┘à┘ê╪د╪╖┘┘è┘', 'module' => 'citizens', 'action' => 'force_delete', 'description' => '╪ص╪░┘ ╪ذ┘è╪د┘╪د╪ز ╪د┘┘à┘ê╪د╪╖┘┘è┘ ┘┘ç╪د╪خ┘è╪د┘ï'],
+            ['name' => 'citizens.approve', 'name_ar' => '╪د╪╣╪ز┘à╪د╪» ╪ذ┘è╪د┘╪د╪ز ╪د┘┘à┘ê╪د╪╖┘┘è┘', 'module' => 'citizens', 'action' => 'approve', 'description' => '╪د╪╣╪ز┘à╪د╪» ╪ذ┘è╪د┘╪د╪ز ╪د┘┘à┘ê╪د╪╖┘┘è┘ ╪ذ╪╣╪» ┘à╪▒╪د╪ش╪╣╪ز┘ç╪د'],
+            ['name' => 'citizens.reject', 'name_ar' => '╪▒┘╪╢ ╪ذ┘è╪د┘╪د╪ز ╪د┘┘à┘ê╪د╪╖┘┘è┘', 'module' => 'citizens', 'action' => 'reject', 'description' => '╪▒┘╪╢ ╪ذ┘è╪د┘╪د╪ز ╪د┘┘à┘ê╪د╪╖┘┘è┘ ┘à╪╣ ╪ز┘ê╪╢┘è╪ص ╪د┘╪│╪ذ╪ذ'],
+            ['name' => 'citizens.resubmit', 'name_ar' => '╪ح╪╣╪د╪»╪ر ╪ز┘é╪»┘è┘à ╪ذ┘è╪د┘╪د╪ز ╪د┘┘à┘ê╪د╪╖┘┘è┘', 'module' => 'citizens', 'action' => 'resubmit', 'description' => '╪ح╪╣╪د╪»╪ر ╪ز┘é╪»┘è┘à ╪ذ┘è╪د┘╪د╪ز ╪د┘┘à┘ê╪د╪╖┘┘è┘ ┘┘┘à╪▒╪د╪ش╪╣╪ر'],
 
             /*
             |--------------------------------------------------------------------------
@@ -54,14 +54,14 @@ class RolesAndPermissionsSeeder extends Seeder
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'passports.view', 'name_ar' => 'عرض الجوازات', 'module' => 'passports', 'action' => 'view', 'description' => 'عرض بيانات الجوازات'],
-            ['name' => 'passports.create', 'name_ar' => 'إضافة الجوازات', 'module' => 'passports', 'action' => 'create', 'description' => 'إضافة جواز جديد'],
-            ['name' => 'passports.update', 'name_ar' => 'تعديل الجوازات', 'module' => 'passports', 'action' => 'update', 'description' => 'تعديل بيانات الجوازات'],
-            ['name' => 'passports.delete', 'name_ar' => 'حذف الجوازات', 'module' => 'passports', 'action' => 'delete', 'description' => 'حذف بيانات الجوازات'],
-            ['name' => 'passports.restore', 'name_ar' => 'استعادة الجوازات', 'module' => 'passports', 'action' => 'restore', 'description' => 'استعادة الجوازات المحذوفة'],
-            ['name' => 'passports.force_delete', 'name_ar' => 'الحذف النهائي للجوازات', 'module' => 'passports', 'action' => 'force_delete', 'description' => 'حذف الجوازات نهائيًا من النظام'],
-            ['name' => 'passports.approve', 'name_ar' => 'اعتماد الجوازات', 'module' => 'passports', 'action' => 'approve', 'description' => 'اعتماد طلبات الجوازات'],
-            ['name' => 'passports.reject', 'name_ar' => 'رفض الجوازات', 'module' => 'passports', 'action' => 'reject', 'description' => 'رفض طلبات الجوازات'],
+            ['name' => 'passports.view', 'name_ar' => '╪╣╪▒╪╢ ╪د┘╪ش┘ê╪د╪▓╪د╪ز', 'module' => 'passports', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ╪ذ┘è╪د┘╪د╪ز ╪د┘╪ش┘ê╪د╪▓╪د╪ز'],
+            ['name' => 'passports.create', 'name_ar' => '╪ح╪╢╪د┘╪ر ╪د┘╪ش┘ê╪د╪▓╪د╪ز', 'module' => 'passports', 'action' => 'create', 'description' => '╪ح╪╢╪د┘╪ر ╪ش┘ê╪د╪▓ ╪ش╪»┘è╪»'],
+            ['name' => 'passports.update', 'name_ar' => '╪ز╪╣╪»┘è┘ ╪د┘╪ش┘ê╪د╪▓╪د╪ز', 'module' => 'passports', 'action' => 'update', 'description' => '╪ز╪╣╪»┘è┘ ╪ذ┘è╪د┘╪د╪ز ╪د┘╪ش┘ê╪د╪▓╪د╪ز'],
+            ['name' => 'passports.delete', 'name_ar' => '╪ص╪░┘ ╪د┘╪ش┘ê╪د╪▓╪د╪ز', 'module' => 'passports', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪ذ┘è╪د┘╪د╪ز ╪د┘╪ش┘ê╪د╪▓╪د╪ز'],
+            ['name' => 'passports.restore', 'name_ar' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘╪ش┘ê╪د╪▓╪د╪ز', 'module' => 'passports', 'action' => 'restore', 'description' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘╪ش┘ê╪د╪▓╪د╪ز ╪د┘┘à╪ص╪░┘ê┘╪ر'],
+            ['name' => 'passports.force_delete', 'name_ar' => '╪د┘╪ص╪░┘ ╪د┘┘┘ç╪د╪خ┘è ┘┘╪ش┘ê╪د╪▓╪د╪ز', 'module' => 'passports', 'action' => 'force_delete', 'description' => '╪ص╪░┘ ╪د┘╪ش┘ê╪د╪▓╪د╪ز ┘┘ç╪د╪خ┘è┘ï╪د ┘à┘ ╪د┘┘╪╕╪د┘à'],
+            ['name' => 'passports.approve', 'name_ar' => '╪د╪╣╪ز┘à╪د╪» ╪د┘╪ش┘ê╪د╪▓╪د╪ز', 'module' => 'passports', 'action' => 'approve', 'description' => '╪د╪╣╪ز┘à╪د╪» ╪╖┘╪ذ╪د╪ز ╪د┘╪ش┘ê╪د╪▓╪د╪ز'],
+            ['name' => 'passports.reject', 'name_ar' => '╪▒┘╪╢ ╪د┘╪ش┘ê╪د╪▓╪د╪ز', 'module' => 'passports', 'action' => 'reject', 'description' => '╪▒┘╪╢ ╪╖┘╪ذ╪د╪ز ╪د┘╪ش┘ê╪د╪▓╪د╪ز'],
 
             /*
             |--------------------------------------------------------------------------
@@ -69,16 +69,16 @@ class RolesAndPermissionsSeeder extends Seeder
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'identity_cards.view', 'name_ar' => 'عرض البطاقات الشخصية', 'module' => 'identity_cards', 'action' => 'view', 'description' => 'عرض بيانات البطاقات الشخصية'],
-            ['name' => 'identity_cards.create', 'name_ar' => 'إصدار بطاقة شخصية', 'module' => 'identity_cards', 'action' => 'create', 'description' => 'إصدار بطاقة شخصية جديدة'],
-            ['name' => 'identity_cards.update', 'name_ar' => 'تعديل البطاقات الشخصية', 'module' => 'identity_cards', 'action' => 'update', 'description' => 'تعديل بيانات البطاقات الشخصية'],
-            ['name' => 'identity_cards.delete', 'name_ar' => 'حذف البطاقات الشخصية', 'module' => 'identity_cards', 'action' => 'delete', 'description' => 'حذف البطاقات الشخصية'],
-            ['name' => 'identity_cards.restore', 'name_ar' => 'استعادة البطاقات الشخصية', 'module' => 'identity_cards', 'action' => 'restore', 'description' => 'استعادة البطاقات الشخصية المحذوفة'],
-            ['name' => 'identity_cards.force_delete', 'name_ar' => 'الحذف النهائي للبطاقات الشخصية', 'module' => 'identity_cards', 'action' => 'force_delete', 'description' => 'حذف البطاقات الشخصية نهائيًا من النظام'],
-            ['name' => 'identity_cards.approve', 'name_ar' => 'اعتماد البطاقات الشخصية', 'module' => 'identity_cards', 'action' => 'approve', 'description' => 'اعتماد طلبات البطاقات الشخصية'],
-            ['name' => 'identity_cards.reject', 'name_ar' => 'رفض البطاقات الشخصية', 'module' => 'identity_cards', 'action' => 'reject', 'description' => 'رفض طلبات البطاقات الشخصية'],
-            ['name' => 'identity_cards.resubmit', 'name_ar' => 'إعادة تقديم البطاقات الشخصية', 'module' => 'identity_cards', 'action' => 'resubmit', 'description' => 'إعادة تقديم طلبات البطاقات الشخصية المرفوضة'],
-            ['name' => 'identity_cards.print', 'name_ar' => 'طباعة البطاقات الشخصية', 'module' => 'identity_cards', 'action' => 'print', 'description' => 'طباعة البطاقات الشخصية بصيغة PDF'],
+            ['name' => 'identity_cards.view', 'name_ar' => '╪╣╪▒╪╢ ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر', 'module' => 'identity_cards', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ╪ذ┘è╪د┘╪د╪ز ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر'],
+            ['name' => 'identity_cards.create', 'name_ar' => '╪ح╪╡╪»╪د╪▒ ╪ذ╪╖╪د┘é╪ر ╪┤╪«╪╡┘è╪ر', 'module' => 'identity_cards', 'action' => 'create', 'description' => '╪ح╪╡╪»╪د╪▒ ╪ذ╪╖╪د┘é╪ر ╪┤╪«╪╡┘è╪ر ╪ش╪»┘è╪»╪ر'],
+            ['name' => 'identity_cards.update', 'name_ar' => '╪ز╪╣╪»┘è┘ ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر', 'module' => 'identity_cards', 'action' => 'update', 'description' => '╪ز╪╣╪»┘è┘ ╪ذ┘è╪د┘╪د╪ز ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر'],
+            ['name' => 'identity_cards.delete', 'name_ar' => '╪ص╪░┘ ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر', 'module' => 'identity_cards', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر'],
+            ['name' => 'identity_cards.restore', 'name_ar' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر', 'module' => 'identity_cards', 'action' => 'restore', 'description' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر ╪د┘┘à╪ص╪░┘ê┘╪ر'],
+            ['name' => 'identity_cards.force_delete', 'name_ar' => '╪د┘╪ص╪░┘ ╪د┘┘┘ç╪د╪خ┘è ┘┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر', 'module' => 'identity_cards', 'action' => 'force_delete', 'description' => '╪ص╪░┘ ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر ┘┘ç╪د╪خ┘è┘ï╪د ┘à┘ ╪د┘┘╪╕╪د┘à'],
+            ['name' => 'identity_cards.approve', 'name_ar' => '╪د╪╣╪ز┘à╪د╪» ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر', 'module' => 'identity_cards', 'action' => 'approve', 'description' => '╪د╪╣╪ز┘à╪د╪» ╪╖┘╪ذ╪د╪ز ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر'],
+            ['name' => 'identity_cards.reject', 'name_ar' => '╪▒┘╪╢ ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر', 'module' => 'identity_cards', 'action' => 'reject', 'description' => '╪▒┘╪╢ ╪╖┘╪ذ╪د╪ز ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر'],
+            ['name' => 'identity_cards.resubmit', 'name_ar' => '╪ح╪╣╪د╪»╪ر ╪ز┘é╪»┘è┘à ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر', 'module' => 'identity_cards', 'action' => 'resubmit', 'description' => '╪ح╪╣╪د╪»╪ر ╪ز┘é╪»┘è┘à ╪╖┘╪ذ╪د╪ز ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر ╪د┘┘à╪▒┘┘ê╪╢╪ر'],
+            ['name' => 'identity_cards.print', 'name_ar' => '╪╖╪ذ╪د╪╣╪ر ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر', 'module' => 'identity_cards', 'action' => 'print', 'description' => '╪╖╪ذ╪د╪╣╪ر ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪┤╪«╪╡┘è╪ر ╪ذ╪╡┘è╪║╪ر PDF'],
 
             /*
             |--------------------------------------------------------------------------
@@ -86,16 +86,16 @@ class RolesAndPermissionsSeeder extends Seeder
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'family_cards.view', 'name_ar' => 'عرض البطاقات العائلية', 'module' => 'family_cards', 'action' => 'view', 'description' => 'عرض بيانات البطاقات العائلية'],
-            ['name' => 'family_cards.create', 'name_ar' => 'إصدار بطاقة عائلية', 'module' => 'family_cards', 'action' => 'create', 'description' => 'إنشاء طلب إصدار بطاقة عائلية جديدة'],
-            ['name' => 'family_cards.update', 'name_ar' => 'تعديل البطاقات العائلية', 'module' => 'family_cards', 'action' => 'update', 'description' => 'تعديل بيانات البطاقات العائلية'],
-            ['name' => 'family_cards.delete', 'name_ar' => 'حذف البطاقات العائلية', 'module' => 'family_cards', 'action' => 'delete', 'description' => 'حذف البطاقات العائلية ونقلها إلى سلة المحذوفات'],
-            ['name' => 'family_cards.restore', 'name_ar' => 'استعادة البطاقات العائلية', 'module' => 'family_cards', 'action' => 'restore', 'description' => 'استعادة البطاقات العائلية المحذوفة'],
-            ['name' => 'family_cards.force_delete', 'name_ar' => 'الحذف النهائي للبطاقات العائلية', 'module' => 'family_cards', 'action' => 'force_delete', 'description' => 'حذف البطاقات العائلية نهائيًا من النظام'],
-            ['name' => 'family_cards.approve', 'name_ar' => 'اعتماد البطاقات العائلية', 'module' => 'family_cards', 'action' => 'approve', 'description' => 'اعتماد طلبات البطاقات العائلية وتحديد تواريخ الإصدار والانتهاء'],
-            ['name' => 'family_cards.reject', 'name_ar' => 'رفض البطاقات العائلية', 'module' => 'family_cards', 'action' => 'reject', 'description' => 'رفض طلبات إصدار البطاقات العائلية'],
-            ['name' => 'family_cards.print', 'name_ar' => 'طباعة البطاقات العائلية', 'module' => 'family_cards', 'action' => 'print', 'description' => 'طباعة البطاقات العائلية بصيغة PDF وتسجيل عدد مرات الطباعة'],
-            ['name' => 'family_cards.resubmit', 'name_ar' => 'إعادة تقديم البطاقات العائلية', 'module' => 'family_cards', 'action' => 'resubmit', 'description' => 'إعادة تقديم طلبات البطاقات العائلية المرفوضة'],
+            ['name' => 'family_cards.view', 'name_ar' => '╪╣╪▒╪╢ ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر', 'module' => 'family_cards', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ╪ذ┘è╪د┘╪د╪ز ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر'],
+            ['name' => 'family_cards.create', 'name_ar' => '╪ح╪╡╪»╪د╪▒ ╪ذ╪╖╪د┘é╪ر ╪╣╪د╪خ┘┘è╪ر', 'module' => 'family_cards', 'action' => 'create', 'description' => '╪ح┘╪┤╪د╪ة ╪╖┘╪ذ ╪ح╪╡╪»╪د╪▒ ╪ذ╪╖╪د┘é╪ر ╪╣╪د╪خ┘┘è╪ر ╪ش╪»┘è╪»╪ر'],
+            ['name' => 'family_cards.update', 'name_ar' => '╪ز╪╣╪»┘è┘ ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر', 'module' => 'family_cards', 'action' => 'update', 'description' => '╪ز╪╣╪»┘è┘ ╪ذ┘è╪د┘╪د╪ز ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر'],
+            ['name' => 'family_cards.delete', 'name_ar' => '╪ص╪░┘ ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر', 'module' => 'family_cards', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر ┘ê┘┘é┘┘ç╪د ╪ح┘┘ë ╪│┘╪ر ╪د┘┘à╪ص╪░┘ê┘╪د╪ز'],
+            ['name' => 'family_cards.restore', 'name_ar' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر', 'module' => 'family_cards', 'action' => 'restore', 'description' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر ╪د┘┘à╪ص╪░┘ê┘╪ر'],
+            ['name' => 'family_cards.force_delete', 'name_ar' => '╪د┘╪ص╪░┘ ╪د┘┘┘ç╪د╪خ┘è ┘┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر', 'module' => 'family_cards', 'action' => 'force_delete', 'description' => '╪ص╪░┘ ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر ┘┘ç╪د╪خ┘è┘ï╪د ┘à┘ ╪د┘┘╪╕╪د┘à'],
+            ['name' => 'family_cards.approve', 'name_ar' => '╪د╪╣╪ز┘à╪د╪» ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر', 'module' => 'family_cards', 'action' => 'approve', 'description' => '╪د╪╣╪ز┘à╪د╪» ╪╖┘╪ذ╪د╪ز ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر ┘ê╪ز╪ص╪»┘è╪» ╪ز┘ê╪د╪▒┘è╪« ╪د┘╪ح╪╡╪»╪د╪▒ ┘ê╪د┘╪د┘╪ز┘ç╪د╪ة'],
+            ['name' => 'family_cards.reject', 'name_ar' => '╪▒┘╪╢ ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر', 'module' => 'family_cards', 'action' => 'reject', 'description' => '╪▒┘╪╢ ╪╖┘╪ذ╪د╪ز ╪ح╪╡╪»╪د╪▒ ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر'],
+            ['name' => 'family_cards.print', 'name_ar' => '╪╖╪ذ╪د╪╣╪ر ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر', 'module' => 'family_cards', 'action' => 'print', 'description' => '╪╖╪ذ╪د╪╣╪ر ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر ╪ذ╪╡┘è╪║╪ر PDF ┘ê╪ز╪│╪ش┘è┘ ╪╣╪»╪» ┘à╪▒╪د╪ز ╪د┘╪╖╪ذ╪د╪╣╪ر'],
+            ['name' => 'family_cards.resubmit', 'name_ar' => '╪ح╪╣╪د╪»╪ر ╪ز┘é╪»┘è┘à ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر', 'module' => 'family_cards', 'action' => 'resubmit', 'description' => '╪ح╪╣╪د╪»╪ر ╪ز┘é╪»┘è┘à ╪╖┘╪ذ╪د╪ز ╪د┘╪ذ╪╖╪د┘é╪د╪ز ╪د┘╪╣╪د╪خ┘┘è╪ر ╪د┘┘à╪▒┘┘ê╪╢╪ر'],
 
             /*
             |--------------------------------------------------------------------------
@@ -103,16 +103,16 @@ class RolesAndPermissionsSeeder extends Seeder
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'birth_certificates.view', 'name_ar' => 'عرض شهادات الميلاد', 'module' => 'birth_certificates', 'action' => 'view', 'description' => 'عرض قائمة شهادات الميلاد وتفاصيل الشهادات'],
-            ['name' => 'birth_certificates.create', 'name_ar' => 'إنشاء شهادات الميلاد', 'module' => 'birth_certificates', 'action' => 'create', 'description' => 'إنشاء طلب إصدار شهادة ميلاد جديدة'],
-            ['name' => 'birth_certificates.update', 'name_ar' => 'تعديل شهادات الميلاد', 'module' => 'birth_certificates', 'action' => 'update', 'description' => 'تعديل بيانات شهادات الميلاد'],
-            ['name' => 'birth_certificates.delete', 'name_ar' => 'حذف شهادات الميلاد', 'module' => 'birth_certificates', 'action' => 'delete', 'description' => 'حذف شهادات الميلاد ونقلها إلى سلة المحذوفات'],
-            ['name' => 'birth_certificates.restore', 'name_ar' => 'استعادة شهادات الميلاد', 'module' => 'birth_certificates', 'action' => 'restore', 'description' => 'استعادة شهادات الميلاد المحذوفة'],
-            ['name' => 'birth_certificates.force_delete', 'name_ar' => 'الحذف النهائي لشهادات الميلاد', 'module' => 'birth_certificates', 'action' => 'force_delete', 'description' => 'حذف شهادات الميلاد نهائيًا من النظام'],
-            ['name' => 'birth_certificates.approve', 'name_ar' => 'اعتماد شهادات الميلاد', 'module' => 'birth_certificates', 'action' => 'approve', 'description' => 'اعتماد طلبات شهادات الميلاد وتحديد تاريخ الإصدار'],
-            ['name' => 'birth_certificates.print', 'name_ar' => 'طباعة شهادات الميلاد', 'module' => 'birth_certificates', 'action' => 'print', 'description' => 'طباعة شهادات الميلاد بصيغة PDF وتسجيل عدد مرات الطباعة'],
-            ['name' => 'birth_certificates.cancel', 'name_ar' => 'إلغاء شهادات الميلاد', 'module' => 'birth_certificates', 'action' => 'cancel', 'description' => 'إلغاء طلب شهادة الميلاد وتغيير حالته إلى ملغاة'],
-            ['name' => 'birth_certificates.reject', 'name_ar' => 'رفض شهادات الميلاد', 'module' => 'birth_certificates', 'action' => 'reject', 'description' => 'رفض طلبات إصدار شهادات الميلاد'],
+            ['name' => 'birth_certificates.view', 'name_ar' => '╪╣╪▒╪╢ ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪»', 'module' => 'birth_certificates', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ┘é╪د╪خ┘à╪ر ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪» ┘ê╪ز┘╪د╪╡┘è┘ ╪د┘╪┤┘ç╪د╪»╪د╪ز'],
+            ['name' => 'birth_certificates.create', 'name_ar' => '╪ح┘╪┤╪د╪ة ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪»', 'module' => 'birth_certificates', 'action' => 'create', 'description' => '╪ح┘╪┤╪د╪ة ╪╖┘╪ذ ╪ح╪╡╪»╪د╪▒ ╪┤┘ç╪د╪»╪ر ┘à┘è┘╪د╪» ╪ش╪»┘è╪»╪ر'],
+            ['name' => 'birth_certificates.update', 'name_ar' => '╪ز╪╣╪»┘è┘ ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪»', 'module' => 'birth_certificates', 'action' => 'update', 'description' => '╪ز╪╣╪»┘è┘ ╪ذ┘è╪د┘╪د╪ز ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪»'],
+            ['name' => 'birth_certificates.delete', 'name_ar' => '╪ص╪░┘ ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪»', 'module' => 'birth_certificates', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪» ┘ê┘┘é┘┘ç╪د ╪ح┘┘ë ╪│┘╪ر ╪د┘┘à╪ص╪░┘ê┘╪د╪ز'],
+            ['name' => 'birth_certificates.restore', 'name_ar' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪»', 'module' => 'birth_certificates', 'action' => 'restore', 'description' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪» ╪د┘┘à╪ص╪░┘ê┘╪ر'],
+            ['name' => 'birth_certificates.force_delete', 'name_ar' => '╪د┘╪ص╪░┘ ╪د┘┘┘ç╪د╪خ┘è ┘╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪»', 'module' => 'birth_certificates', 'action' => 'force_delete', 'description' => '╪ص╪░┘ ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪» ┘┘ç╪د╪خ┘è┘ï╪د ┘à┘ ╪د┘┘╪╕╪د┘à'],
+            ['name' => 'birth_certificates.approve', 'name_ar' => '╪د╪╣╪ز┘à╪د╪» ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪»', 'module' => 'birth_certificates', 'action' => 'approve', 'description' => '╪د╪╣╪ز┘à╪د╪» ╪╖┘╪ذ╪د╪ز ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪» ┘ê╪ز╪ص╪»┘è╪» ╪ز╪د╪▒┘è╪« ╪د┘╪ح╪╡╪»╪د╪▒'],
+            ['name' => 'birth_certificates.print', 'name_ar' => '╪╖╪ذ╪د╪╣╪ر ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪»', 'module' => 'birth_certificates', 'action' => 'print', 'description' => '╪╖╪ذ╪د╪╣╪ر ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪» ╪ذ╪╡┘è╪║╪ر PDF ┘ê╪ز╪│╪ش┘è┘ ╪╣╪»╪» ┘à╪▒╪د╪ز ╪د┘╪╖╪ذ╪د╪╣╪ر'],
+            ['name' => 'birth_certificates.cancel', 'name_ar' => '╪ح┘╪║╪د╪ة ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪»', 'module' => 'birth_certificates', 'action' => 'cancel', 'description' => '╪ح┘╪║╪د╪ة ╪╖┘╪ذ ╪┤┘ç╪د╪»╪ر ╪د┘┘à┘è┘╪د╪» ┘ê╪ز╪║┘è┘è╪▒ ╪ص╪د┘╪ز┘ç ╪ح┘┘ë ┘à┘╪║╪د╪ر'],
+            ['name' => 'birth_certificates.reject', 'name_ar' => '╪▒┘╪╢ ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪»', 'module' => 'birth_certificates', 'action' => 'reject', 'description' => '╪▒┘╪╢ ╪╖┘╪ذ╪د╪ز ╪ح╪╡╪»╪د╪▒ ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘à┘è┘╪د╪»'],
 
             /*
             |--------------------------------------------------------------------------
@@ -120,16 +120,33 @@ class RolesAndPermissionsSeeder extends Seeder
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'death_certificates.view', 'name_ar' => 'عرض شهادات الوفاة', 'module' => 'death_certificates', 'action' => 'view', 'description' => 'عرض قائمة شهادات الوفاة وتفاصيل الشهادات'],
-            ['name' => 'death_certificates.create', 'name_ar' => 'إنشاء شهادات الوفاة', 'module' => 'death_certificates', 'action' => 'create', 'description' => 'إنشاء طلب إصدار شهادة وفاة جديدة'],
-            ['name' => 'death_certificates.update', 'name_ar' => 'تعديل شهادات الوفاة', 'module' => 'death_certificates', 'action' => 'update', 'description' => 'تعديل بيانات شهادات الوفاة'],
-            ['name' => 'death_certificates.delete', 'name_ar' => 'حذف شهادات الوفاة', 'module' => 'death_certificates', 'action' => 'delete', 'description' => 'حذف شهادات الوفاة ونقلها إلى سلة المحذوفات'],
-            ['name' => 'death_certificates.restore', 'name_ar' => 'استعادة شهادات الوفاة', 'module' => 'death_certificates', 'action' => 'restore', 'description' => 'استعادة شهادات الوفاة المحذوفة'],
-            ['name' => 'death_certificates.force_delete', 'name_ar' => 'الحذف النهائي لشهادات الوفاة', 'module' => 'death_certificates', 'action' => 'force_delete', 'description' => 'حذف شهادات الوفاة نهائيًا من النظام'],
-            ['name' => 'death_certificates.approve', 'name_ar' => 'اعتماد شهادات الوفاة', 'module' => 'death_certificates', 'action' => 'approve', 'description' => 'اعتماد طلبات شهادات الوفاة وتحديد تاريخ الإصدار'],
-            ['name' => 'death_certificates.print', 'name_ar' => 'طباعة شهادات الوفاة', 'module' => 'death_certificates', 'action' => 'print', 'description' => 'طباعة شهادات الوفاة بصيغة PDF وتسجيل عدد مرات الطباعة'],
-            ['name' => 'death_certificates.cancel', 'name_ar' => 'إلغاء شهادات الوفاة', 'module' => 'death_certificates', 'action' => 'cancel', 'description' => 'إلغاء طلب شهادة الوفاة وتغيير حالته إلى ملغاة'],
-            ['name' => 'death_certificates.reject', 'name_ar' => 'رفض شهادات الوفاة', 'module' => 'death_certificates', 'action' => 'reject', 'description' => 'رفض طلبات إصدار شهادات الوفاة'],
+            ['name' => 'death_certificates.view', 'name_ar' => '╪╣╪▒╪╢ ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر', 'module' => 'death_certificates', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ┘é╪د╪خ┘à╪ر ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر ┘ê╪ز┘╪د╪╡┘è┘ ╪د┘╪┤┘ç╪د╪»╪د╪ز'],
+            ['name' => 'death_certificates.create', 'name_ar' => '╪ح┘╪┤╪د╪ة ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر', 'module' => 'death_certificates', 'action' => 'create', 'description' => '╪ح┘╪┤╪د╪ة ╪╖┘╪ذ ╪ح╪╡╪»╪د╪▒ ╪┤┘ç╪د╪»╪ر ┘ê┘╪د╪ر ╪ش╪»┘è╪»╪ر'],
+            ['name' => 'death_certificates.update', 'name_ar' => '╪ز╪╣╪»┘è┘ ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر', 'module' => 'death_certificates', 'action' => 'update', 'description' => '╪ز╪╣╪»┘è┘ ╪ذ┘è╪د┘╪د╪ز ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر'],
+            ['name' => 'death_certificates.delete', 'name_ar' => '╪ص╪░┘ ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر', 'module' => 'death_certificates', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر ┘ê┘┘é┘┘ç╪د ╪ح┘┘ë ╪│┘╪ر ╪د┘┘à╪ص╪░┘ê┘╪د╪ز'],
+            ['name' => 'death_certificates.restore', 'name_ar' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر', 'module' => 'death_certificates', 'action' => 'restore', 'description' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر ╪د┘┘à╪ص╪░┘ê┘╪ر'],
+            ['name' => 'death_certificates.force_delete', 'name_ar' => '╪د┘╪ص╪░┘ ╪د┘┘┘ç╪د╪خ┘è ┘╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر', 'module' => 'death_certificates', 'action' => 'force_delete', 'description' => '╪ص╪░┘ ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر ┘┘ç╪د╪خ┘è┘ï╪د ┘à┘ ╪د┘┘╪╕╪د┘à'],
+            ['name' => 'death_certificates.approve', 'name_ar' => '╪د╪╣╪ز┘à╪د╪» ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر', 'module' => 'death_certificates', 'action' => 'approve', 'description' => '╪د╪╣╪ز┘à╪د╪» ╪╖┘╪ذ╪د╪ز ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر ┘ê╪ز╪ص╪»┘è╪» ╪ز╪د╪▒┘è╪« ╪د┘╪ح╪╡╪»╪د╪▒'],
+            ['name' => 'death_certificates.print', 'name_ar' => '╪╖╪ذ╪د╪╣╪ر ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر', 'module' => 'death_certificates', 'action' => 'print', 'description' => '╪╖╪ذ╪د╪╣╪ر ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر ╪ذ╪╡┘è╪║╪ر PDF ┘ê╪ز╪│╪ش┘è┘ ╪╣╪»╪» ┘à╪▒╪د╪ز ╪د┘╪╖╪ذ╪د╪╣╪ر'],
+            ['name' => 'death_certificates.cancel', 'name_ar' => '╪ح┘╪║╪د╪ة ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر', 'module' => 'death_certificates', 'action' => 'cancel', 'description' => '╪ح┘╪║╪د╪ة ╪╖┘╪ذ ╪┤┘ç╪د╪»╪ر ╪د┘┘ê┘╪د╪ر ┘ê╪ز╪║┘è┘è╪▒ ╪ص╪د┘╪ز┘ç ╪ح┘┘ë ┘à┘╪║╪د╪ر'],
+            ['name' => 'death_certificates.reject', 'name_ar' => '╪▒┘╪╢ ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر', 'module' => 'death_certificates', 'action' => 'reject', 'description' => '╪▒┘╪╢ ╪╖┘╪ذ╪د╪ز ╪ح╪╡╪»╪د╪▒ ╪┤┘ç╪د╪»╪د╪ز ╪د┘┘ê┘╪د╪ر'],
+
+            /*
+            |--------------------------------------------------------------------------
+            | Appointments
+            |--------------------------------------------------------------------------
+            */
+
+            ['name' => 'appointments.view', 'name_ar' => '╪╣╪▒╪╢ ╪د┘┘à┘ê╪د╪╣┘è╪»', 'module' => 'appointments', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ┘é╪د╪خ┘à╪ر ╪د┘┘à┘ê╪د╪╣┘è╪» ┘ê╪ز┘╪د╪╡┘è┘┘ç╪د'],
+            ['name' => 'appointments.create', 'name_ar' => '╪ص╪ش╪▓ ┘à┘ê╪╣╪»', 'module' => 'appointments', 'action' => 'create', 'description' => '╪ح┘╪┤╪د╪ة ┘à┘ê╪╣╪» ╪ش╪»┘è╪» ┘ê╪ص╪ش╪▓ ┘à┘ê╪╣╪» ┘┘┘à┘ê╪د╪╖┘'],
+            ['name' => 'appointments.update', 'name_ar' => '╪ز╪╣╪»┘è┘ ╪د┘┘à┘ê╪د╪╣┘è╪»', 'module' => 'appointments', 'action' => 'update', 'description' => '╪ز╪╣╪»┘è┘ ╪ذ┘è╪د┘╪د╪ز ╪د┘┘à┘ê╪╣╪»'],
+            ['name' => 'appointments.delete', 'name_ar' => '╪ص╪░┘ ╪د┘┘à┘ê╪د╪╣┘è╪»', 'module' => 'appointments', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪د┘┘à┘ê╪د╪╣┘è╪»'],
+            ['name' => 'appointments.restore', 'name_ar' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘┘à┘ê╪د╪╣┘è╪»', 'module' => 'appointments', 'action' => 'restore', 'description' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘┘à┘ê╪د╪╣┘è╪» ╪د┘┘à╪ص╪░┘ê┘╪ر soft delete'],
+            ['name' => 'appointments.force_delete', 'name_ar' => '╪د┘╪ص╪░┘ ╪د┘┘┘ç╪د╪خ┘è ┘┘┘à┘ê╪د╪╣┘è╪»', 'module' => 'appointments', 'action' => 'force_delete', 'description' => '╪ص╪░┘ ╪د┘┘à┘ê╪د╪╣┘è╪» ┘┘ç╪د╪خ┘è┘ï╪د ┘à┘ ┘é╪د╪╣╪»╪ر ╪د┘╪ذ┘è╪د┘╪د╪ز'],
+            ['name' => 'appointments.confirm', 'name_ar' => '╪ز╪ث┘â┘è╪» ╪د┘┘à┘ê╪د╪╣┘è╪»', 'module' => 'appointments', 'action' => 'confirm', 'description' => '╪ز╪ث┘â┘è╪» ╪د┘┘à┘ê╪╣╪» ┘ê╪ز╪│╪ش┘è┘ ╪د┘┘à╪│╪ز╪«╪»┘à ╪د┘╪░┘è ╪ث┘â╪»┘ç ┘ê┘ê┘é╪ز ╪د┘╪ز╪ث┘â┘è╪»'],
+            ['name' => 'appointments.attend', 'name_ar' => '╪ز╪│╪ش┘è┘ ╪د┘╪ص╪╢┘ê╪▒', 'module' => 'appointments', 'action' => 'attend', 'description' => '╪ز╪│╪ش┘è┘ ╪ص╪╢┘ê╪▒ ╪د┘┘à┘ê╪د╪╖┘ ┘┘┘à┘ê╪╣╪»'],
+            ['name' => 'appointments.no_show', 'name_ar' => '╪ز╪│╪ش┘è┘ ╪╣╪»┘à ╪د┘╪ص╪╢┘ê╪▒', 'module' => 'appointments', 'action' => 'no_show', 'description' => '╪ز╪│╪ش┘è┘ ╪╣╪»┘à ╪ص╪╢┘ê╪▒ ╪د┘┘à┘ê╪د╪╖┘ ┘┘┘à┘ê╪╣╪»'],
+            ['name' => 'appointments.cancel', 'name_ar' => '╪ح┘╪║╪د╪ة ╪د┘┘à┘ê╪د╪╣┘è╪»', 'module' => 'appointments', 'action' => 'cancel', 'description' => '╪ح┘╪║╪د╪ة ╪د┘┘à┘ê╪╣╪» ╪ح╪░╪د ┘â╪د┘╪ز ╪ص╪د┘╪ز┘ç ┘é┘è╪» ╪د┘╪د┘╪ز╪╕╪د╪▒ ╪ث┘ê ┘à╪ج┘â╪»┘ï╪د'],
 
             /*
             |--------------------------------------------------------------------------
@@ -137,12 +154,12 @@ class RolesAndPermissionsSeeder extends Seeder
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'branches.view', 'name_ar' => 'عرض الفروع', 'module' => 'branches', 'action' => 'view', 'description' => 'عرض قائمة الفروع وتفاصيلها'],
-            ['name' => 'branches.create', 'name_ar' => 'إضافة فرع', 'module' => 'branches', 'action' => 'create', 'description' => 'إنشاء فرع جديد في النظام'],
-            ['name' => 'branches.update', 'name_ar' => 'تعديل الفروع', 'module' => 'branches', 'action' => 'update', 'description' => 'تعديل بيانات الفروع الموجودة'],
-            ['name' => 'branches.delete', 'name_ar' => 'حذف الفروع', 'module' => 'branches', 'action' => 'delete', 'description' => 'حذف الفروع غير المرتبطة بمستخدمين'],
-            ['name' => 'branches.restore', 'name_ar' => 'استعادة الفروع', 'module' => 'branches', 'action' => 'restore', 'description' => 'استعادة الفروع المحذوفة'],
-            ['name' => 'branches.force_delete', 'name_ar' => 'الحذف النهائي للفروع', 'module' => 'branches', 'action' => 'force_delete', 'description' => 'حذف الفروع نهائيًا من قاعدة البيانات'],
+            ['name' => 'branches.view', 'name_ar' => '╪╣╪▒╪╢ ╪د┘┘╪▒┘ê╪╣', 'module' => 'branches', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ┘é╪د╪خ┘à╪ر ╪د┘┘╪▒┘ê╪╣ ┘ê╪ز┘╪د╪╡┘è┘┘ç╪د'],
+            ['name' => 'branches.create', 'name_ar' => '╪ح╪╢╪د┘╪ر ┘╪▒╪╣', 'module' => 'branches', 'action' => 'create', 'description' => '╪ح┘╪┤╪د╪ة ┘╪▒╪╣ ╪ش╪»┘è╪» ┘┘è ╪د┘┘╪╕╪د┘à'],
+            ['name' => 'branches.update', 'name_ar' => '╪ز╪╣╪»┘è┘ ╪د┘┘╪▒┘ê╪╣', 'module' => 'branches', 'action' => 'update', 'description' => '╪ز╪╣╪»┘è┘ ╪ذ┘è╪د┘╪د╪ز ╪د┘┘╪▒┘ê╪╣ ╪د┘┘à┘ê╪ش┘ê╪»╪ر'],
+            ['name' => 'branches.delete', 'name_ar' => '╪ص╪░┘ ╪د┘┘╪▒┘ê╪╣', 'module' => 'branches', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪د┘┘╪▒┘ê╪╣ ╪║┘è╪▒ ╪د┘┘à╪▒╪ز╪ذ╪╖╪ر ╪ذ┘à╪│╪ز╪«╪»┘à┘è┘'],
+            ['name' => 'branches.restore', 'name_ar' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘┘╪▒┘ê╪╣', 'module' => 'branches', 'action' => 'restore', 'description' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘┘╪▒┘ê╪╣ ╪د┘┘à╪ص╪░┘ê┘╪ر'],
+            ['name' => 'branches.force_delete', 'name_ar' => '╪د┘╪ص╪░┘ ╪د┘┘┘ç╪د╪خ┘è ┘┘┘╪▒┘ê╪╣', 'module' => 'branches', 'action' => 'force_delete', 'description' => '╪ص╪░┘ ╪د┘┘╪▒┘ê╪╣ ┘┘ç╪د╪خ┘è┘ï╪د ┘à┘ ┘é╪د╪╣╪»╪ر ╪د┘╪ذ┘è╪د┘╪د╪ز'],
 
             /*
             |--------------------------------------------------------------------------
@@ -150,12 +167,12 @@ class RolesAndPermissionsSeeder extends Seeder
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'districts.view', 'name_ar' => 'عرض المديريات', 'module' => 'districts', 'action' => 'view', 'description' => 'عرض قائمة المديريات وتفاصيلها'],
-            ['name' => 'districts.create', 'name_ar' => 'إضافة مديرية', 'module' => 'districts', 'action' => 'create', 'description' => 'إنشاء مديرية جديدة وربطها بمحافظة'],
-            ['name' => 'districts.update', 'name_ar' => 'تعديل المديريات', 'module' => 'districts', 'action' => 'update', 'description' => 'تعديل بيانات المديريات الموجودة'],
-            ['name' => 'districts.delete', 'name_ar' => 'حذف المديريات', 'module' => 'districts', 'action' => 'delete', 'description' => 'حذف المديريات'],
-            ['name' => 'districts.restore', 'name_ar' => 'استعادة المديريات', 'module' => 'districts', 'action' => 'restore', 'description' => 'استعادة المديريات المحذوفة'],
-            ['name' => 'districts.force_delete', 'name_ar' => 'الحذف النهائي للمديريات', 'module' => 'districts', 'action' => 'force_delete', 'description' => 'حذف المديريات نهائيًا من قاعدة البيانات'],
+            ['name' => 'districts.view', 'name_ar' => '╪╣╪▒╪╢ ╪د┘┘à╪»┘è╪▒┘è╪د╪ز', 'module' => 'districts', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ┘é╪د╪خ┘à╪ر ╪د┘┘à╪»┘è╪▒┘è╪د╪ز ┘ê╪ز┘╪د╪╡┘è┘┘ç╪د'],
+            ['name' => 'districts.create', 'name_ar' => '╪ح╪╢╪د┘╪ر ┘à╪»┘è╪▒┘è╪ر', 'module' => 'districts', 'action' => 'create', 'description' => '╪ح┘╪┤╪د╪ة ┘à╪»┘è╪▒┘è╪ر ╪ش╪»┘è╪»╪ر ┘ê╪▒╪ذ╪╖┘ç╪د ╪ذ┘à╪ص╪د┘╪╕╪ر'],
+            ['name' => 'districts.update', 'name_ar' => '╪ز╪╣╪»┘è┘ ╪د┘┘à╪»┘è╪▒┘è╪د╪ز', 'module' => 'districts', 'action' => 'update', 'description' => '╪ز╪╣╪»┘è┘ ╪ذ┘è╪د┘╪د╪ز ╪د┘┘à╪»┘è╪▒┘è╪د╪ز ╪د┘┘à┘ê╪ش┘ê╪»╪ر'],
+            ['name' => 'districts.delete', 'name_ar' => '╪ص╪░┘ ╪د┘┘à╪»┘è╪▒┘è╪د╪ز', 'module' => 'districts', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪د┘┘à╪»┘è╪▒┘è╪د╪ز'],
+            ['name' => 'districts.restore', 'name_ar' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘┘à╪»┘è╪▒┘è╪د╪ز', 'module' => 'districts', 'action' => 'restore', 'description' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘┘à╪»┘è╪▒┘è╪د╪ز ╪د┘┘à╪ص╪░┘ê┘╪ر'],
+            ['name' => 'districts.force_delete', 'name_ar' => '╪د┘╪ص╪░┘ ╪د┘┘┘ç╪د╪خ┘è ┘┘┘à╪»┘è╪▒┘è╪د╪ز', 'module' => 'districts', 'action' => 'force_delete', 'description' => '╪ص╪░┘ ╪د┘┘à╪»┘è╪▒┘è╪د╪ز ┘┘ç╪د╪خ┘è┘ï╪د ┘à┘ ┘é╪د╪╣╪»╪ر ╪د┘╪ذ┘è╪د┘╪د╪ز'],
 
             /*
             |--------------------------------------------------------------------------
@@ -163,12 +180,12 @@ class RolesAndPermissionsSeeder extends Seeder
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'governorates.view', 'name_ar' => 'عرض المحافظات', 'module' => 'governorates', 'action' => 'view', 'description' => 'عرض قائمة المحافظات وتفاصيلها'],
-            ['name' => 'governorates.create', 'name_ar' => 'إنشاء محافظة', 'module' => 'governorates', 'action' => 'create', 'description' => 'إضافة محافظة جديدة إلى النظام'],
-            ['name' => 'governorates.update', 'name_ar' => 'تعديل المحافظات', 'module' => 'governorates', 'action' => 'update', 'description' => 'تعديل بيانات المحافظات المسجلة'],
-            ['name' => 'governorates.delete', 'name_ar' => 'حذف المحافظات', 'module' => 'governorates', 'action' => 'delete', 'description' => 'حذف المحافظات حذفًا عاديًا'],
-            ['name' => 'governorates.restore', 'name_ar' => 'استعادة المحافظات', 'module' => 'governorates', 'action' => 'restore', 'description' => 'استعادة المحافظات المحذوفة حذفًا ناعمًا'],
-            ['name' => 'governorates.force_delete', 'name_ar' => 'الحذف النهائي للمحافظات', 'module' => 'governorates', 'action' => 'force_delete', 'description' => 'حذف المحافظات نهائيًا من قاعدة البيانات'],
+            ['name' => 'governorates.view', 'name_ar' => '╪╣╪▒╪╢ ╪د┘┘à╪ص╪د┘╪╕╪د╪ز', 'module' => 'governorates', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ┘é╪د╪خ┘à╪ر ╪د┘┘à╪ص╪د┘╪╕╪د╪ز ┘ê╪ز┘╪د╪╡┘è┘┘ç╪د'],
+            ['name' => 'governorates.create', 'name_ar' => '╪ح┘╪┤╪د╪ة ┘à╪ص╪د┘╪╕╪ر', 'module' => 'governorates', 'action' => 'create', 'description' => '╪ح╪╢╪د┘╪ر ┘à╪ص╪د┘╪╕╪ر ╪ش╪»┘è╪»╪ر ╪ح┘┘ë ╪د┘┘╪╕╪د┘à'],
+            ['name' => 'governorates.update', 'name_ar' => '╪ز╪╣╪»┘è┘ ╪د┘┘à╪ص╪د┘╪╕╪د╪ز', 'module' => 'governorates', 'action' => 'update', 'description' => '╪ز╪╣╪»┘è┘ ╪ذ┘è╪د┘╪د╪ز ╪د┘┘à╪ص╪د┘╪╕╪د╪ز ╪د┘┘à╪│╪ش┘╪ر'],
+            ['name' => 'governorates.delete', 'name_ar' => '╪ص╪░┘ ╪د┘┘à╪ص╪د┘╪╕╪د╪ز', 'module' => 'governorates', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪د┘┘à╪ص╪د┘╪╕╪د╪ز ╪ص╪░┘┘ï╪د ╪╣╪د╪»┘è┘ï╪د'],
+            ['name' => 'governorates.restore', 'name_ar' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘┘à╪ص╪د┘╪╕╪د╪ز', 'module' => 'governorates', 'action' => 'restore', 'description' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘┘à╪ص╪د┘╪╕╪د╪ز ╪د┘┘à╪ص╪░┘ê┘╪ر ╪ص╪░┘┘ï╪د ┘╪د╪╣┘à┘ï╪د'],
+            ['name' => 'governorates.force_delete', 'name_ar' => '╪د┘╪ص╪░┘ ╪د┘┘┘ç╪د╪خ┘è ┘┘┘à╪ص╪د┘╪╕╪د╪ز', 'module' => 'governorates', 'action' => 'force_delete', 'description' => '╪ص╪░┘ ╪د┘┘à╪ص╪د┘╪╕╪د╪ز ┘┘ç╪د╪خ┘è┘ï╪د ┘à┘ ┘é╪د╪╣╪»╪ر ╪د┘╪ذ┘è╪د┘╪د╪ز'],
 
             /*
             |--------------------------------------------------------------------------
@@ -176,14 +193,14 @@ class RolesAndPermissionsSeeder extends Seeder
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'service_requests.view', 'name_ar' => 'عرض الطلبات', 'module' => 'service_requests', 'action' => 'view', 'description' => 'عرض قائمة الطلبات وتفاصيلها'],
-            ['name' => 'service_requests.create', 'name_ar' => 'إنشاء الطلبات', 'module' => 'service_requests', 'action' => 'create', 'description' => 'إنشاء طلب خدمة جديد'],
-            ['name' => 'service_requests.update', 'name_ar' => 'تعديل الطلبات', 'module' => 'service_requests', 'action' => 'update', 'description' => 'تعديل بيانات طلبات الخدمات'],
-            ['name' => 'service_requests.delete', 'name_ar' => 'حذف الطلبات', 'module' => 'service_requests', 'action' => 'delete', 'description' => 'حذف طلبات الخدمات حذفًا عاديًا'],
-            ['name' => 'service_requests.restore', 'name_ar' => 'استعادة الطلبات', 'module' => 'service_requests', 'action' => 'restore', 'description' => 'استعادة طلبات الخدمات المحذوفة حذفًا ناعمًا'],
-            ['name' => 'service_requests.force_delete', 'name_ar' => 'الحذف النهائي للطلبات', 'module' => 'service_requests', 'action' => 'force_delete', 'description' => 'حذف طلبات الخدمات نهائيًا من قاعدة البيانات'],
-            ['name' => 'service_requests.approve', 'name_ar' => 'الموافقة على الطلبات', 'module' => 'service_requests', 'action' => 'approve', 'description' => 'اعتماد طلبات الخدمات وإنشاء بطاقة الهوية عند انطباق نوع الخدمة'],
-            ['name' => 'service_requests.reject', 'name_ar' => 'رفض الطلبات', 'module' => 'service_requests', 'action' => 'reject', 'description' => 'رفض طلبات الخدمات مع تسجيل سبب الرفض'],
+            ['name' => 'service_requests.view', 'name_ar' => '╪╣╪▒╪╢ ╪د┘╪╖┘╪ذ╪د╪ز', 'module' => 'service_requests', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ┘é╪د╪خ┘à╪ر ╪د┘╪╖┘╪ذ╪د╪ز ┘ê╪ز┘╪د╪╡┘è┘┘ç╪د'],
+            ['name' => 'service_requests.create', 'name_ar' => '╪ح┘╪┤╪د╪ة ╪د┘╪╖┘╪ذ╪د╪ز', 'module' => 'service_requests', 'action' => 'create', 'description' => '╪ح┘╪┤╪د╪ة ╪╖┘╪ذ ╪«╪»┘à╪ر ╪ش╪»┘è╪»'],
+            ['name' => 'service_requests.update', 'name_ar' => '╪ز╪╣╪»┘è┘ ╪د┘╪╖┘╪ذ╪د╪ز', 'module' => 'service_requests', 'action' => 'update', 'description' => '╪ز╪╣╪»┘è┘ ╪ذ┘è╪د┘╪د╪ز ╪╖┘╪ذ╪د╪ز ╪د┘╪«╪»┘à╪د╪ز'],
+            ['name' => 'service_requests.delete', 'name_ar' => '╪ص╪░┘ ╪د┘╪╖┘╪ذ╪د╪ز', 'module' => 'service_requests', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪╖┘╪ذ╪د╪ز ╪د┘╪«╪»┘à╪د╪ز ╪ص╪░┘┘ï╪د ╪╣╪د╪»┘è┘ï╪د'],
+            ['name' => 'service_requests.restore', 'name_ar' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘╪╖┘╪ذ╪د╪ز', 'module' => 'service_requests', 'action' => 'restore', 'description' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪╖┘╪ذ╪د╪ز ╪د┘╪«╪»┘à╪د╪ز ╪د┘┘à╪ص╪░┘ê┘╪ر ╪ص╪░┘┘ï╪د ┘╪د╪╣┘à┘ï╪د'],
+            ['name' => 'service_requests.force_delete', 'name_ar' => '╪د┘╪ص╪░┘ ╪د┘┘┘ç╪د╪خ┘è ┘┘╪╖┘╪ذ╪د╪ز', 'module' => 'service_requests', 'action' => 'force_delete', 'description' => '╪ص╪░┘ ╪╖┘╪ذ╪د╪ز ╪د┘╪«╪»┘à╪د╪ز ┘┘ç╪د╪خ┘è┘ï╪د ┘à┘ ┘é╪د╪╣╪»╪ر ╪د┘╪ذ┘è╪د┘╪د╪ز'],
+            ['name' => 'service_requests.approve', 'name_ar' => '╪د┘┘à┘ê╪د┘┘é╪ر ╪╣┘┘ë ╪د┘╪╖┘╪ذ╪د╪ز', 'module' => 'service_requests', 'action' => 'approve', 'description' => '╪د╪╣╪ز┘à╪د╪» ╪╖┘╪ذ╪د╪ز ╪د┘╪«╪»┘à╪د╪ز ┘ê╪ح┘╪┤╪د╪ة ╪ذ╪╖╪د┘é╪ر ╪د┘┘ç┘ê┘è╪ر ╪╣┘╪» ╪د┘╪╖╪ذ╪د┘é ┘┘ê╪╣ ╪د┘╪«╪»┘à╪ر'],
+            ['name' => 'service_requests.reject', 'name_ar' => '╪▒┘╪╢ ╪د┘╪╖┘╪ذ╪د╪ز', 'module' => 'service_requests', 'action' => 'reject', 'description' => '╪▒┘╪╢ ╪╖┘╪ذ╪د╪ز ╪د┘╪«╪»┘à╪د╪ز ┘à╪╣ ╪ز╪│╪ش┘è┘ ╪│╪ذ╪ذ ╪د┘╪▒┘╪╢'],
 
             /*
             |--------------------------------------------------------------------------
@@ -191,12 +208,12 @@ class RolesAndPermissionsSeeder extends Seeder
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'service_fees.view', 'name_ar' => 'عرض الرسوم', 'module' => 'service_fees', 'action' => 'view', 'description' => 'عرض قائمة رسوم الخدمات وتفاصيلها'],
-            ['name' => 'service_fees.create', 'name_ar' => 'إنشاء الرسوم', 'module' => 'service_fees', 'action' => 'create', 'description' => 'إنشاء رسوم جديدة للخدمات'],
-            ['name' => 'service_fees.update', 'name_ar' => 'تعديل الرسوم', 'module' => 'service_fees', 'action' => 'update', 'description' => 'تعديل بيانات رسوم الخدمات'],
-            ['name' => 'service_fees.delete', 'name_ar' => 'حذف الرسوم', 'module' => 'service_fees', 'action' => 'delete', 'description' => 'حذف رسوم الخدمات حذفًا عاديًا'],
-            ['name' => 'service_fees.restore', 'name_ar' => 'استعادة الرسوم', 'module' => 'service_fees', 'action' => 'restore', 'description' => 'استعادة رسوم الخدمات المحذوفة'],
-            ['name' => 'service_fees.force_delete', 'name_ar' => 'الحذف النهائي للرسوم', 'module' => 'service_fees', 'action' => 'force_delete', 'description' => 'حذف رسوم الخدمات نهائيًا من قاعدة البيانات'],
+            ['name' => 'service_fees.view', 'name_ar' => '╪╣╪▒╪╢ ╪د┘╪▒╪│┘ê┘à', 'module' => 'service_fees', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ┘é╪د╪خ┘à╪ر ╪▒╪│┘ê┘à ╪د┘╪«╪»┘à╪د╪ز ┘ê╪ز┘╪د╪╡┘è┘┘ç╪د'],
+            ['name' => 'service_fees.create', 'name_ar' => '╪ح┘╪┤╪د╪ة ╪د┘╪▒╪│┘ê┘à', 'module' => 'service_fees', 'action' => 'create', 'description' => '╪ح┘╪┤╪د╪ة ╪▒╪│┘ê┘à ╪ش╪»┘è╪»╪ر ┘┘╪«╪»┘à╪د╪ز'],
+            ['name' => 'service_fees.update', 'name_ar' => '╪ز╪╣╪»┘è┘ ╪د┘╪▒╪│┘ê┘à', 'module' => 'service_fees', 'action' => 'update', 'description' => '╪ز╪╣╪»┘è┘ ╪ذ┘è╪د┘╪د╪ز ╪▒╪│┘ê┘à ╪د┘╪«╪»┘à╪د╪ز'],
+            ['name' => 'service_fees.delete', 'name_ar' => '╪ص╪░┘ ╪د┘╪▒╪│┘ê┘à', 'module' => 'service_fees', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪▒╪│┘ê┘à ╪د┘╪«╪»┘à╪د╪ز ╪ص╪░┘┘ï╪د ╪╣╪د╪»┘è┘ï╪د'],
+            ['name' => 'service_fees.restore', 'name_ar' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘╪▒╪│┘ê┘à', 'module' => 'service_fees', 'action' => 'restore', 'description' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪▒╪│┘ê┘à ╪د┘╪«╪»┘à╪د╪ز ╪د┘┘à╪ص╪░┘ê┘╪ر'],
+            ['name' => 'service_fees.force_delete', 'name_ar' => '╪د┘╪ص╪░┘ ╪د┘┘┘ç╪د╪خ┘è ┘┘╪▒╪│┘ê┘à', 'module' => 'service_fees', 'action' => 'force_delete', 'description' => '╪ص╪░┘ ╪▒╪│┘ê┘à ╪د┘╪«╪»┘à╪د╪ز ┘┘ç╪د╪خ┘è┘ï╪د ┘à┘ ┘é╪د╪╣╪»╪ر ╪د┘╪ذ┘è╪د┘╪د╪ز'],
 
             /*
             |--------------------------------------------------------------------------
@@ -204,13 +221,13 @@ class RolesAndPermissionsSeeder extends Seeder
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'reports.view', 'name_ar' => 'عرض التقارير', 'module' => 'reports', 'action' => 'view', 'description' => 'عرض قائمة التقارير وتفاصيلها'],
-            ['name' => 'reports.create', 'name_ar' => 'إنشاء التقارير', 'module' => 'reports', 'action' => 'create', 'description' => 'إنشاء التقارير وتوليد ملفاتها'],
-            ['name' => 'reports.update', 'name_ar' => 'تعديل التقارير', 'module' => 'reports', 'action' => 'update', 'description' => 'تعديل بيانات التقارير'],
-            ['name' => 'reports.delete', 'name_ar' => 'حذف التقارير', 'module' => 'reports', 'action' => 'delete', 'description' => 'حذف التقارير حذفًا عاديًا'],
-            ['name' => 'reports.restore', 'name_ar' => 'استعادة التقارير', 'module' => 'reports', 'action' => 'restore', 'description' => 'استعادة التقارير المحذوفة'],
-            ['name' => 'reports.force_delete', 'name_ar' => 'الحذف النهائي للتقارير', 'module' => 'reports', 'action' => 'force_delete', 'description' => 'حذف التقارير نهائيًا من قاعدة البيانات'],
-            ['name' => 'reports.download', 'name_ar' => 'تحميل التقارير', 'module' => 'reports', 'action' => 'download', 'description' => 'تحميل ملفات التقارير المكتملة'],
+            ['name' => 'reports.view', 'name_ar' => '╪╣╪▒╪╢ ╪د┘╪ز┘é╪د╪▒┘è╪▒', 'module' => 'reports', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ┘é╪د╪خ┘à╪ر ╪د┘╪ز┘é╪د╪▒┘è╪▒ ┘ê╪ز┘╪د╪╡┘è┘┘ç╪د'],
+            ['name' => 'reports.create', 'name_ar' => '╪ح┘╪┤╪د╪ة ╪د┘╪ز┘é╪د╪▒┘è╪▒', 'module' => 'reports', 'action' => 'create', 'description' => '╪ح┘╪┤╪د╪ة ╪د┘╪ز┘é╪د╪▒┘è╪▒ ┘ê╪ز┘ê┘┘è╪» ┘à┘┘╪د╪ز┘ç╪د'],
+            ['name' => 'reports.update', 'name_ar' => '╪ز╪╣╪»┘è┘ ╪د┘╪ز┘é╪د╪▒┘è╪▒', 'module' => 'reports', 'action' => 'update', 'description' => '╪ز╪╣╪»┘è┘ ╪ذ┘è╪د┘╪د╪ز ╪د┘╪ز┘é╪د╪▒┘è╪▒'],
+            ['name' => 'reports.delete', 'name_ar' => '╪ص╪░┘ ╪د┘╪ز┘é╪د╪▒┘è╪▒', 'module' => 'reports', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪د┘╪ز┘é╪د╪▒┘è╪▒ ╪ص╪░┘┘ï╪د ╪╣╪د╪»┘è┘ï╪د'],
+            ['name' => 'reports.restore', 'name_ar' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘╪ز┘é╪د╪▒┘è╪▒', 'module' => 'reports', 'action' => 'restore', 'description' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘╪ز┘é╪د╪▒┘è╪▒ ╪د┘┘à╪ص╪░┘ê┘╪ر'],
+            ['name' => 'reports.force_delete', 'name_ar' => '╪د┘╪ص╪░┘ ╪د┘┘┘ç╪د╪خ┘è ┘┘╪ز┘é╪د╪▒┘è╪▒', 'module' => 'reports', 'action' => 'force_delete', 'description' => '╪ص╪░┘ ╪د┘╪ز┘é╪د╪▒┘è╪▒ ┘┘ç╪د╪خ┘è┘ï╪د ┘à┘ ┘é╪د╪╣╪»╪ر ╪د┘╪ذ┘è╪د┘╪د╪ز'],
+            ['name' => 'reports.download', 'name_ar' => '╪ز╪ص┘à┘è┘ ╪د┘╪ز┘é╪د╪▒┘è╪▒', 'module' => 'reports', 'action' => 'download', 'description' => '╪ز╪ص┘à┘è┘ ┘à┘┘╪د╪ز ╪د┘╪ز┘é╪د╪▒┘è╪▒ ╪د┘┘à┘â╪ز┘à┘╪ر'],
 
             /*
             |--------------------------------------------------------------------------
@@ -218,19 +235,19 @@ class RolesAndPermissionsSeeder extends Seeder
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'backups.view', 'name_ar' => 'عرض النسخ الاحتياطية', 'module' => 'backups', 'action' => 'view', 'description' => 'عرض قائمة النسخ الاحتياطية وتفاصيلها'],
-            ['name' => 'backups.create_database', 'name_ar' => 'إنشاء نسخة لقاعدة البيانات', 'module' => 'backups', 'action' => 'create_database', 'description' => 'إنشاء نسخة احتياطية لقاعدة البيانات فقط'],
-            ['name' => 'backups.create_full', 'name_ar' => 'إنشاء نسخة كاملة للنظام', 'module' => 'backups', 'action' => 'create_full', 'description' => 'إنشاء نسخة احتياطية تشمل قاعدة البيانات وملفات النظام المهمة'],
-            ['name' => 'backups.delete', 'name_ar' => 'حذف النسخ الاحتياطية', 'module' => 'backups', 'action' => 'delete', 'description' => 'حذف النسخ الاحتياطية وملفاتها وسجلاتها'],
-            ['name' => 'backups.download', 'name_ar' => 'تنزيل النسخ الاحتياطية', 'module' => 'backups', 'action' => 'download', 'description' => 'تنزيل ملفات النسخ الاحتياطية المكتملة'],
-            ['name' => 'backups.restore', 'name_ar' => 'استعادة النسخ الاحتياطية', 'module' => 'backups', 'action' => 'restore', 'description' => 'استعادة النظام من نسخة احتياطية'],
+            ['name' => 'backups.view', 'name_ar' => '╪╣╪▒╪╢ ╪د┘┘╪│╪« ╪د┘╪د╪ص╪ز┘è╪د╪╖┘è╪ر', 'module' => 'backups', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ┘é╪د╪خ┘à╪ر ╪د┘┘╪│╪« ╪د┘╪د╪ص╪ز┘è╪د╪╖┘è╪ر ┘ê╪ز┘╪د╪╡┘è┘┘ç╪د'],
+            ['name' => 'backups.create_database', 'name_ar' => '╪ح┘╪┤╪د╪ة ┘╪│╪«╪ر ┘┘é╪د╪╣╪»╪ر ╪د┘╪ذ┘è╪د┘╪د╪ز', 'module' => 'backups', 'action' => 'create_database', 'description' => '╪ح┘╪┤╪د╪ة ┘╪│╪«╪ر ╪د╪ص╪ز┘è╪د╪╖┘è╪ر ┘┘é╪د╪╣╪»╪ر ╪د┘╪ذ┘è╪د┘╪د╪ز ┘┘é╪╖'],
+            ['name' => 'backups.create_full', 'name_ar' => '╪ح┘╪┤╪د╪ة ┘╪│╪«╪ر ┘â╪د┘à┘╪ر ┘┘┘╪╕╪د┘à', 'module' => 'backups', 'action' => 'create_full', 'description' => '╪ح┘╪┤╪د╪ة ┘╪│╪«╪ر ╪د╪ص╪ز┘è╪د╪╖┘è╪ر ╪ز╪┤┘à┘ ┘é╪د╪╣╪»╪ر ╪د┘╪ذ┘è╪د┘╪د╪ز ┘ê┘à┘┘╪د╪ز ╪د┘┘╪╕╪د┘à ╪د┘┘à┘ç┘à╪ر'],
+            ['name' => 'backups.delete', 'name_ar' => '╪ص╪░┘ ╪د┘┘╪│╪« ╪د┘╪د╪ص╪ز┘è╪د╪╖┘è╪ر', 'module' => 'backups', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪د┘┘╪│╪« ╪د┘╪د╪ص╪ز┘è╪د╪╖┘è╪ر ┘ê┘à┘┘╪د╪ز┘ç╪د ┘ê╪│╪ش┘╪د╪ز┘ç╪د'],
+            ['name' => 'backups.download', 'name_ar' => '╪ز┘╪▓┘è┘ ╪د┘┘╪│╪« ╪د┘╪د╪ص╪ز┘è╪د╪╖┘è╪ر', 'module' => 'backups', 'action' => 'download', 'description' => '╪ز┘╪▓┘è┘ ┘à┘┘╪د╪ز ╪د┘┘╪│╪« ╪د┘╪د╪ص╪ز┘è╪د╪╖┘è╪ر ╪د┘┘à┘â╪ز┘à┘╪ر'],
+            ['name' => 'backups.restore', 'name_ar' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘┘╪│╪« ╪د┘╪د╪ص╪ز┘è╪د╪╖┘è╪ر', 'module' => 'backups', 'action' => 'restore', 'description' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘┘╪╕╪د┘à ┘à┘ ┘╪│╪«╪ر ╪د╪ص╪ز┘è╪د╪╖┘è╪ر'],
             /*
             |--------------------------------------------------------------------------
             | Audit Logs
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'audit_logs.view', 'name_ar' => 'عرض سجل التدقيق', 'module' => 'audit_logs', 'action' => 'view', 'description' => 'عرض قائمة سجلات التدقيق وتفاصيل العمليات التي تمت داخل النظام'],
+            ['name' => 'audit_logs.view', 'name_ar' => '╪╣╪▒╪╢ ╪│╪ش┘ ╪د┘╪ز╪»┘é┘è┘é', 'module' => 'audit_logs', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ┘é╪د╪خ┘à╪ر ╪│╪ش┘╪د╪ز ╪د┘╪ز╪»┘é┘è┘é ┘ê╪ز┘╪د╪╡┘è┘ ╪د┘╪╣┘à┘┘è╪د╪ز ╪د┘╪ز┘è ╪ز┘à╪ز ╪»╪د╪«┘ ╪د┘┘╪╕╪د┘à'],
 
             /*
             |--------------------------------------------------------------------------
@@ -238,22 +255,22 @@ class RolesAndPermissionsSeeder extends Seeder
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'users.view', 'name_ar' => 'عرض المستخدمين', 'module' => 'users', 'action' => 'view', 'description' => 'عرض المستخدمين'],
-            ['name' => 'users.create', 'name_ar' => 'إضافة المستخدمين', 'module' => 'users', 'action' => 'create', 'description' => 'إضافة مستخدم جديد'],
-            ['name' => 'users.update', 'name_ar' => 'تعديل المستخدمين', 'module' => 'users', 'action' => 'update', 'description' => 'تعديل بيانات المستخدمين'],
-            ['name' => 'users.delete', 'name_ar' => 'حذف المستخدمين', 'module' => 'users', 'action' => 'delete', 'description' => 'حذف المستخدمين'],
-            ['name' => 'users.restore', 'name_ar' => 'استعادة المستخدمين', 'module' => 'users', 'action' => 'restore', 'description' => 'استعادة حسابات المستخدمين المحذوفة'],
-            ['name' => 'users.force_delete', 'name_ar' => 'الحذف النهائي للمستخدمين', 'module' => 'users', 'action' => 'force_delete', 'description' => 'حذف حسابات المستخدمين نهائيًا من النظام'],
+            ['name' => 'users.view', 'name_ar' => '╪╣╪▒╪╢ ╪د┘┘à╪│╪ز╪«╪»┘à┘è┘', 'module' => 'users', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ╪د┘┘à╪│╪ز╪«╪»┘à┘è┘'],
+            ['name' => 'users.create', 'name_ar' => '╪ح╪╢╪د┘╪ر ╪د┘┘à╪│╪ز╪«╪»┘à┘è┘', 'module' => 'users', 'action' => 'create', 'description' => '╪ح╪╢╪د┘╪ر ┘à╪│╪ز╪«╪»┘à ╪ش╪»┘è╪»'],
+            ['name' => 'users.update', 'name_ar' => '╪ز╪╣╪»┘è┘ ╪د┘┘à╪│╪ز╪«╪»┘à┘è┘', 'module' => 'users', 'action' => 'update', 'description' => '╪ز╪╣╪»┘è┘ ╪ذ┘è╪د┘╪د╪ز ╪د┘┘à╪│╪ز╪«╪»┘à┘è┘'],
+            ['name' => 'users.delete', 'name_ar' => '╪ص╪░┘ ╪د┘┘à╪│╪ز╪«╪»┘à┘è┘', 'module' => 'users', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪د┘┘à╪│╪ز╪«╪»┘à┘è┘'],
+            ['name' => 'users.restore', 'name_ar' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪د┘┘à╪│╪ز╪«╪»┘à┘è┘', 'module' => 'users', 'action' => 'restore', 'description' => '╪د╪│╪ز╪╣╪د╪»╪ر ╪ص╪│╪د╪ذ╪د╪ز ╪د┘┘à╪│╪ز╪«╪»┘à┘è┘ ╪د┘┘à╪ص╪░┘ê┘╪ر'],
+            ['name' => 'users.force_delete', 'name_ar' => '╪د┘╪ص╪░┘ ╪د┘┘┘ç╪د╪خ┘è ┘┘┘à╪│╪ز╪«╪»┘à┘è┘', 'module' => 'users', 'action' => 'force_delete', 'description' => '╪ص╪░┘ ╪ص╪│╪د╪ذ╪د╪ز ╪د┘┘à╪│╪ز╪«╪»┘à┘è┘ ┘┘ç╪د╪خ┘è┘ï╪د ┘à┘ ╪د┘┘╪╕╪د┘à'],
             /*
             |--------------------------------------------------------------------------
             | Roles
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'roles.view', 'name_ar' => 'عرض الأدوار', 'module' => 'roles', 'action' => 'view', 'description' => 'عرض الأدوار والصلاحيات'],
-            ['name' => 'roles.create', 'name_ar' => 'إضافة الأدوار', 'module' => 'roles', 'action' => 'create', 'description' => 'إضافة دور جديد'],
-            ['name' => 'roles.update', 'name_ar' => 'تعديل الأدوار', 'module' => 'roles', 'action' => 'update', 'description' => 'تعديل الأدوار والصلاحيات'],
-            ['name' => 'roles.delete', 'name_ar' => 'حذف الأدوار', 'module' => 'roles', 'action' => 'delete', 'description' => 'حذف الأدوار'],
+            ['name' => 'roles.view', 'name_ar' => '╪╣╪▒╪╢ ╪د┘╪ث╪»┘ê╪د╪▒', 'module' => 'roles', 'action' => 'view', 'description' => '╪╣╪▒╪╢ ╪د┘╪ث╪»┘ê╪د╪▒ ┘ê╪د┘╪╡┘╪د╪ص┘è╪د╪ز'],
+            ['name' => 'roles.create', 'name_ar' => '╪ح╪╢╪د┘╪ر ╪د┘╪ث╪»┘ê╪د╪▒', 'module' => 'roles', 'action' => 'create', 'description' => '╪ح╪╢╪د┘╪ر ╪»┘ê╪▒ ╪ش╪»┘è╪»'],
+            ['name' => 'roles.update', 'name_ar' => '╪ز╪╣╪»┘è┘ ╪د┘╪ث╪»┘ê╪د╪▒', 'module' => 'roles', 'action' => 'update', 'description' => '╪ز╪╣╪»┘è┘ ╪د┘╪ث╪»┘ê╪د╪▒ ┘ê╪د┘╪╡┘╪د╪ص┘è╪د╪ز'],
+            ['name' => 'roles.delete', 'name_ar' => '╪ص╪░┘ ╪د┘╪ث╪»┘ê╪د╪▒', 'module' => 'roles', 'action' => 'delete', 'description' => '╪ص╪░┘ ╪د┘╪ث╪»┘ê╪د╪▒'],
 
             /*
             |--------------------------------------------------------------------------
@@ -261,8 +278,7 @@ class RolesAndPermissionsSeeder extends Seeder
             |--------------------------------------------------------------------------
             */
 
-            ['name' => 'settings.backup', 'name_ar' => 'إدارة إعدادات النسخ الاحتياطي', 'module' => 'settings', 'action' => 'backup', 'description' => 'إدارة إعدادات النسخ الاحتياطي التلقائي'],
-            ['name' => 'settings.general', 'name_ar' => 'إدارة الإعدادات العامة', 'module' => 'settings', 'action' => 'general', 'description' => 'إدارة إعدادات النظام العامة'],
+            ['name' => 'settings.backup', 'name_ar' => '╪ح╪»╪د╪▒╪ر ╪ح╪╣╪»╪د╪»╪د╪ز ╪د┘┘╪│╪« ╪د┘╪د╪ص╪ز┘è╪د╪╖┘è', 'module' => 'settings', 'action' => 'backup', 'description' => '╪ح╪»╪د╪▒╪ر ╪ح╪╣╪»╪د╪»╪د╪ز ╪د┘┘╪│╪« ╪د┘╪د╪ص╪ز┘è╪د╪╖┘è ╪د┘╪ز┘┘é╪د╪خ┘è'],
         ];
 
         /*
@@ -294,11 +310,11 @@ class RolesAndPermissionsSeeder extends Seeder
         */
 
         $roles = [
-            ['name' => 'مدير النظام'],
-            ['name' => 'موظف التسجيل'],
-            ['name' => 'موظف الجوازات'],
-            ['name' => 'المعتمد'],
-            ['name' => 'جهة خاصة'],
+            ['name' => '┘à╪»┘è╪▒ ╪د┘┘╪╕╪د┘à'],
+            ['name' => '┘à┘ê╪╕┘ ╪د┘╪ز╪│╪ش┘è┘'],
+            ['name' => '┘à┘ê╪╕┘ ╪د┘╪ش┘ê╪د╪▓╪د╪ز'],
+            ['name' => '╪د┘┘à╪╣╪ز┘à╪»'],
+            ['name' => '╪ش┘ç╪ر ╪«╪د╪╡╪ر'],
         ];
 
         /*
@@ -325,23 +341,23 @@ class RolesAndPermissionsSeeder extends Seeder
         |--------------------------------------------------------------------------
         */
 
-        $admin = Role::where('name', 'مدير النظام')
+        $admin = Role::where('name', '┘à╪»┘è╪▒ ╪د┘┘╪╕╪د┘à')
             ->where('guard_name', 'web')
             ->firstOrFail();
 
-        $registrationOfficer = Role::where('name', 'موظف التسجيل')
+        $registrationOfficer = Role::where('name', '┘à┘ê╪╕┘ ╪د┘╪ز╪│╪ش┘è┘')
             ->where('guard_name', 'web')
             ->firstOrFail();
 
-        $passportOfficer = Role::where('name', 'موظف الجوازات')
+        $passportOfficer = Role::where('name', '┘à┘ê╪╕┘ ╪د┘╪ش┘ê╪د╪▓╪د╪ز')
             ->where('guard_name', 'web')
             ->firstOrFail();
 
-        $approver = Role::where('name', 'المعتمد')
+        $approver = Role::where('name', '╪د┘┘à╪╣╪ز┘à╪»')
             ->where('guard_name', 'web')
             ->firstOrFail();
 
-        $privateEntity = Role::where('name', 'جهة خاصة')
+        $privateEntity = Role::where('name', '╪ش┘ç╪ر ╪«╪د╪╡╪ر')
             ->where('guard_name', 'web')
             ->firstOrFail();
 

@@ -7,6 +7,7 @@ use App\Models\RequestStatusHistory;
 use App\Models\ServiceRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\DB;
 
 class ServiceRequestApiController extends Controller
 {
@@ -72,25 +73,57 @@ class ServiceRequestApiController extends Controller
         }
 
         try {
-            $requestNumber = ServiceRequest::generateRequestNumber('REQ');
+            // Birth certificate requests are linked to the newborn, not the applicant/father.
+            if (in_array(strtolower(trim((string) $request->service_key)), ['birth_certificate', 'issue_birth_certificate'], true)) {
+                $birthData = $request->input('data', []);
+                $birthValidator = Validator::make($birthData, [
+                    'newbornFirstName' => 'required|string|max:50',
+                    'newbornFatherName' => 'required|string|max:50',
+                    'newbornGrandfatherName' => 'required|string|max:50',
+                    'newbornFamilyName' => 'required|string|max:50',
+                    'birthDate' => 'required|date',
+                    'gender' => 'required|string',
+                    'fatherPhone' => 'required|string|max:20',
+                ]);
 
-            $serviceRequest = ServiceRequest::create([
-                'user_id' => $request->user()->id,
-                'citizen_id' => $request->citizen_id,
-                'branch_id' => $request->branch_id,
-                'request_number' => $requestNumber,
-                'service_key' => $request->service_key,
-                'service_name' => $request->service_name,
-                'category' => $request->category,
-                'title' => $request->title,
-                'amount' => $request->amount,
-                'currency' => $request->currency ?? 'YER',
-                'payment_method' => $request->payment_method,
-                'payment_status' => $request->payment_status ?? 'pending',
-                'status' => 'pending',
-                'data' => $request->data ?? [],
-                'documents' => $request->documents ?? [],
-            ]);
+                if ($birthValidator->fails()) {
+                    return response()->json([
+                        'status' => 'error',
+                        'message' => 'بيانات المولود غير مكتملة',
+                        'errors' => $birthValidator->errors(),
+                    ], 422);
+                }
+            }
+
+            $serviceRequest = DB::transaction(function () use ($request) {
+                // لا ننشئ سجلات مواطنين عند تقديم الطلب.
+                // نحفظ بيانات المواطن داخل service_requests.data فقط،
+                // ويُنشأ/يُربط المواطن لاحقاً أثناء اعتماد الطلب في Service Handler.
+                // إذا أرسل التطبيق citizen_id لمواطن موجود مسبقاً، نحتفظ بالربط فقط.
+                $data = $request->input('data', []);
+                $documents = $request->input('documents', []);
+                $citizenId = $request->citizen_id;
+
+                $requestNumber = ServiceRequest::generateRequestNumber('REQ');
+
+                return ServiceRequest::create([
+                    'user_id' => $request->user()->id,
+                    'citizen_id' => $citizenId,
+                    'branch_id' => $request->branch_id,
+                    'request_number' => $requestNumber,
+                    'service_key' => $request->service_key,
+                    'service_name' => $request->service_name,
+                    'category' => $request->category,
+                    'title' => $request->title,
+                    'amount' => $request->amount,
+                    'currency' => $request->currency ?? 'YER',
+                    'payment_method' => $request->payment_method,
+                    'payment_status' => $request->payment_status ?? 'pending',
+                    'status' => 'pending',
+                    'data' => $data,
+                    'documents' => $documents,
+                ]);
+            });
 
             return response()->json([
                 'status' => 'success',
@@ -100,7 +133,7 @@ class ServiceRequestApiController extends Controller
                 ),
             ], 201);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'تعذر إنشاء الطلب: ' . $e->getMessage(),
@@ -331,6 +364,41 @@ class ServiceRequestApiController extends Controller
     {
         $citizen = $req->citizen;
 
+        // بيانات الطلب محفوظة كمصفوفة بفضل casts في ServiceRequest model.
+        $data = is_array($req->data) ? $req->data : [];
+
+        // الاسم ورقم البطاقة قد يكونان داخل data حتى عندما لا يكون citizen_id مرتبطاً.
+        $fullName = $data['fullName']
+            ?? $data['full_name']
+            ?? $data['fullNameAr']
+            ?? $data['name']
+            ?? null;
+
+        $cardNumber = $data['cardNumber']
+            ?? $data['card_number']
+            ?? $data['currentIdCardNumber']
+            ?? $data['idCardNumber']
+            ?? $data['identityCardNumber']
+            ?? null;
+
+        // استخدام بيانات المواطن المرتبط كخيار احتياطي فقط.
+        if (!$fullName && $citizen) {
+            $fullName = trim(implode(' ', array_filter([
+                $citizen->first_name,
+                $citizen->father_name,
+                $citizen->middle_name,
+                $citizen->last_name,
+            ], fn ($part) => filled($part))));
+        }
+
+        if ($fullName) {
+            $data['fullName'] = $fullName;
+        }
+
+        if ($cardNumber) {
+            $data['cardNumber'] = $cardNumber;
+        }
+
         $citizenData = null;
 
         if ($citizen) {
@@ -343,39 +411,31 @@ class ServiceRequestApiController extends Controller
 
             $citizenData = [
                 'id' => $citizen->id,
-
                 'full_name' => trim(implode(' ', array_filter(
                     $nameParts,
                     fn ($part) => filled($part)
                 ))),
-
                 'first_name' => $citizen->first_name,
                 'father_name' => $citizen->father_name,
                 'middle_name' => $citizen->middle_name,
                 'last_name' => $citizen->last_name,
                 'mother_name' => $citizen->mother_name,
-
                 'first_name_en' => $citizen->first_name_en,
                 'father_name_en' => $citizen->father_name_en,
                 'middle_name_en' => $citizen->middle_name_en,
                 'last_name_en' => $citizen->last_name_en,
-
                 'birth_date' => $citizen->birth_date?->format('Y-m-d'),
                 'birth_place' => $citizen->birth_place,
                 'birth_place_en' => $citizen->birth_place_en,
-
                 'gender' => $citizen->gender,
                 'blood_type' => $citizen->blood_type,
                 'marital_status' => $citizen->marital_status,
-
                 'occupation' => $citizen->occupation,
                 'occupation_en' => $citizen->occupation_en,
-
                 'address' => $citizen->address,
                 'phone' => $citizen->phone,
                 'email' => $citizen->email,
                 'photo' => $citizen->photo,
-
                 'is_active' => (bool) $citizen->is_active,
                 'verification_status' => $citizen->verification_status,
                 'verified_at' => $citizen->verified_at?->toIso8601String(),
@@ -393,6 +453,10 @@ class ServiceRequestApiController extends Controller
             'category' => $req->category,
             'category_label' => $req->category_label,
             'title' => $req->title,
+
+            // حقول مستقلة لتسهيل عرضها في Flutter وأي واجهة أخرى.
+            'full_name' => $fullName,
+            'card_number' => $cardNumber,
 
             'amount' => (float) $req->amount,
             'currency' => $req->currency,
@@ -418,8 +482,7 @@ class ServiceRequestApiController extends Controller
             'branch_name' => $req->branch?->name,
 
             'citizen' => $citizenData,
-
-            'data' => $req->data,
+            'data' => $data,
             'documents' => $req->documents,
 
             'reviewed_at' => $req->reviewed_at?->toIso8601String(),

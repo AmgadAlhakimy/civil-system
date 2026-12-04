@@ -1,6 +1,5 @@
 <?php
 
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -35,6 +34,7 @@ class BirthCertificate extends Model
         'status',
         'notes',
         'rejection_reason',
+        'qr_code',
         'print_count',
         'issued_by',
         'approved_by',

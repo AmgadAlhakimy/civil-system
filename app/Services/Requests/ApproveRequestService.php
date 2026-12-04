@@ -173,7 +173,7 @@ class ApproveRequestService
         }
 
         // لا تبدأ الطباعة (الاعتماد النهائي) لطلب البطاقة قبل استكمال بيانات المواطن.
-        if ($newStatus === 'printing' && $request->service_key === 'new_id_card') {
+        if ($newStatus === 'printing' && in_array($request->service_key, ['new_id_card', 'issue_id_card', 'renew_id_card'], true)) {
             $citizen = $request->citizen;
 
             if (!$citizen) {
@@ -216,7 +216,7 @@ class ApproveRequestService
                 }
 
                 // عند نقل طلب البطاقة من مقبول إلى قيد الطباعة نعتبره اعتماداً نهائياً.
-                if ($newStatus === 'printing' && $request->service_key === 'new_id_card') {
+                if ($newStatus === 'printing' && in_array($request->service_key, ['new_id_card', 'issue_id_card', 'renew_id_card'], true)) {
                     $citizen = Citizen::query()
                         ->lockForUpdate()
                         ->find($request->citizen_id);
@@ -240,12 +240,8 @@ class ApproveRequestService
                         throw new \RuntimeException('لا يوجد سجل بطاقة قيد الانتظار لاعتماده.');
                     }
 
-                    $citizen->update([
-                        'verification_status' => 'approved',
-                        'is_active' => true,
-                        'verified_at' => now(),
-                        'verified_by' => $reviewer->id,
-                    ]);
+                    // Keep citizen activation under the separate Citizens administration workflow.
+                    // Finalizing the identity card must not activate the citizen record.
 
                     $card->update([
                         'status' => 'active',

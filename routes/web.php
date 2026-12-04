@@ -22,6 +22,11 @@ Route::middleware(['auth'])->group(function () {
     Volt::route('settings/appearance', 'settings.appearance')
         ->name('settings.appearance');
 
+        Route::redirect(
+    '/dashboard-home',
+    '/dashboard/dashboard'
+)->name('dashboard');
+
     Route::get(
         '/reports/{report}/view',
         [ReportFileController::class, 'show']
