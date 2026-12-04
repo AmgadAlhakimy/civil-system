@@ -39,7 +39,6 @@ class ReportForm
                                         'identity_cards' => 'تقرير البطاقات الشخصية',
                                         'family_cards' => 'تقرير البطاقات العائلية',
                                         'passports' => 'تقرير الجوازات',
-                                        'appointments' => 'تقرير المواعيد',
                                     ])
                                     ->required()
                                     ->native(false)
@@ -51,14 +50,12 @@ class ReportForm
                                         'identity_cards',
                                         'family_cards',
                                         'passports',
-                                        'appointments',
                                     ])
                                     ->afterStateUpdated(function (Set $set): void {
                                         $set('gender', null);
                                         $set('marital_status', null);
                                         $set('from_date', null);
                                         $set('to_date', null);
-                                        $set('status_filter', null);
                                     }),
 
                                 Select::make('format')
@@ -105,7 +102,7 @@ class ReportForm
                                     ->label('من تاريخ')
                                     ->native(false)
                                     ->displayFormat('d/m/Y')
-                                    ->maxDate(fn (Get $get) => $get('report_type') === 'appointments' ? null : now()->toDateString())
+                                    ->maxDate(now()->toDateString())
                                     ->visible(fn (Get $get): bool => in_array($get('report_type'), [
                                         'citizens',
                                         'birth_certificates',
@@ -113,7 +110,6 @@ class ReportForm
                                         'identity_cards',
                                         'family_cards',
                                         'passports',
-                                        'appointments',
                                     ], true))
                                     ->live()
                                     ->afterStateUpdated(function ($state, Get $get, Set $set): void {
@@ -129,7 +125,7 @@ class ReportForm
                                     ->native(false)
                                     ->displayFormat('d/m/Y')
                                     ->minDate(fn (Get $get) => $get('from_date'))
-                                    ->maxDate(fn (Get $get) => $get('report_type') === 'appointments' ? null : now()->toDateString())
+                                    ->maxDate(now()->toDateString())
                                     ->visible(fn (Get $get): bool => in_array($get('report_type'), [
                                         'citizens',
                                         'birth_certificates',
@@ -137,21 +133,8 @@ class ReportForm
                                         'identity_cards',
                                         'family_cards',
                                         'passports',
-                                        'appointments',
                                     ], true))
                                     ->afterOrEqual('from_date'),
-
-                                Select::make('status_filter')
-                                    ->label('حالة الموعد')
-                                    ->options([
-                                        'pending' => 'قيد الانتظار',
-                                        'confirmed' => 'مؤكد',
-                                        'attended' => 'تم الحضور',
-                                        'cancelled' => 'ملغي',
-                                        'no_show' => 'لم يحضر',
-                                    ])
-                                    ->native(false)
-                                    ->visible(fn (Get $get): bool => $get('report_type') === 'appointments'),
                             ]),
                     ])
                     ->columnSpanFull(),

@@ -94,7 +94,7 @@ class BirthCertificateForm
                     ->description('يمكن اختيار الوالدين من المواطنين المسجلين أو إدخال أسمائهم يدوياً')
                     ->icon('heroicon-o-users')
                     ->schema([
-                        // صف الأب: يتوزع تلقائياً حسب عدد الحقول الظاهرة للأب
+                        // صف الأب: قبل اختيار الطفل يظهر الحقلان معاً، وبعد الاختيار يبقى واحد منهما فقط
                         Grid::make(6)
                             ->schema([
                                 Select::make('father_id')
@@ -140,7 +140,7 @@ class BirthCertificateForm
                                     ->optionsLimit(50)
                                     ->visible(
                                         fn (Get $get): bool =>
-                                            filled($get('child_id')) &&
+                                            blank($get('child_id')) ||
                                             self::hasMatchingFather((string) $get('child_id'))
                                     )
                                     ->columnSpan(fn (Get $get): int => self::fatherFieldSpan($get))
@@ -164,7 +164,7 @@ class BirthCertificateForm
                                     ->maxLength(255)
                                     ->visible(
                                         fn (Get $get): bool =>
-                                            filled($get('child_id')) &&
+                                            blank($get('child_id')) ||
                                             ! self::hasMatchingFather((string) $get('child_id'))
                                     )
                                     ->columnSpan(fn (Get $get): int => self::fatherFieldSpan($get))
@@ -355,16 +355,11 @@ class BirthCertificateForm
 
     private static function fatherFieldSpan(Get $get): int
     {
-        $visible = 0;
-        $childId = $get('child_id');
+        // لم يتم اختيار الطفل بعد: الحقلان ظاهران (50% / 50%)
+        // بعد اختيار الطفل: يبقى حقل واحد فقط (عرض كامل)
+        $visible = blank($get('child_id')) ? 2 : 1;
 
-        if (filled($childId)) {
-            $visible++; // إما father_id أو father_full_name ظاهر
-        }
-
-        // إذا أضفت حقلًا إضافيًا للأب يظهر بشرط معين، زد $visible هنا بنفس شرطه.
-
-        return self::spanForVisibleCount(max(1, $visible));
+        return self::spanForVisibleCount($visible);
     }
 
     private static function motherFieldSpan(Get $get): int

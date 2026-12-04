@@ -2,14 +2,14 @@
 
 namespace App\Filament\Widgets;
 
-use App\Models\Activity;
+use App\Models\ServiceRequest;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget;
 
 class RecentActivities extends TableWidget
 {
-    protected static ?string $heading = 'آخر العمليات';
+    protected static ?string $heading = 'آخر الطلبات';
 
     protected static ?int $sort = 5;
 
@@ -19,70 +19,74 @@ class RecentActivities extends TableWidget
     {
         return $table
             ->query(
-                Activity::query()
-                    ->with(['causer', 'subject'])
+                ServiceRequest::query()
+                    ->with(['user'])
+                    ->latest()
+                    ->limit(10)
             )
             ->columns([
-                TextColumn::make('causer.name')
-                    ->label('المستخدم')
-                    ->default('النظام')
-                    ->searchable()
-                    ->weight('medium'),
+                TextColumn::make('request_number')
+                    ->label('رقم الطلب')
+                    ->fontFamily('mono')
+                    ->weight('bold')
+                    ->color('primary')
+                    ->searchable(),
 
-                TextColumn::make('event')
-                    ->label('العملية')
+                TextColumn::make('service_name')
+                    ->label('الخدمة'),
+
+                TextColumn::make('user.name')
+                    ->label('صاحب الطلب')
+                    ->default('غير معروف'),
+
+                TextColumn::make('category')
+                    ->label('الفئة')
                     ->badge()
-                    ->formatStateUsing(function (?string $state): string {
-                        return match ($state) {
-                            'created' => 'إضافة',
-                            'updated' => 'تعديل',
-                            'deleted' => 'حذف',
-                            'restored' => 'استعادة',
-                            default => $state ?? 'غير معروف',
-                        };
+                    ->formatStateUsing(fn (?string $state): string => match ($state) {
+                        'id_card' => 'بطاقة شخصية',
+                        'passport' => 'جواز سفر',
+                        'family_card' => 'بطاقة عائلية',
+                        'certificate' => 'شهادات',
+                        default => $state ?? 'غير محدد',
                     })
-                    ->color(function (?string $state): string {
-                        return match ($state) {
-                            'created' => 'success',
-                            'updated' => 'warning',
-                            'deleted' => 'danger',
-                            'restored' => 'info',
-                            default => 'gray',
-                        };
+                    ->color(fn (?string $state): string => match ($state) {
+                        'id_card' => 'primary',
+                        'passport' => 'success',
+                        'family_card' => 'warning',
+                        'certificate' => 'info',
+                        default => 'gray',
                     }),
 
-                TextColumn::make('subject_type')
-                    ->label('نوع السجل')
-                    ->formatStateUsing(function (?string $state): string {
-                        if (! $state) {
-                            return 'غير محدد';
-                        }
-
-                        return match (class_basename($state)) {
-                            'Citizen' => 'مواطن',
-                            'Passport' => 'جواز سفر',
-                            'FamilyCard' => 'بطاقة أسرة',
-                            'IdentityCard' => 'بطاقة شخصية',
-                            'BirthCertificate' => 'شهادة ميلاد',
-                            'DeathCertificate' => 'شهادة وفاة',
-                            'Branch' => 'فرع',
-                            'User' => 'مستخدم',
-                            default => class_basename($state),
-                        };
+                TextColumn::make('status')
+                    ->label('حالة الطلب')
+                    ->badge()
+                    ->formatStateUsing(fn (?string $state): string => match ($state) {
+                        'pending' => 'قيد الانتظار',
+                        'processing' => 'قيد المراجعة',
+                        'approved' => 'مقبول',
+                        'rejected' => 'مرفوض',
+                        'printing' => 'قيد الطباعة',
+                        'ready' => 'جاهز للاستلام',
+                        'delivered' => 'تم التسليم',
+                        'cancelled' => 'ملغي',
+                        default => $state ?? 'غير معروف',
                     })
-                    ->badge(),
-
-                TextColumn::make('description')
-                    ->label('الوصف')
-                    ->limit(50)
-                    ->tooltip(fn ($state) => $state),
+                    ->color(fn (?string $state): string => match ($state) {
+                        'pending' => 'warning',
+                        'processing' => 'info',
+                        'approved' => 'success',
+                        'rejected' => 'danger',
+                        'printing' => 'warning',
+                        'ready' => 'success',
+                        'delivered' => 'gray',
+                        'cancelled' => 'danger',
+                        default => 'gray',
+                    }),
 
                 TextColumn::make('created_at')
-                    ->label('التاريخ')
-                    ->dateTime('Y-m-d H:i')
-                    ->sortable(),
+                    ->label('تاريخ الطلب')
+                    ->dateTime('Y-m-d H:i'),
             ])
-            ->defaultSort('created_at', 'desc')
             ->paginated(false);
     }
 }

@@ -118,44 +118,41 @@
             <div class="civil-dashboard-card operations-card">
 
                 <div class="civil-list-header">
-                    <h2>آخر العمليات</h2>
-                    <span>أحدث النشاطات</span>
+                    <h2>آخر الطلبات</h2>
+                    <span>أحدث الطلبات</span>
                 </div>
 
                 <div class="civil-operations-list">
 
-                    @foreach(\Spatie\Activitylog\Models\Activity::latest()->take(5)->get() as $activity)
+                    @foreach(\App\Models\ServiceRequest::with('user')->latest()->take(5)->get() as $serviceRequest)
 
                         <div class="civil-operation-item">
 
                             <div class="civil-operation-info">
                                 <strong>
-                                    {{ $activity->causer?->name ?? 'النظام' }}
+                                    {{ $serviceRequest->user?->full_name ?? 'غير معروف' }}
                                 </strong>
 
                                 <span>
-                        @switch($activity->event)
-                                        @case('created')
-                                            إضافة سجل
-                                            @break
-
-                                        @case('updated')
-                                            تعديل سجل
-                                            @break
-
-                                        @case('deleted')
-                                            حذف سجل
-                                            @break
-
-                                        @default
-                                            {{ $activity->event }}
+                        {{ $serviceRequest->service_name }}
+                        —
+                        @switch($serviceRequest->status)
+                                        @case('pending') قيد الانتظار @break
+                                        @case('processing') قيد المراجعة @break
+                                        @case('approved') مقبول @break
+                                        @case('rejected') مرفوض @break
+                                        @case('printing') قيد الطباعة @break
+                                        @case('ready') جاهز للاستلام @break
+                                        @case('delivered') تم التسليم @break
+                                        @case('cancelled') ملغي @break
+                                        @default {{ $serviceRequest->status }}
                                     @endswitch
                     </span>
                             </div>
 
                             <div class="civil-operation-meta">
                     <span>
-                        {{ $activity->created_at?->format('Y-m-d H:i') }}
+                        {{ $serviceRequest->created_at?->format('Y-m-d H:i') }}
                     </span>
                             </div>
 

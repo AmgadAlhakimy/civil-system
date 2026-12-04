@@ -42,7 +42,6 @@ class DatabaseSeeder extends Seeder
             FamilyCardSeeder::class,
             BirthCertificateSeeder::class,
             DeathCertificateSeeder::class,
-            AppointmentSeeder::class,
             SettingSeeder::class,
             ServiceFeeSeeder::class,
         ]);

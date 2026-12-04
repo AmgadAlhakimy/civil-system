@@ -9,56 +9,34 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('service_requests', function (Blueprint $table) {
-            // Primary Key
             $table->uuid('id')->primary();
 
-            // ═══════════════════════════════════════════════════════
-            // العلاقات
-            // ═══════════════════════════════════════════════════════
-            $table->uuid('user_id');                              // صاحب الطلب
-            $table->uuid('citizen_id')->nullable();               // يُنشأ عند الموافقة
-            $table->uuid('branch_id')->nullable();                // الفرع المختار
-            $table->uuid('reviewed_by')->nullable();              // المراجع
+            $table->uuid('user_id');
+            $table->uuid('citizen_id')->nullable();
+            $table->uuid('branch_id')->nullable();
+            $table->uuid('reviewed_by')->nullable();
 
-            // ═══════════════════════════════════════════════════════
-            // بيانات الطلب
-            // ═══════════════════════════════════════════════════════
-            $table->string('request_number', 50)->unique();       // ID-YYYYMMDD-XXXX
-            $table->string('service_key', 100);                   // new_id_card, renew_passport...
-            $table->string('service_name', 255);                  // اسم الخدمة بالعربي
-            $table->string('category', 50);                       // id_card, passport, family_card, certificate
-            $table->string('title', 255);                         // عنوان الطلب
+            $table->string('request_number', 50)->unique();
+            $table->string('service_key', 100);
+            $table->string('service_name', 255);
+            $table->string('category', 50);
+            $table->string('title', 255);
 
-            // ═══════════════════════════════════════════════════════
-            // الدفع
-            // ═══════════════════════════════════════════════════════
-            $table->decimal('amount', 10, 2)->default(0);         // السعر
-            $table->string('currency', 3)->default('YER');        // العملة
-            $table->string('payment_method', 50)->nullable();     // wallet, bank, cash
-            $table->string('payment_status', 20)->default('pending'); // pending, paid, failed
+            $table->decimal('amount', 10, 2)->default(0);
+            $table->string('currency', 3)->default('YER');
+            $table->string('payment_method', 50)->nullable();
+            $table->string('payment_status', 20)->default('pending');
 
-            // ═══════════════════════════════════════════════════════
-            // حالة الطلب
-            // ═══════════════════════════════════════════════════════
-            $table->string('status', 30)->default('pending');     // pending, processing, approved, rejected
-            $table->text('rejection_reason')->nullable();         // سبب الرفض
-            $table->timestamp('reviewed_at')->nullable();         // وقت المراجعة
+            $table->string('status', 30)->default('pending');
+            $table->text('rejection_reason')->nullable();
+            $table->timestamp('reviewed_at')->nullable();
 
-            // ═══════════════════════════════════════════════════════
-            // البيانات (JSON)
-            // ═══════════════════════════════════════════════════════
-            $table->json('data')->nullable();                     // كل بيانات الطلب
-            $table->json('documents')->nullable();                // مسارات المستندات
+            $table->json('data')->nullable();
+            $table->json('documents')->nullable();
 
-            // ═══════════════════════════════════════════════════════
-            // Timestamps
-            // ═══════════════════════════════════════════════════════
             $table->timestamps();
             $table->softDeletes();
 
-            // ═══════════════════════════════════════════════════════
-            // Foreign Keys
-            // ═══════════════════════════════════════════════════════
             $table->foreign('user_id')
                 ->references('id')
                 ->on('users')
@@ -79,11 +57,7 @@ return new class extends Migration
                 ->on('users')
                 ->nullOnDelete();
 
-            // ═══════════════════════════════════════════════════════
-            // Indexes
-            // ═══════════════════════════════════════════════════════
             $table->index('user_id');
-            $table->index('request_number');
             $table->index('service_key');
             $table->index('category');
             $table->index('status');

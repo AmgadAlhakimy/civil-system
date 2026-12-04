@@ -33,7 +33,6 @@ class ReportsTable
                             'identity_cards' => 'تقرير البطاقات الشخصية',
                             'family_cards' => 'تقرير البطاقات العائلية',
                             'passports' => 'تقرير الجوازات',
-                            'appointments' => 'تقرير المواعيد',
                             default => 'غير محدد',
                         }
                     )
@@ -145,7 +144,6 @@ class ReportsTable
                         'identity_cards' => 'تقرير البطاقات الشخصية',
                         'family_cards' => 'تقرير البطاقات العائلية',
                         'passports' => 'تقرير الجوازات',
-                        'appointments' => 'تقرير المواعيد',
                     ])
                     ->native(false),
 

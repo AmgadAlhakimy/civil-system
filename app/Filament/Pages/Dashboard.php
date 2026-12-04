@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use Filament\Facades\Filament;
 use Filament\Pages\Page;
 use Filament\Panel;
 
@@ -32,23 +33,35 @@ class Dashboard extends Page
         return 'نظرة عامة على نظام السجل المدني';
     }
 
-    // Any logged-in user can open the URL, so the 403 page never appears
     public static function canAccess(): bool
     {
         return auth()->check();
     }
 
-    // The sidebar item shows only for users with the permission
     public static function shouldRegisterNavigation(): bool
     {
         return auth()->user()?->can('access_dashboard') ?? false;
     }
 
-    // Users without the permission are sent to another page
     public function mount(): void
     {
-        if (! auth()->user()->can('access_dashboard')) {
-            $this->redirect(\App\Filament\Resources\Citizens\CitizenResource::getUrl('index'));
+        $user = auth()->user();
+
+        if (! $user) {
+            return;
         }
+
+        if ($user->can('access_dashboard')) {
+            return;
+        }
+
+        foreach (Filament::getResources() as $resource) {
+            if ($resource::canViewAny() && $resource::hasPage('index')) {
+                $this->redirect($resource::getUrl('index'));
+                return;
+            }
+        }
+
+        abort(403, 'لا تملك صلاحية الوصول إلى أي قسم في النظام.');
     }
 }

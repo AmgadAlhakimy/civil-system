@@ -33,7 +33,6 @@ class RoleForm
             'family_cards' => 'البطاقات العائلية',
             'birth_certificates' => 'شهادات الميلاد',
             'death_certificates' => 'شهادات الوفاة',
-            'appointments' => 'المواعيد',
             'service_requests' => 'طلبات الخدمات',
             'service_fees' => 'رسوم الخدمات',
             'reports' => 'التقارير',

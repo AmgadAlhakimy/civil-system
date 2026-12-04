@@ -39,21 +39,19 @@ class ServiceRequestsTable
                 TextColumn::make('service_name')
                     ->label('الخدمة')
                     ->searchable()
-                    ->sortable()
-                    ->wrap(),
+                    ->sortable(),
 
                 TextColumn::make('documents_count')
                     ->label('المرفقات')
                     ->state(fn (ServiceRequest $record): int => is_array($record->documents)
                         ? count(array_filter($record->documents, fn ($document) => !empty($document)))
                         : 0)
-                    ->badge()
                     ->color(fn (int $state): string => $state > 0 ? 'success' : 'gray')
-                    ->icon('heroicon-o-paper-clip')
                     ->sortable(false),
 
                 TextColumn::make('category')
                     ->label('الفئة')
+                    ->sortable()
                     ->color(fn (string $state): string => match ($state) {
                         'id_card' => 'primary',
                         'passport' => 'success',
@@ -73,7 +71,6 @@ class ServiceRequestsTable
                     ->label('صاحب الطلب')
                     ->searchable()
                     ->sortable()
-                    ->icon('heroicon-o-user')
                     ->toggleable(),
 
                 TextColumn::make('amount')
@@ -82,7 +79,6 @@ class ServiceRequestsTable
                     ->sortable()
                     ->weight('bold')
                     ->color('success')
-                    ->icon('heroicon-o-banknotes')
                     ->formatStateUsing(
                         fn ($state, $record) =>
                             number_format((float) $state, 0) . ' ' . $record->currency
@@ -105,7 +101,6 @@ class ServiceRequestsTable
 
                 TextColumn::make('status')
                     ->label('حالة الطلب')
-                    ->badge()
                     ->color(fn (string $state): string => match ($state) {
                         'pending' => 'warning',
                         'processing' => 'info',
@@ -130,10 +125,8 @@ class ServiceRequestsTable
                     })
                     ->sortable(),
 
-                // عدد مرات إعادة الإرسال
                 TextColumn::make('resubmission_count')
                     ->label('إعادة الإرسال')
-                    ->badge()
                     ->color(fn (int $state): string => match (true) {
                         $state === 0 => 'gray',
                         $state === 1 => 'info',
@@ -154,7 +147,6 @@ class ServiceRequestsTable
                     ->sortable()
                     ->since(),
 
-                // استخدام العلاقة الصحيحة reviewer()
                 TextColumn::make('reviewer.name')
                     ->label('المراجع')
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -207,23 +199,28 @@ class ServiceRequestsTable
             ])
             ->recordActions([
                 ViewAction::make()
-                    ->label('فتح ومراجعة')
-                    ->icon('heroicon-o-document-magnifying-glass')
+                    ->label('عرض')
+                    ->icon('heroicon-o-eye')
+                    ->color('gray')
+                    ->link()
                     ->visible(fn (): bool =>
                         auth()->user()?->can('service_requests.view') ?? false
                     ),
 
                 EditAction::make()
                     ->label('تعديل')
+                    ->icon('heroicon-o-pencil-square')
+                    ->color('primary')
+                    ->link()
                     ->visible(fn (): bool =>
                         auth()->user()?->can('service_requests.update') ?? false
                     ),
 
-                // بدء المراجعة
                 Action::make('startProcessing')
                     ->label('بدء المراجعة')
                     ->icon('heroicon-o-play')
                     ->color('info')
+                    ->link()
                     ->requiresConfirmation()
                     ->modalHeading('بدء مراجعة الطلب')
                     ->modalDescription('سيتم نقل الطلب إلى حالة "قيد المراجعة".')
@@ -253,11 +250,11 @@ class ServiceRequestsTable
                         }
                     }),
 
-                // اعتماد الطلب
                 Action::make('approve')
                     ->label('موافقة')
                     ->icon('heroicon-o-check-circle')
                     ->color('success')
+                    ->link()
                     ->requiresConfirmation()
                     ->modalHeading('اعتماد الطلب')
                     ->modalDescription('سيتم تخزين البيانات في جدول المواطن وجدول الخدمة.')
@@ -298,11 +295,11 @@ class ServiceRequestsTable
                         }
                     }),
 
-                // رفض الطلب
                 Action::make('reject')
                     ->label('رفض')
                     ->icon('heroicon-o-x-circle')
                     ->color('danger')
+                    ->link()
                     ->requiresConfirmation()
                     ->modalHeading('رفض الطلب')
                     ->modalDescription('أدخل سبب الرفض. إذا كان الرفض بسبب وثائق أو بيانات، فعّل خيار السماح بالتعديل.')
@@ -359,11 +356,11 @@ class ServiceRequestsTable
                             ->send();
                     }),
 
-                // إرسال للطباعة
                 Action::make('sendToPrint')
                     ->label('إرسال للطباعة')
                     ->icon('heroicon-o-printer')
                     ->color('warning')
+                    ->link()
                     ->requiresConfirmation()
                     ->modalHeading('إرسال الطلب للطباعة')
                     ->modalDescription('سيتم نقل الطلب إلى حالة "قيد الطباعة".')
@@ -393,11 +390,11 @@ class ServiceRequestsTable
                         }
                     }),
 
-                // جاهز للاستلام
                 Action::make('markReady')
                     ->label('جاهز للاستلام')
                     ->icon('heroicon-o-check-badge')
                     ->color('success')
+                    ->link()
                     ->requiresConfirmation()
                     ->modalHeading('تأكيد جاهزية الطلب')
                     ->modalDescription('سيتم نقل الطلب إلى حالة "جاهز للاستلام".')
@@ -427,11 +424,11 @@ class ServiceRequestsTable
                         }
                     }),
 
-                // تم التسليم
                 Action::make('markDelivered')
                     ->label('تم التسليم')
-                    ->icon('heroicon-o-hand-thumb-up')
-                    ->color('success')
+                    ->icon('heroicon-o-truck')
+                    ->color('gray')
+                    ->link()
                     ->requiresConfirmation()
                     ->modalHeading('تأكيد تسليم الطلب')
                     ->modalDescription('سيتم نقل الطلب إلى حالة "تم التسليم".')
@@ -473,7 +470,7 @@ class ServiceRequestsTable
                         ->label('حذف')
                         ->visible(
                             fn ($livewire): bool =>
-                                (auth()->user()?->can('identity_cards.delete') ?? false)
+                                (auth()->user()?->can('service_requests.delete') ?? false)
                                 && ! (bool) data_get($livewire->tableFilters, 'trashed.value', 0)
                         )
                         ->before(function (): void {

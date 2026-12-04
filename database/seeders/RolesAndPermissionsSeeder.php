@@ -133,23 +133,6 @@ class RolesAndPermissionsSeeder extends Seeder
 
             /*
             |--------------------------------------------------------------------------
-            | Appointments
-            |--------------------------------------------------------------------------
-            */
-
-            ['name' => 'appointments.view', 'name_ar' => 'عرض المواعيد', 'module' => 'appointments', 'action' => 'view', 'description' => 'عرض قائمة المواعيد وتفاصيلها'],
-            ['name' => 'appointments.create', 'name_ar' => 'حجز موعد', 'module' => 'appointments', 'action' => 'create', 'description' => 'إنشاء موعد جديد وحجز موعد للمواطن'],
-            ['name' => 'appointments.update', 'name_ar' => 'تعديل المواعيد', 'module' => 'appointments', 'action' => 'update', 'description' => 'تعديل بيانات الموعد'],
-            ['name' => 'appointments.delete', 'name_ar' => 'حذف المواعيد', 'module' => 'appointments', 'action' => 'delete', 'description' => 'حذف المواعيد'],
-            ['name' => 'appointments.restore', 'name_ar' => 'استعادة المواعيد', 'module' => 'appointments', 'action' => 'restore', 'description' => 'استعادة المواعيد المحذوفة soft delete'],
-            ['name' => 'appointments.force_delete', 'name_ar' => 'الحذف النهائي للمواعيد', 'module' => 'appointments', 'action' => 'force_delete', 'description' => 'حذف المواعيد نهائيًا من قاعدة البيانات'],
-            ['name' => 'appointments.confirm', 'name_ar' => 'تأكيد المواعيد', 'module' => 'appointments', 'action' => 'confirm', 'description' => 'تأكيد الموعد وتسجيل المستخدم الذي أكده ووقت التأكيد'],
-            ['name' => 'appointments.attend', 'name_ar' => 'تسجيل الحضور', 'module' => 'appointments', 'action' => 'attend', 'description' => 'تسجيل حضور المواطن للموعد'],
-            ['name' => 'appointments.no_show', 'name_ar' => 'تسجيل عدم الحضور', 'module' => 'appointments', 'action' => 'no_show', 'description' => 'تسجيل عدم حضور المواطن للموعد'],
-            ['name' => 'appointments.cancel', 'name_ar' => 'إلغاء المواعيد', 'module' => 'appointments', 'action' => 'cancel', 'description' => 'إلغاء الموعد إذا كانت حالته قيد الانتظار أو مؤكدًا'],
-
-            /*
-            |--------------------------------------------------------------------------
             | Branches
             |--------------------------------------------------------------------------
             */

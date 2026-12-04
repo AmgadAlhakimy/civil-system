@@ -36,6 +36,7 @@ class UsersTable
                     ->label('اسم المستخدم')
                     ->searchable()
                     ->sortable()
+                    ->copyable()
                     ->weight('bold')
                     ->icon('heroicon-o-user'),
 
