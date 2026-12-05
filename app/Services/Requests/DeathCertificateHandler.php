@@ -2,15 +2,11 @@
 
 namespace App\Services\Requests;
 
-use App\Models\Citizen;
 use App\Models\DeathCertificate;
 use App\Models\ServiceRequest;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Str;
-use Carbon\Carbon;
-use RuntimeException;
 
 class DeathCertificateHandler extends BaseServiceHandler
 {
@@ -23,214 +19,93 @@ class DeathCertificateHandler extends BaseServiceHandler
     {
         try {
             return DB::transaction(function () use ($request, $reviewer) {
-
-                // قفل الطلب لمنع الاعتماد المتزامن
-                $request = ServiceRequest::whereKey($request->id)
-                    ->lockForUpdate()
-                    ->firstOrFail();
-
                 $data = $request->data ?? [];
-
                 if (is_string($data)) {
                     $data = json_decode($data, true) ?: [];
                 }
-
                 if (!is_array($data)) {
-                    throw new RuntimeException('بيانات الطلب غير صحيحة.');
+                    $data = (array) $data;
                 }
 
-                // التحقق من أسماء المتوفى
-                $firstName = trim($data['deceasedFirstName'] ?? '');
-                $fatherName = trim($data['deceasedFatherName'] ?? '');
-                $grandfatherName = trim($data['deceasedGrandfatherName'] ?? '');
-                $familyName = trim($data['deceasedFamilyName'] ?? '');
-
-                if (
-                    !$firstName ||
-                    !$fatherName ||
-                    !$grandfatherName ||
-                    !$familyName
-                ) {
-                    throw new RuntimeException('اسم المتوفى غير مكتمل.');
+                // Reuse the deceased citizen linked at request submission.
+                $deceased = $this->findOrCreateCitizen($request);
+                if (!$deceased) {
+                    throw new \RuntimeException('تعذر العثور على سجل المتوفى أو إنشاؤه');
                 }
 
-                // التحقق من تاريخ الوفاة
-                try {
-                    $deathDate = Carbon::parse(
-                        $data['deathDate'] ?? null
-                    )->toDateString();
-                } catch (\Throwable $e) {
-                    throw new RuntimeException('تاريخ الوفاة غير صحيح.');
+                // Sync the deceased's edited name and address without changing verification state.
+                $this->syncCitizenFromRequest($deceased, $request);
+
+                $existing = DeathCertificate::query()
+                    ->where('deceased_id', $deceased->id)
+                    ->whereNotIn('status', ['rejected', 'cancelled'])
+                    ->first();
+
+                if ($existing) {
+                    $request->update(['citizen_id' => $deceased->id]);
+
+                    return [
+                        'success' => true,
+                        'citizen_id' => $deceased->id,
+                        'service_record_id' => $existing->id,
+                        'message' => 'يوجد سجل شهادة وفاة لهذا المواطن بالفعل',
+                    ];
                 }
 
-                // مكان الوفاة
-                $placeOfDeath = trim((string) (
-                    $data['deathArea']
+                $placeOfDeath = $data['deathArea']
                     ?? $data['deathPlace']
                     ?? $data['deathVillage']
-                    ?? ''
-                ));
+                    ?? 'غير محدد';
 
-                if ($placeOfDeath === '') {
-                    throw new RuntimeException('مكان الوفاة غير محدد.');
-                }
-
-                // سبب الوفاة
-                $causeOfDeath = trim((string) (
-                    $data['deathCase'] ?? ''
-                ));
-
-                if ($causeOfDeath === '') {
-                    throw new RuntimeException('سبب الوفاة غير محدد.');
-                }
-
-                // البحث عن المتوفى المرتبط بالطلب سابقاً
-                $deceased = null;
-
-                if ($request->citizen_id) {
-                    $deceased = Citizen::find($request->citizen_id);
-                }
-
-                // البحث عن سجل موجود دون إنشاء سجل للأب أو الأم
-                if (!$deceased) {
-                    $deceased = $this->findExistingCitizen($request);
-                }
-
-                // إنشاء المتوفى فقط إذا لم يوجد سجل مطابق
-                if (!$deceased) {
-
-                    $birthDate = $this->parseDate(
-                        $data['birthDate'] ?? null
-                    );
-
-                    $birthPlace = trim((string) (
-                        $data['birthArea']
-                        ?? $data['birthGovernorateName']
-                        ?? ''
-                    ));
-
-                    $phone = trim((string) (
-                        $data['phone'] ?? ''
-                    ));
-
-                    $address = $this->buildAddress($data);
-
-                    if (!$birthPlace || !$phone || !$address) {
-                        throw new RuntimeException(
-                            'بيانات الميلاد أو الهاتف أو العنوان غير مكتملة.'
-                        );
-                    }
-
-                    $deceased = Citizen::create([
-                        'first_name' => $this->truncate($firstName, 50),
-                        'father_name' => $this->truncate($fatherName, 50),
-                        'middle_name' => $this->truncate($grandfatherName, 50),
-                        'last_name' => $this->truncate($familyName, 50),
-
-                        'mother_name' => $this->truncate(
-                            $data['motherFullName'] ?? null,
-                            50
-                        ),
-
-                        'birth_date' => $birthDate,
-                        'birth_place' => $this->truncate($birthPlace, 50),
-                        'gender' => $this->parseGender($data['gender'] ?? null),
-                        'marital_status' => $this->parseMaritalStatus(
-                            $data['maritalStatus'] ?? null
-                        ),
-                        'address' => $address,
-                        'phone' => $this->truncate($phone, 20),
-
-                        'is_active' => false,
-                        'verification_status' => 'approved',
-                        'verified_at' => now(),
-                        'verified_by' => $reviewer->id,
-                    ]);
-                }
-
-                // منع تكرار شهادة الوفاة
-                $certificate = DeathCertificate::where(
-                    'deceased_id',
-                    $deceased->id
-                )->first();
-
-                if (!$certificate) {
-
-                    $certificate = DeathCertificate::create([
-                        'deceased_id' => $deceased->id,
-
-                        'death_date' => $deathDate,
-
-                        'cause_of_death' => mb_substr(
-                            $causeOfDeath,
-                            0,
-                            200
-                        ),
-
-                        'place_of_death' => mb_substr(
-                            $placeOfDeath,
-                            0,
-                            100
-                        ),
-
-                        'certificate_number' => $this->generateCertificateNumber(),
-
-                        'issue_date' => now()->toDateString(),
-
-                        'status' => 'approved',
-
-                        'issued_by' => $reviewer->id,
-                        'approved_by' => $reviewer->id,
-                        'approved_at' => now(),
-                    ]);
-                }
-
-                // تعطيل سجل المتوفى
-                $deceased->update([
-                    'is_active' => false,
+                $certificate = DeathCertificate::create([
+                    'deceased_id' => $deceased->id,
+                    'death_date' => $this->parseDate($data['deathDate'] ?? null),
+                    'cause_of_death' => mb_substr(
+                        trim((string) ($data['deathCase'] ?? 'غير محدد')),
+                        0,
+                        200
+                    ),
+                    'place_of_death' => mb_substr(
+                        trim((string) $placeOfDeath) ?: 'غير محدد',
+                        0,
+                        100
+                    ),
+                    'certificate_number' => $this->generateCertificateNumber(),
+                    'issue_date' => null,
+                    'status' => 'pending',
+                    'issued_by' => $reviewer->id,
+                    'approved_by' => null,
+                    'approved_at' => null,
                 ]);
 
-                // ربط الطلب بالمتوفى
-                $request->update([
-                    'citizen_id' => $deceased->id,
-                ]);
+                // Do not activate/deactivate citizens as a side effect of request processing.
+                $request->update(['citizen_id' => $deceased->id]);
 
                 return [
                     'success' => true,
                     'citizen_id' => $deceased->id,
                     'service_record_id' => $certificate->id,
+                    'service_status' => 'pending',
                 ];
             });
-
         } catch (\Throwable $e) {
-
             Log::error('DeathCertificateHandler failed', [
-                'request_id' => $request->id,
                 'error' => $e->getMessage(),
-                'file' => $e->getFile(),
-                'line' => $e->getLine(),
+                'request_id' => $request->id,
             ]);
 
-            return [
-                'success' => false,
-                'error' => $e->getMessage(),
-            ];
+            return ['success' => false, 'error' => $e->getMessage()];
         }
     }
 
-    /**
-     * توليد رقم شهادة وفاة فريد.
-     */
     private function generateCertificateNumber(): string
     {
         do {
-            $number = 'DC'
-                . now()->format('Ymd')
-                . Str::upper(Str::random(8));
-
-        } while (
-            DeathCertificate::where('certificate_number', $number)->exists()
-        );
+            $number = 'DC' . now()->format('Ymd')
+                . str_pad((string) random_int(1, 99999), 5, '0', STR_PAD_LEFT);
+        } while (DeathCertificate::withTrashed()
+            ->where('certificate_number', $number)
+            ->exists());
 
         return $number;
     }

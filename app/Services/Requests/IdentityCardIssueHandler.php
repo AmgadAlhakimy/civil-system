@@ -32,6 +32,9 @@ class IdentityCardIssueHandler extends BaseServiceHandler
                 ];
             }
 
+            // Apply edited request fields to the linked citizen, preserving verification/activation.
+            $this->syncCitizenFromRequest($citizen, $request);
+
             // 2. إنشاء سجل البطاقة بحالة قيد الانتظار
             // الاعتماد النهائي يتم بعد إدخال فصيلة الدم والتحقق من الصورة.
             $card = IdentityCard::create([
