@@ -78,8 +78,7 @@ class CitizensTable
                     ->extraAttributes([
                         'dir' => 'ltr',
                         'class' => 'text-right',
-                    ])
-                    ->toggleable(),
+                    ]),
 
                 TextColumn::make('phone')
                     ->label('رقم الهاتف')
@@ -88,22 +87,8 @@ class CitizensTable
                     ->copyable()
                     ->copyMessage('تم نسخ رقم الهاتف'),
 
-                TextColumn::make('marital_status')
-                    ->label('الحالة الاجتماعية')
-                    ->sortable()
-                    ->formatStateUsing(
-                        fn (?string $state): string => match ($state) {
-                            'single' => 'أعزب',
-                            'married' => 'متزوج',
-                            'divorced' => 'مطلق',
-                            'widowed' => 'أرمل',
-                            default => $state ?? 'غير محدد',
-                        }
-                    )
-                    ->toggleable(isToggledHiddenByDefault: true),
-
                 TextColumn::make('verification_status')
-                    ->label('حالة اعتماد المواطن')
+                    ->label('حالة المواطن')
                     ->formatStateUsing(
                         fn (?string $state): string => match ($state) {
                             'pending' => 'بانتظار الاعتماد',
@@ -135,15 +120,6 @@ class CitizensTable
                     ->placeholder('—')
                     ->wrap()
                     ->toggleable(isToggledHiddenByDefault: true),
-
-                IconColumn::make('is_active')
-                    ->label('حالة المواطن')
-                    ->sortable()
-                    ->boolean()
-                    ->trueIcon('heroicon-o-check-circle')
-                    ->falseIcon('heroicon-o-x-circle')
-                    ->trueColor('success')
-                    ->falseColor('danger'),
 
                 TextColumn::make('birth_date')
                     ->label('تاريخ الميلاد')
@@ -223,14 +199,6 @@ class CitizensTable
                         'approved' => 'معتمدة',
                         'rejected' => 'مرفوضة',
                     ]),
-
-                SelectFilter::make('is_active')
-                    ->label('حالة المواطن')
-                    ->options([
-                        1 => 'نشط',
-                        0 => 'غير نشط',
-                    ]),
-
                 TwoOptionTrashedFilter::make()
                     ->label('سلة المحذوفات'),
             ])

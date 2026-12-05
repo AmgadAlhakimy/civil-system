@@ -5,7 +5,6 @@ namespace App\Filament\Resources\Citizens\Pages;
 use App\Filament\Resources\Citizens\CitizenResource;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Gate;
 
 class CreateCitizen extends CreateRecord
 {
@@ -28,7 +27,6 @@ class CreateCitizen extends CreateRecord
 
     protected function mutateFormDataBeforeCreate(array $data): array
     {
-        $data['is_active'] = true;
         $data['verification_status'] = 'approved';
         $data['rejection_reason'] = null;
         $data['verified_by'] = Auth::id();

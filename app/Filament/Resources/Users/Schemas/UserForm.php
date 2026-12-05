@@ -121,7 +121,19 @@ class UserForm
                                 Select::make('branch_id')
                                     ->label('الفرع')
                                     ->placeholder('اختر الفرع')
-                                    ->relationship('branch', 'name')
+                                    ->relationship(
+                                        'branch',
+                                        'name',
+                                        modifyQueryUsing: function ($query, $record) {
+                                            $query->where(function ($query) use ($record) {
+                                                $query->where('is_active', true);
+
+                                                if ($record?->branch_id) {
+                                                    $query->orWhere('id', $record->branch_id);
+                                                }
+                                            });
+                                        }
+                                    )
                                     ->searchable()
                                     ->preload()
                                     ->required(

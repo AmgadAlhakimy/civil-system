@@ -30,21 +30,6 @@ class EditServiceRequest extends EditRecord
                 ->visible(fn (): bool =>
                     auth()->user()?->can('service_requests.view') ?? false
                 ),
-
-            DeleteAction::make()
-                ->visible(fn (): bool =>
-                    auth()->user()?->can('service_requests.delete') ?? false
-                ),
-
-            ForceDeleteAction::make()
-                ->visible(fn (): bool =>
-                    auth()->user()?->can('service_requests.force_delete') ?? false
-                ),
-
-            RestoreAction::make()
-                ->visible(fn (): bool =>
-                    auth()->user()?->can('service_requests.restore') ?? false
-                ),
         ];
     }
 }

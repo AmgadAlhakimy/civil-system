@@ -3,10 +3,12 @@
 namespace App\Filament\Resources\Users\Pages;
 
 use App\Filament\Resources\Users\UserResource;
+use App\Models\Branch;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ViewAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
+use Illuminate\Validation\ValidationException;
 
 class EditUser extends EditRecord
 {
@@ -69,6 +71,23 @@ class EditUser extends EditRecord
 
         if (($data['account_type'] ?? null) === 'external') {
             $data['branch_id'] = null;
+        } else {
+            $branchId = $data['branch_id'] ?? null;
+            $currentBranchId = $this->record->branch_id;
+
+            $branchIsActive = Branch::query()
+                ->whereKey($branchId)
+                ->where('is_active', true)
+                ->exists();
+
+            $isKeepingCurrentBranch = $branchId
+                && (string) $branchId === (string) $currentBranchId;
+
+            if (! $branchIsActive && ! $isKeepingCurrentBranch) {
+                throw ValidationException::withMessages([
+                    'data.branch_id' => 'لا يمكن إسناد الموظف إلى فرع غير نشط، يرجى اختيار فرع نشط.',
+                ]);
+            }
         }
 
         return $data;

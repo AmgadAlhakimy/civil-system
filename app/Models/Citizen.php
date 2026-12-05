@@ -37,7 +37,6 @@ class Citizen extends Model
         'email',
         'photo',
         'fingerprint_data',
-        'is_active',
         'verification_status',
         'rejection_reason',
         'verified_at',
@@ -50,7 +49,6 @@ class Citizen extends Model
 
     protected $casts = [
         'birth_date' => 'date',
-        'is_active' => 'boolean',
         'verified_at' => 'datetime',
     ];
 

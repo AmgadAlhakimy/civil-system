@@ -50,8 +50,6 @@ return new class extends Migration
             $table->string('photo')->nullable();
             $table->longText('fingerprint_data')->nullable();
 
-            $table->boolean('is_active')->default(false);
-
             $table->enum('verification_status', [
                 'pending',
                 'approved',
@@ -75,7 +73,6 @@ return new class extends Migration
             $table->index('phone');
             $table->index('birth_date');
             $table->index('gender');
-            $table->index('is_active');
         });
     }
 

@@ -66,8 +66,6 @@ class CitizenFactory extends Factory
 
             'email' => $this->faker->unique()->safeEmail(),
 
-            'is_active' => $this->faker->boolean(90),
-
             'verification_status' => $isApproved ? 'approved' : 'pending',
 
             'rejection_reason' => null,

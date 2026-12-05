@@ -19,14 +19,4 @@ class ListServiceRequests extends ListRecords
 
         parent::mount();
     }
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            CreateAction::make()
-                ->visible(fn (): bool =>
-                    auth()->user()?->can('service_requests.create') ?? false
-                ),
-        ];
-    }
 }

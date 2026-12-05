@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Citizens\Schemas;
 
-use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Grid;
@@ -195,52 +194,6 @@ class CitizenInfolist
                                                     ->icon('heroicon-o-map-pin'),
 
                                             ]),
-                                    ])
-                                    ->columnSpanFull(),
-
-                            ]),
-
-                        Tabs\Tab::make('حالة المواطن')
-                            ->icon('heroicon-o-shield-check')
-                            ->schema([
-
-                                Section::make('حالة السجل')
-                                    ->description('حالة حساب المواطن والصورة الشخصية المسجلة')
-                                    ->icon('heroicon-o-shield-check')
-                                    ->schema([
-
-                                        Grid::make(2)
-                                            ->schema([
-
-                                                IconEntry::make('is_active')
-                                                    ->label('حالة الحساب')
-                                                    ->boolean()
-                                                    ->trueIcon('heroicon-o-check-circle')
-                                                    ->falseIcon('heroicon-o-x-circle')
-                                                    ->trueColor('success')
-                                                    ->falseColor('danger'),
-
-                                                TextEntry::make('photo_status')
-                                                    ->label('الصورة الشخصية')
-                                                    ->state(
-                                                        fn ($record) => $record->photo
-                                                            ? 'مسجلة'
-                                                            : 'غير مسجلة'
-                                                    )
-                                                    ->color('gray')
-                                                    ->icon(
-                                                        fn ($state): string => $state === 'مسجلة'
-                                                            ? 'heroicon-o-check-circle'
-                                                            : 'heroicon-o-minus-circle'
-                                                    )
-                                                    ->iconColor(
-                                                        fn ($state): string => $state === 'مسجلة'
-                                                            ? 'success'
-                                                            : 'gray'
-                                                    ),
-
-                                            ]),
-
                                     ])
                                     ->columnSpanFull(),
 

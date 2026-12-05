@@ -15,10 +15,10 @@ class UserSeeder extends Seeder
         $taiz = Branch::where('code', 'TIZ-01')->first();
 
         $employee01 = User::updateOrCreate(
-            ['email' => 'employee01@civil.gov'],
+            ['email' => 'zobir@civil.gov'],
             [
-                'name' => 'employee01',
-                'full_name' => 'موظف فرع عدن',
+                'name' => 'zobir',
+                'full_name' => 'الزبير محمد صلاح',
                 'phone' => '777100002',
                 'password' => Hash::make('password@123'),
                 'must_change_password' => true,
@@ -34,11 +34,30 @@ class UserSeeder extends Seeder
         ]);
 
         $employee02 = User::updateOrCreate(
-            ['email' => 'employee02@civil.gov'],
+            ['email' => 'yonis@civil.gov'],
             [
-                'name' => 'employee02',
-                'full_name' => 'موظف فرع تعز',
+                'name' => 'yonis',
+                'full_name' => 'يونس عبد الباسط جازم',
                 'phone' => '777100003',
+                'password' => Hash::make('password@123'),
+                'must_change_password' => true,
+                'account_type' => 'employee',
+                'branch_id' => $taiz?->id,
+                'status' => 'active',
+            ]
+        );
+
+        $employee02->syncRoles([
+            'موظف الجوازات',
+            'المعتمد',
+        ]);
+
+        $employee02 = User::updateOrCreate(
+            ['email' => 'mohammed@civil.gov'],
+            [
+                'name' => 'mohammed',
+                'full_name' => 'محمد رياض الفضل',
+                'phone' => '777100004',
                 'password' => Hash::make('password@123'),
                 'must_change_password' => true,
                 'account_type' => 'employee',

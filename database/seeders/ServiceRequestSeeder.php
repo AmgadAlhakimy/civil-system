@@ -153,7 +153,5 @@ class ServiceRequestSeeder extends Seeder
         if (function_exists('activity')) {
             activity()->enableLogging();
         }
-
-        $this->command?->info(self::COUNT . ' service requests seeded.');
     }
 }

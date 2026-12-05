@@ -108,7 +108,16 @@ class User extends Authenticatable implements FilamentUser
     {
         return $this->belongsTo(Branch::class);
     }
+    public function hasActiveBranch(): bool
+    {
+        if ($this->account_type === 'external') {
+            return true;
+        }
 
+        return $this->branch()
+            ->where('is_active', true)
+            ->exists();
+    }
     public function managedBranches(): HasMany
     {
         return $this->hasMany(Branch::class, 'manager_id');
