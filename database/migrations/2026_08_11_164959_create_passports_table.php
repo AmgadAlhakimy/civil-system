@@ -12,6 +12,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
 
             $table->uuid('citizen_id');
+            $table->uuid('previous_passport_id')->nullable();
 
             $table->string('witness_1_front')->nullable();
             $table->string('witness_1_back')->nullable();
@@ -56,6 +57,11 @@ return new class extends Migration
                 ->on('citizens')
                 ->onDelete('cascade');
 
+            $table->foreign('previous_passport_id')
+                ->references('id')
+                ->on('passports')
+                ->nullOnDelete();
+
             $table->foreign('issued_by')
                 ->references('id')
                 ->on('users')
@@ -75,6 +81,7 @@ return new class extends Migration
             $table->index('issue_date');
             $table->index('expiry_date');
             $table->index('citizen_id');
+            $table->index('previous_passport_id');
         });
     }
 

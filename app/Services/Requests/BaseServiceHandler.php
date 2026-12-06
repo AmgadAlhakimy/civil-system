@@ -317,10 +317,6 @@ abstract class BaseServiceHandler implements ServiceRequestHandler
                     $data['gender'] ?? null
                 ),
 
-                'marital_status' => $this->parseMaritalStatus(
-                    $data['maritalStatus'] ?? null
-                ),
-
                 'address' => $this->buildAddress($data) ?? 'غير محدد',
 
                 'phone' => $this->truncate(
@@ -480,10 +476,6 @@ abstract class BaseServiceHandler implements ServiceRequestHandler
 
         if (!empty($data['gender'])) {
             $updates['gender'] = $this->parseGender($data['gender']);
-        }
-
-        if (!empty($data['maritalStatus'])) {
-            $updates['marital_status'] = $this->parseMaritalStatus($data['maritalStatus']);
         }
 
         $address = $this->buildAddress($data);

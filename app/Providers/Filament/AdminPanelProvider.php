@@ -9,6 +9,7 @@ use App\Filament\Widgets\RecentActivities;
 use App\Filament\Widgets\StatsOverview;
 use App\Filament\Widgets\TodayStats;
 use App\Filament\Widgets\TransactionsChart;
+use App\Http\Middleware\EnsureActiveUserAndBranch;
 use App\Http\Middleware\EnsurePasswordChange;
 use App\Services\SettingService;
 use App\Support\Themes;
@@ -165,6 +166,7 @@ HTML
             ->authMiddleware([
                 Authenticate::class,
                 EnsurePasswordChange::class,
+                EnsureActiveUserAndBranch::class,
             ]);
     }
 }

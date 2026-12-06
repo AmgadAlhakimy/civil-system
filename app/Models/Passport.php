@@ -19,12 +19,11 @@ class Passport extends Model
         'citizen_id',
         'previous_passport_id',
         'passport_number',
+        'governorate_id',
         'witness_1_front',
         'witness_1_back',
         'witness_2_front',
         'witness_2_back',
-        'issuing_authority_ar',
-        'issuing_authority_en',
         'issue_date',
         'expiry_date',
         'type',
@@ -36,6 +35,7 @@ class Passport extends Model
         'approved_by',
         'approved_at',
     ];
+
     protected $casts = [
         'issue_date' => 'date',
         'expiry_date' => 'date',
@@ -56,17 +56,16 @@ class Passport extends Model
         return $this->belongsTo(Citizen::class);
     }
 
-    /**
-     * الجواز السابق الذي تم تجديده بهذا الجواز، إن وجد.
-     */
+    public function governorate(): BelongsTo
+    {
+        return $this->belongsTo(Governorate::class);
+    }
+
     public function previousPassport(): BelongsTo
     {
         return $this->belongsTo(self::class, 'previous_passport_id');
     }
 
-    /**
-     * الجوازات الجديدة التي صدرت كتجديد لهذا الجواز.
-     */
     public function renewedPassports(): HasMany
     {
         return $this->hasMany(self::class, 'previous_passport_id');

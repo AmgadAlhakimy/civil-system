@@ -349,47 +349,59 @@ class Settings extends Page
 
         $settings = app(SettingService::class);
 
-        $oldLogo = $settings->get('brand_logo');
-        $newLogo = $data['brand_logo'] ?? null;
+        $user = auth()->user();
 
-        if ($oldLogo !== $newLogo) {
+        if ($user?->can('settings.general')) {
+            $oldLogo = $settings->get('brand_logo');
+            $newLogo = $data['brand_logo'] ?? null;
+
+            if ($oldLogo !== $newLogo) {
+                $settings->set(
+                    'brand_logo',
+                    $newLogo,
+                    'appearance',
+                    'شعار النظام',
+                    true
+                );
+
+                if ($oldLogo) {
+                    Storage::disk('public')->delete($oldLogo);
+                }
+            }
+
             $settings->set(
-                'brand_logo',
-                $newLogo,
-                'appearance',
-                'شعار النظام',
+                'system_name',
+                $data['system_name'],
+                'general',
+                'اسم النظام',
                 true
             );
 
-            if ($oldLogo) {
-                Storage::disk('public')->delete($oldLogo);
-            }
+            $settings->set(
+                'organization_name',
+                $data['organization_name'],
+                'general',
+                'اسم الجهة',
+                true
+            );
+
+            $settings->set(
+                'timezone',
+                $data['timezone'],
+                'general',
+                'المنطقة الزمنية'
+            );
+
+            $this->dispatch(
+                'civil-brand-updated',
+                logoUrl: $newLogo
+                    ? Storage::disk('public')->url($newLogo)
+                    : null,
+                systemName: $data['system_name'],
+            );
         }
 
-        $settings->set(
-            'system_name',
-            $data['system_name'],
-            'general',
-            'اسم النظام',
-            true
-        );
-
-        $settings->set(
-            'organization_name',
-            $data['organization_name'],
-            'general',
-            'اسم الجهة',
-            true
-        );
-
-        $settings->set(
-            'timezone',
-            $data['timezone'],
-            'general',
-            'المنطقة الزمنية'
-        );
-
-        if (auth()->user()?->can('settings.backup')) {
+        if ($user?->can('settings.backup')) {
             $settings->set(
                 'automatic_backup_enabled',
                 (bool) $data['automatic_backup_enabled'],
@@ -411,14 +423,6 @@ class Settings extends Page
                 'وقت تنفيذ النسخ الاحتياطي التلقائي'
             );
         }
-
-        $this->dispatch(
-            'civil-brand-updated',
-            logoUrl: $newLogo
-                ? Storage::disk('public')->url($newLogo)
-                : null,
-            systemName: $data['system_name'],
-        );
 
         $personalPreferences = [
             'theme' => $data['theme'],

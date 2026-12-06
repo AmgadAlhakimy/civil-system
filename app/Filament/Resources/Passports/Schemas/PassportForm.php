@@ -2,10 +2,12 @@
 
 namespace App\Filament\Resources\Passports\Schemas;
 
+use App\Models\Passport;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -57,6 +59,7 @@ class PassportForm
                                     ->optionsLimit(50)
                                     ->required()
                                     ->native(false)
+                                    ->live()
                                     ->disabled(
                                         fn ($record, string $operation): bool => $operation === 'edit'
                                             || (
@@ -71,6 +74,29 @@ class PassportForm
                                     ->validationMessages([
                                         'required' => 'يرجى اختيار المواطن',
                                     ]),
+
+                                Select::make('previous_passport_id')
+                                    ->label('الجواز السابق')
+                                    ->options(function (Get $get): array {
+                                        $citizenId = $get('citizen_id');
+
+                                        if (blank($citizenId)) {
+                                            return [];
+                                        }
+
+                                        return Passport::query()
+                                            ->where('citizen_id', $citizenId)
+                                            ->where('status', 'active')
+                                            ->orderByDesc('created_at')
+                                            ->pluck('passport_number', 'id')
+                                            ->all();
+                                    })
+                                    ->searchable()
+                                    ->preload()
+                                    ->native(false)
+                                    ->disabled(fn (Get $get): bool => blank($get('citizen_id')))
+                                    ->placeholder('إصدار جواز جديد أو اختيار الجواز السابق')
+                                    ->helperText('اترك الحقل فارغاً عند إصدار جواز جديد، واختر الجواز السابق عند التجديد.'),
 
                                 Select::make('type')
                                     ->label('نوع الجواز')

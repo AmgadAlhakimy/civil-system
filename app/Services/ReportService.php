@@ -76,7 +76,6 @@ class ReportService
                     'تاريخ الميلاد',
                     'مكان الميلاد',
                     'الجنس',
-                    'الحالة الاجتماعية',
                     'المهنة',
                     'الهاتف',
                     'العنوان',
@@ -186,10 +185,6 @@ class ReportService
             $query->where('gender', $filters['gender']);
         }
 
-        if (! empty($filters['marital_status'])) {
-            $query->where('marital_status', $filters['marital_status']);
-        }
-
         if (isset($filters['is_active']) && $filters['is_active'] !== '') {
             $query->where('is_active', $filters['is_active']);
         }
@@ -205,7 +200,6 @@ class ReportService
                 $citizen->birth_date?->format('Y-m-d'),
                 $citizen->birth_place,
                 $this->genderLabel($citizen->gender),
-                $this->maritalStatusLabel($citizen->marital_status),
                 $citizen->occupation,
                 $citizen->phone,
                 $citizen->address,
@@ -647,7 +641,6 @@ class ReportService
             'family_cards' => 'تقرير البطاقات العائلية',
             'birth_certificates' => 'تقرير شهادات الميلاد',
             'death_certificates' => 'تقرير شهادات الوفاة',
-            'appointments' => 'تقرير المواعيد',
             default => 'تقرير النظام',
         };
     }

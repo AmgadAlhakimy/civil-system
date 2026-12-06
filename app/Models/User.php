@@ -41,7 +41,7 @@ class User extends Authenticatable implements FilamentUser
         'biometric_enabled',
         'notifications_enabled',
         'branch_id',
-        'status',
+        'is_active',
         'last_login_at',
         'last_login_ip',
         'profile_photo',
@@ -59,7 +59,7 @@ class User extends Authenticatable implements FilamentUser
 
     protected $attributes = [
         'account_type' => 'employee',
-        'status' => 'active',
+        'is_active' => true,
         'is_verified' => false,
         'biometric_enabled' => false,
         'notifications_enabled' => true,
@@ -70,6 +70,7 @@ class User extends Authenticatable implements FilamentUser
         return [
             'email_verified_at' => 'datetime',
             'otp_expires_at' => 'datetime',
+            'is_active' => 'boolean',
             'last_login_at' => 'datetime',
             'must_change_password' => 'boolean',
             'is_verified' => 'boolean',
@@ -81,8 +82,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return in_array($this->account_type, ['employee', 'external'], true)
-            && $this->status === 'active';
+        return in_array($this->account_type, ['employee', 'external'], true);
     }
 
     public function getActivitylogOptions(): LogOptions

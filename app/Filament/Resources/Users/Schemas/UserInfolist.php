@@ -102,31 +102,18 @@ class UserInfolist
                                             : ($record->branch?->name ?? 'غير محدد')
                                     ),
 
-                                TextEntry::make('status')
+                                TextEntry::make('is_active')
                                     ->label('حالة المستخدم')
                                     ->icon(
-                                        fn (?string $state): string => match ($state) {
-                                            'active' => 'heroicon-o-check-circle',
-                                            'inactive' => 'heroicon-o-minus-circle',
-                                            'blocked' => 'heroicon-o-no-symbol',
-                                            default => 'heroicon-o-question-mark-circle',
-                                        }
+                                        fn (?bool $state): string => $state
+                                            ? 'heroicon-o-check-circle'
+                                            : 'heroicon-o-minus-circle'
                                     )
                                     ->iconColor(
-                                        fn (?string $state): string => match ($state) {
-                                            'active' => 'success',
-                                            'inactive' => 'warning',
-                                            'blocked' => 'danger',
-                                            default => 'gray',
-                                        }
+                                        fn (?bool $state): string => $state ? 'success' : 'danger'
                                     )
                                     ->formatStateUsing(
-                                        fn (?string $state): string => match ($state) {
-                                            'active' => 'نشط',
-                                            'inactive' => 'غير نشط',
-                                            'blocked' => 'محظور',
-                                            default => $state ?? 'غير محدد',
-                                        }
+                                        fn (?bool $state): string => $state ? 'نشط' : 'غير نشط'
                                     ),
 
                                 TextEntry::make('roles.name')

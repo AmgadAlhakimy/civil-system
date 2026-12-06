@@ -46,7 +46,7 @@ class CitizenInfolist
                                         TextEntry::make('full_name')
                                             ->label('الاسم الكامل')
                                             ->state(
-                                                fn ($record) => trim(
+                                                fn($record) => trim(
                                                     "{$record->first_name} {$record->father_name} {$record->middle_name} {$record->last_name}"
                                                 )
                                             )
@@ -68,7 +68,7 @@ class CitizenInfolist
                                         TextEntry::make('gender')
                                             ->label('الجنس')
                                             ->formatStateUsing(
-                                                fn (?string $state): string => match ($state) {
+                                                fn(?string $state): string => match ($state) {
                                                     'male' => 'ذكر',
                                                     'female' => 'أنثى',
                                                     default => $state ?? 'غير محدد',
@@ -143,20 +143,6 @@ class CitizenInfolist
                                                     ->label('المهنة')
                                                     ->placeholder('غير مسجل')
                                                     ->icon('heroicon-o-briefcase'),
-
-                                                TextEntry::make('marital_status')
-                                                    ->label('الحالة الاجتماعية')
-                                                    ->formatStateUsing(
-                                                        fn (?string $state): string => match ($state) {
-                                                            'single' => 'أعزب',
-                                                            'married' => 'متزوج',
-                                                            'divorced' => 'مطلق',
-                                                            'widowed' => 'أرمل',
-                                                            default => $state ?? 'غير محدد',
-                                                        }
-                                                    )
-                                                    ->icon('heroicon-o-heart'),
-
                                             ]),
                                     ])
                                     ->columnSpanFull(),
@@ -214,7 +200,7 @@ class CitizenInfolist
                                                 TextEntry::make('verification_status')
                                                     ->label('حالة الاعتماد')
                                                     ->formatStateUsing(
-                                                        fn (?string $state): string => match ($state) {
+                                                        fn(?string $state): string => match ($state) {
                                                             'pending' => 'بانتظار الاعتماد',
                                                             'approved' => 'معتمدة',
                                                             'rejected' => 'مرفوضة',
@@ -222,7 +208,7 @@ class CitizenInfolist
                                                         }
                                                     )
                                                     ->color(
-                                                        fn (?string $state): string => match ($state) {
+                                                        fn(?string $state): string => match ($state) {
                                                             'pending' => 'warning',
                                                             'approved' => 'success',
                                                             'rejected' => 'danger',
@@ -230,7 +216,7 @@ class CitizenInfolist
                                                         }
                                                     )
                                                     ->icon(
-                                                        fn (?string $state): string => match ($state) {
+                                                        fn(?string $state): string => match ($state) {
                                                             'pending' => 'heroicon-o-clock',
                                                             'approved' => 'heroicon-o-check-circle',
                                                             'rejected' => 'heroicon-o-x-circle',
@@ -242,7 +228,7 @@ class CitizenInfolist
                                                     ->label('سبب الرفض')
                                                     ->placeholder('لا يوجد سبب رفض')
                                                     ->visible(
-                                                        fn ($record): bool => $record->verification_status === 'rejected'
+                                                        fn($record): bool => $record->verification_status === 'rejected'
                                                             && filled($record->rejection_reason)
                                                     ),
 

@@ -68,6 +68,8 @@ class CreatePassport extends CreateRecord
             $passport = new Passport();
 
             $passport->citizen_id = $data['citizen_id'];
+            $passport->previous_passport_id = $data['previous_passport_id'] ?? null;
+            $passport->passport_number = $this->generatePassportNumber();
             $passport->governorate_id = $data['governorate_id'];
             $passport->type = $data['type'];
             $passport->witness_1_front = $data['witness_1_front'] ?? null;
@@ -93,5 +95,23 @@ class CreatePassport extends CreateRecord
 
             return $passport;
         });
+    }
+
+    private function generatePassportNumber(): string
+    {
+        do {
+            $number = str_pad(
+                (string) random_int(0, 99999999),
+                8,
+                '0',
+                STR_PAD_LEFT
+            );
+        } while (
+            Passport::query()
+                ->where('passport_number', $number)
+                ->exists()
+        );
+
+        return $number;
     }
 }

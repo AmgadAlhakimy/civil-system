@@ -24,11 +24,6 @@ class CreateIdentityCard extends CreateRecord
             auth()->user()?->can('identity_cards.create'),
             403
         );
-        abort_unless(
-            auth()->user()?->hasActiveBranch(),
-            403,
-            'لا يمكنك إنشاء وثائق جديدة لأن فرعك غير نشط.'
-        );
 
         parent::mount();
     }

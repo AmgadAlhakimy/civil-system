@@ -149,7 +149,6 @@ class ServiceRequestInfolist
             'email' => 'البريد الإلكتروني',
             'gender' => 'الجنس',
             'birthDate' => 'تاريخ الميلاد',
-            'maritalStatus' => 'الحالة الاجتماعية',
             'area' => 'المنطقة/العزلة',
             'village' => 'القرية/الحارة',
             'addressDetails' => 'تفاصيل العنوان',

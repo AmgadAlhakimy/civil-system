@@ -18,7 +18,6 @@ class DeathCertificateSeeder extends Seeder
         }
 
         $citizens = Citizen::query()
-            ->where('is_active', true)
             ->where('verification_status', 'approved')
             ->whereNotIn('id', DeathCertificate::query()->select('deceased_id'))
             ->take(10)

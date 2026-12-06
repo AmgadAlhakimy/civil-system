@@ -22,7 +22,6 @@ class RoleInfolist
             'family_cards' => 'البطاقات العائلية',
             'birth_certificates' => 'شهادات الميلاد',
             'death_certificates' => 'شهادات الوفاة',
-            'appointments' => 'المواعيد',
             'reports' => 'التقارير',
             'backups' => 'النسخ الاحتياطية',
             'audit_logs' => 'سجل التدقيق',

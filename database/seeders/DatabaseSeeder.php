@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
                 'must_change_password' => true,
                 'account_type' => 'employee',
                 'branch_id' => Branch::where('code', 'SNA-01')->value('id'),
-                'status' => 'active',
+                'is_active' => true,
             ]
         );
 

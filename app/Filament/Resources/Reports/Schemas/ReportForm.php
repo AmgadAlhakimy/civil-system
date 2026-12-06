@@ -53,7 +53,6 @@ class ReportForm
                                     ])
                                     ->afterStateUpdated(function (Set $set): void {
                                         $set('gender', null);
-                                        $set('marital_status', null);
                                         $set('from_date', null);
                                         $set('to_date', null);
                                     }),
@@ -83,17 +82,6 @@ class ReportForm
                                     ->options([
                                         'male' => 'ذكر',
                                         'female' => 'أنثى',
-                                    ])
-                                    ->native(false)
-                                    ->visible(fn (Get $get): bool => $get('report_type') === 'citizens'),
-
-                                Select::make('marital_status')
-                                    ->label('الحالة الاجتماعية')
-                                    ->options([
-                                        'single' => 'أعزب',
-                                        'married' => 'متزوج',
-                                        'divorced' => 'مطلق',
-                                        'widowed' => 'أرمل',
                                     ])
                                     ->native(false)
                                     ->visible(fn (Get $get): bool => $get('report_type') === 'citizens'),

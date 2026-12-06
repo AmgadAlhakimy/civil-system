@@ -41,7 +41,6 @@ class CreateReport extends CreateRecord
 
         $filters = [
             'gender' => $data['gender'] ?? null,
-            'marital_status' => $data['marital_status'] ?? null,
             'from_date' => $data['from_date'] ?? null,
             'to_date' => $data['to_date'] ?? null,
             'status' => $data['status_filter'] ?? null,

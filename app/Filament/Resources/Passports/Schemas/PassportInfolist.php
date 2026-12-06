@@ -16,7 +16,6 @@ class PassportInfolist
     {
         return $schema
             ->components([
-
                 Section::make('بيانات الجواز')
                     ->description('المعلومات الأساسية لجواز السفر')
                     ->icon('heroicon-o-book-open')
@@ -38,12 +37,10 @@ class PassportInfolist
                                                     return null;
                                                 }
 
-                                                // Keep absolute URLs unchanged.
                                                 if (filter_var($photo, FILTER_VALIDATE_URL)) {
                                                     return $photo;
                                                 }
 
-                                                // Resolve stored citizen photos from Laravel's public disk.
                                                 $photo = ltrim($photo, '/');
                                                 $photo = preg_replace('#^(storage/|public/)#', '', $photo);
 
@@ -61,7 +58,6 @@ class PassportInfolist
 
                                 Grid::make(2)
                                     ->schema([
-
 
                                         TextEntry::make('citizen')
                                             ->label('المواطن')
@@ -96,7 +92,7 @@ class PassportInfolist
                                                 }
                                             ),
 
-                                        TextEntry::make('issuing_authority_ar')
+                                        TextEntry::make('governorate.name_ar')
                                             ->label('جهة إصدار الجواز')
                                             ->placeholder('غير محدد'),
 
@@ -106,9 +102,9 @@ class PassportInfolist
                                                 fn(?string $state): string => match ($state) {
                                                     'pending' => 'قيد الانتظار',
                                                     'rejected' => 'مرفوض',
-                                                    'active' => 'ساري',
-                                                    'expired' => 'منتهي',
-                                                    'cancelled' => 'ملغي',
+                                                    'active' => 'سارية',
+                                                    'expired' => 'منتهية',
+                                                    'cancelled' => 'ملغية',
                                                     'lost' => 'مفقود',
                                                     'damaged' => 'تالف',
                                                     default => 'غير محدد',

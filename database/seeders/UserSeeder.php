@@ -24,7 +24,7 @@ class UserSeeder extends Seeder
                 'must_change_password' => true,
                 'account_type' => 'employee',
                 'branch_id' => $aden?->id,
-                'status' => 'active',
+                'is_active' => true,
             ]
         );
 
@@ -43,7 +43,7 @@ class UserSeeder extends Seeder
                 'must_change_password' => true,
                 'account_type' => 'employee',
                 'branch_id' => $taiz?->id,
-                'status' => 'active',
+                'is_active' => true,
             ]
         );
 
@@ -62,7 +62,7 @@ class UserSeeder extends Seeder
                 'must_change_password' => true,
                 'account_type' => 'employee',
                 'branch_id' => $taiz?->id,
-                'status' => 'active',
+                'is_active' => false,
             ]
         );
 

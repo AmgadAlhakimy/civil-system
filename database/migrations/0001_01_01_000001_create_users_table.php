@@ -34,11 +34,7 @@ return new class extends Migration
 
             $table->uuid('branch_id')->nullable();
 
-            $table->enum('status', [
-                'active',
-                'inactive',
-                'blocked',
-            ])->default('active');
+            $table->boolean('is_active')->default(true);
 
             $table->timestamp('last_login_at')->nullable();
             $table->string('last_login_ip', 45)->nullable();
@@ -55,7 +51,6 @@ return new class extends Migration
                 ->on('branches')
                 ->nullOnDelete();
 
-            $table->index('status');
             $table->index('otp_code');
         });
 

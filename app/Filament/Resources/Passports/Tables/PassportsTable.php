@@ -84,9 +84,9 @@ class PassportsTable
                         fn (?string $state): string => match ($state) {
                             'pending' => 'قيد الانتظار',
                             'rejected' => 'مرفوض',
-                            'active' => 'ساري',
-                            'expired' => 'منتهي',
-                            'cancelled' => 'ملغي',
+                            'active' => 'سارية',
+                            'expired' => 'منتهية',
+                            'cancelled' => 'ملغية',
                             'lost' => 'مفقود',
                             'damaged' => 'تالف',
                             default => $state ?? 'غير محدد',
@@ -156,13 +156,12 @@ class PassportsTable
                     ->options([
                         'pending' => 'قيد الانتظار',
                         'rejected' => 'مرفوض',
-                        'active' => 'ساري',
-                        'expired' => 'منتهي',
-                        'cancelled' => 'ملغي',
+                        'active' => 'سارية',
+                        'expired' => 'منتهية',
+                        'cancelled' => 'ملغية',
                         'lost' => 'مفقود',
                         'damaged' => 'تالف',
                     ]),
-
 
                 TwoOptionTrashedFilter::make()
                     ->label('سلة المحذوفات'),
@@ -180,7 +179,7 @@ class PassportsTable
                     ->label('تعديل')
                     ->icon('heroicon-o-pencil-square')
                     ->visible(
-                        fn ($record): bool => auth()->user()?->can('passports.edit') ?? false
+                        fn ($record): bool => auth()->user()?->can('passports.update') ?? false
                     ),
             ])
             ->recordActionsColumnLabel('العمليات')
@@ -190,7 +189,7 @@ class PassportsTable
                         ->label('حذف المحدد')
                         ->visible(
                             fn ($livewire): bool =>
-                                (auth()->user()?->can('identity_cards.delete') ?? false)
+                                (auth()->user()?->can('passports.delete') ?? false)
                                 && ! (bool) data_get($livewire->tableFilters, 'trashed.value', 0)
                         )
                         ->requiresConfirmation()

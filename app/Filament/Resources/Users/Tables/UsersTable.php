@@ -82,16 +82,12 @@ class UsersTable
                     ->searchable()
                     ->placeholder('بدون دور'),
 
-                TextColumn::make('status')
+                TextColumn::make('is_active')
                     ->label('الحالة')
                     ->formatStateUsing(
-                        fn (string $state): string => match ($state) {
-                            'active' => 'نشط',
-                            'inactive' => 'غير نشط',
-                            'blocked' => 'محظور',
-                            default => $state,
-                        }
+                        fn (bool $state): string => $state ? 'نشط' : 'غير نشط'
                     )
+                    ->color(fn (bool $state): string => $state ? 'success' : 'danger')
                     ->sortable(),
 
                 TextColumn::make('last_login_at')
@@ -135,13 +131,13 @@ class UsersTable
                     ->searchable()
                     ->preload(),
 
-                SelectFilter::make('status')
+                SelectFilter::make('is_active')
                     ->label('الحالة')
                     ->options([
-                        'active' => 'نشط',
-                        'inactive' => 'غير نشط',
-                        'blocked' => 'محظور',
-                    ]),
+                        1 => 'نشط',
+                        0 => 'غير نشط',
+                    ])
+                    ->attribute('is_active'),
 
                 SelectFilter::make('roles')
                     ->label('الدور')

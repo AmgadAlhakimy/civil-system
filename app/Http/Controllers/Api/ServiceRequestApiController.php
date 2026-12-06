@@ -429,7 +429,6 @@ class ServiceRequestApiController extends Controller
                 'birth_place_en' => $citizen->birth_place_en,
                 'gender' => $citizen->gender,
                 'blood_type' => $citizen->blood_type,
-                'marital_status' => $citizen->marital_status,
                 'occupation' => $citizen->occupation,
                 'occupation_en' => $citizen->occupation_en,
                 'address' => $citizen->address,

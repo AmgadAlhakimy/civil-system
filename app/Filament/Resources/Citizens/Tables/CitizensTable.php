@@ -183,15 +183,6 @@ class CitizensTable
                         'O-' => 'O-',
                     ]),
 
-                SelectFilter::make('marital_status')
-                    ->label('الحالة الاجتماعية')
-                    ->options([
-                        'single' => 'أعزب',
-                        'married' => 'متزوج',
-                        'divorced' => 'مطلق',
-                        'widowed' => 'أرمل',
-                    ]),
-
                 SelectFilter::make('verification_status')
                     ->label('حالة اعتماد المواطن')
                     ->options([

@@ -510,7 +510,6 @@ class AuditLogInfolist
             'birth_date' => 'تاريخ الميلاد',
             'birth_place' => 'مكان الميلاد',
             'gender' => 'الجنس',
-            'marital_status' => 'الحالة الاجتماعية',
             'occupation' => 'المهنة',
             'address' => 'العنوان',
             'phone' => 'رقم الهاتف',

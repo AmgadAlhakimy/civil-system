@@ -87,19 +87,6 @@ class ReportInfolist
                                     )
                                     ->placeholder('لم يتم تحديد فلتر'),
 
-                                TextEntry::make('filters.marital_status')
-                                    ->label('الحالة الاجتماعية')
-                                    ->formatStateUsing(
-                                        fn ($state): string => match ($state) {
-                                            'single' => 'أعزب',
-                                            'married' => 'متزوج',
-                                            'divorced' => 'مطلق',
-                                            'widowed' => 'أرمل',
-                                            default => 'جميع الحالات',
-                                        }
-                                    )
-                                    ->placeholder('لم يتم تحديد فلتر'),
-
                                 TextEntry::make('filters.from_date')
                                     ->label('من تاريخ')
                                     ->date('d/m/Y')
