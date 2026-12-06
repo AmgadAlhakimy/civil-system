@@ -82,12 +82,18 @@ class UsersTable
                     ->searchable()
                     ->placeholder('بدون دور'),
 
-                TextColumn::make('is_active')
+                TextColumn::make('status')
                     ->label('الحالة')
                     ->formatStateUsing(
-                        fn (bool $state): string => $state ? 'نشط' : 'غير نشط'
+                        fn (?string $state): string => $state === 'active'
+                            ? 'نشط'
+                            : 'غير نشط'
                     )
-                    ->color(fn (bool $state): string => $state ? 'success' : 'danger')
+                    ->color(
+                        fn (?string $state): string => $state === 'active'
+                            ? 'success'
+                            : 'danger'
+                    )
                     ->sortable(),
 
                 TextColumn::make('last_login_at')
@@ -131,20 +137,18 @@ class UsersTable
                     ->searchable()
                     ->preload(),
 
-                SelectFilter::make('is_active')
+                SelectFilter::make('status')
                     ->label('الحالة')
                     ->options([
-                        1 => 'نشط',
-                        0 => 'غير نشط',
-                    ])
-                    ->attribute('is_active'),
+                        'active' => 'نشط',
+                        'inactive' => 'غير نشط',
+                    ]),
 
                 SelectFilter::make('roles')
                     ->label('الدور')
                     ->relationship('roles', 'name')
                     ->searchable()
                     ->preload(),
-
 
                 TwoOptionTrashedFilter::make()
                     ->label('سلة المحذوفات'),
@@ -174,12 +178,12 @@ class UsersTable
                         ->color('danger')
                         ->visible(
                             fn (HasTable $livewire): bool => (
-                                    auth()->user()?->can('users.delete') ?? false
-                                ) && in_array(
-                                    $livewire->getTableFilterState('trashed')['value'] ?? null,
-                                    [null, ''],
-                                    true
-                                )
+                                auth()->user()?->can('users.delete') ?? false
+                            ) && in_array(
+                                $livewire->getTableFilterState('trashed')['value'] ?? null,
+                                [null, ''],
+                                true
+                            )
                         )
                         ->requiresConfirmation()
                         ->successNotification(null)

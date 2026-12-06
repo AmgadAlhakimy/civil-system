@@ -8,7 +8,6 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use Filament\Forms\Components\Toggle;
 
 class UserForm
 {
@@ -151,12 +150,15 @@ class UserForm
                                         'required' => 'يرجى اختيار الفرع',
                                     ]),
 
-                                Toggle::make('is_active')
-                                    ->label('حساب المستخدم نشط')
-                                    ->default(true)
-                                    ->onColor('success')
-                                    ->offColor('danger')
-                                    ->inline(false),
+                                Select::make('status')
+                                    ->label('حالة حساب المستخدم')
+                                    ->options([
+                                        'active' => 'نشط',
+                                        'inactive' => 'غير نشط',
+                                    ])
+                                    ->default('active')
+                                    ->required()
+                                    ->native(false),
 
                                 Select::make('roles')
                                     ->label('الدور')

@@ -17,7 +17,7 @@ class EnsureActiveUserAndBranch
             return $next($request);
         }
 
-        if (! $user->is_active || ! $user->hasActiveBranch()) {
+        if ($user->status !== 'active' || ! $user->hasActiveBranch()) {
             Auth::logout();
 
             $request->session()->invalidate();
@@ -26,7 +26,7 @@ class EnsureActiveUserAndBranch
             return redirect()
                 ->route('filament.admin.auth.login')
                 ->withErrors([
-                    'data.email' => ! $user->is_active
+                    'data.email' => $user->status !== 'active'
                         ? 'تم تعطيل حسابك، يرجى مراجعة مدير النظام.'
                         : 'فرعك غير نشط أو لم يتم تعيين فرع لحسابك، يرجى مراجعة مدير النظام.',
                 ]);

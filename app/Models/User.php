@@ -41,7 +41,7 @@ class User extends Authenticatable implements FilamentUser
         'biometric_enabled',
         'notifications_enabled',
         'branch_id',
-        'is_active',
+        'status',
         'last_login_at',
         'last_login_ip',
         'profile_photo',
@@ -59,7 +59,7 @@ class User extends Authenticatable implements FilamentUser
 
     protected $attributes = [
         'account_type' => 'employee',
-        'is_active' => true,
+        'status' => 'active',
         'is_verified' => false,
         'biometric_enabled' => false,
         'notifications_enabled' => true,
@@ -70,7 +70,6 @@ class User extends Authenticatable implements FilamentUser
         return [
             'email_verified_at' => 'datetime',
             'otp_expires_at' => 'datetime',
-            'is_active' => 'boolean',
             'last_login_at' => 'datetime',
             'must_change_password' => 'boolean',
             'is_verified' => 'boolean',
@@ -108,6 +107,7 @@ class User extends Authenticatable implements FilamentUser
     {
         return $this->belongsTo(Branch::class);
     }
+
     public function hasActiveBranch(): bool
     {
         if ($this->account_type === 'external') {
@@ -118,6 +118,7 @@ class User extends Authenticatable implements FilamentUser
             ->where('is_active', true)
             ->exists();
     }
+
     public function managedBranches(): HasMany
     {
         return $this->hasMany(Branch::class, 'manager_id');

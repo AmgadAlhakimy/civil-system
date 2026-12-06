@@ -102,18 +102,22 @@ class UserInfolist
                                             : ($record->branch?->name ?? 'غير محدد')
                                     ),
 
-                                TextEntry::make('is_active')
+                                TextEntry::make('status')
                                     ->label('حالة المستخدم')
                                     ->icon(
-                                        fn (?bool $state): string => $state
+                                        fn (?string $state): string => $state === 'active'
                                             ? 'heroicon-o-check-circle'
                                             : 'heroicon-o-minus-circle'
                                     )
                                     ->iconColor(
-                                        fn (?bool $state): string => $state ? 'success' : 'danger'
+                                        fn (?string $state): string => $state === 'active'
+                                            ? 'success'
+                                            : 'danger'
                                     )
                                     ->formatStateUsing(
-                                        fn (?bool $state): string => $state ? 'نشط' : 'غير نشط'
+                                        fn (?string $state): string => $state === 'active'
+                                            ? 'نشط'
+                                            : 'غير نشط'
                                     ),
 
                                 TextEntry::make('roles.name')
