@@ -7,6 +7,8 @@ use App\Models\FamilyCard;
 use App\Models\FamilyMember;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use RuntimeException;
 
 class FamilyMemberSeeder extends Seeder
 {
@@ -15,86 +17,76 @@ class FamilyMemberSeeder extends Seeder
         $user = User::query()->first();
 
         $familyCards = FamilyCard::query()
-            ->whereHas('head', fn ($query) => $query
-                ->where('gender', 'male')
-                ->where('verification_status', 'approved'))
+            ->where('status', 'pending')
+            ->whereDoesntHave('members')
             ->orderBy('created_at')
             ->limit(5)
             ->get();
 
+        if (! $user || $familyCards->count() < 5) {
+            throw new RuntimeException('يجب توفر مستخدم وخمس بطاقات عائلية جديدة.');
+        }
+
+        $headIds = $familyCards->pluck('head_id')->all();
+
+        $usedCitizenIds = FamilyMember::query()
+            ->pluck('citizen_id')
+            ->merge($headIds)
+            ->unique()
+            ->all();
+
         $spouses = Citizen::query()
             ->where('gender', 'female')
             ->where('verification_status', 'approved')
+            ->whereNotIn('id', $usedCitizenIds)
             ->orderBy('created_at')
             ->get();
 
         $children = Citizen::query()
             ->where('verification_status', 'approved')
             ->whereNotNull('birth_date')
-            ->orderBy('created_at')
+            ->whereNotIn('id', $usedCitizenIds)
+            ->orderBy('birth_date', 'desc')
             ->get();
 
-        if (
-            ! $user ||
-            $familyCards->count() < 5 ||
-            $spouses->count() < 5 ||
-            $children->count() < 10
-        ) {
-            return;
+        if ($spouses->count() < 5 || $children->count() < 10) {
+            throw new RuntimeException('لا يوجد عدد كافٍ من الزوجات أو الأطفال المعتمدين.');
         }
 
-        $usedCitizenIds = $familyCards->pluck('head_id')->all();
+        DB::transaction(function () use (
+            $familyCards,
+            $spouses,
+            $children,
+            $user
+        ) {
+            $spouseIndex = 0;
+            $childIndex = 0;
 
-        foreach ($familyCards as $cardIndex => $familyCard) {
-            $spouse = $spouses->first(
-                fn ($citizen) => ! in_array($citizen->id, $usedCitizenIds, true)
-            );
-
-            if (! $spouse) {
-                continue;
-            }
-
-            $usedCitizenIds[] = $spouse->id;
-
-            FamilyMember::create([
-                'family_card_id' => $familyCard->id,
-                'citizen_id' => $spouse->id,
-                'relationship' => 'spouse',
-                'is_active' => true,
-                'notes' => null,
-                'added_by' => $user->id,
-            ]);
-
-            $addedChildren = 0;
-
-            foreach ($children as $child) {
-                if (
-                    in_array($child->id, $usedCitizenIds, true) ||
-                    $child->id === $familyCard->head_id
-                ) {
-                    continue;
-                }
+            foreach ($familyCards as $familyCard) {
+                $spouse = $spouses[$spouseIndex++];
 
                 FamilyMember::create([
                     'family_card_id' => $familyCard->id,
-                    'citizen_id' => $child->id,
-                    'relationship' => 'child',
+                    'citizen_id' => $spouse->id,
+                    'relationship' => 'spouse',
                     'is_active' => true,
                     'notes' => null,
                     'added_by' => $user->id,
                 ]);
 
-                $usedCitizenIds[] = $child->id;
-                $addedChildren++;
+                for ($i = 0; $i < 2; $i++) {
+                    $child = $children[$childIndex++];
 
-                if ($addedChildren === 2) {
-                    break;
+                    FamilyMember::create([
+                        'family_card_id' => $familyCard->id,
+                        'citizen_id' => $child->id,
+                        'relationship' => 'child',
+                        'is_active' => true,
+                        'notes' => null,
+                        'added_by' => $user->id,
+                    ]);
                 }
             }
-
-            if ($addedChildren < 2) {
-                return;
-            }
-        }
+        });
     }
 }

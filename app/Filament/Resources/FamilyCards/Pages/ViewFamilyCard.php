@@ -224,7 +224,11 @@ class ViewFamilyCard extends ViewRecord
                         [
                             'familyCard' => $this->record,
                         ]
-                    );
+                    )->setOptions([
+                        'isRemoteEnabled' => false,
+                        'isFontSubsettingEnabled' => false,
+                        'chroot' => public_path(),
+                    ]);
 
                     $this->record->increment('print_count');
 
