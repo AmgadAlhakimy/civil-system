@@ -265,12 +265,33 @@ class ServiceRequestApiController extends Controller
             'changed_by' => $request->user()->id,
         ]);
 
+        // احتفظ بكل المستندات السابقة، واستبدل فقط المفاتيح التي وصلت بمستندات جديدة.
+        // إعادة إرسال مستند واحد لا ينبغي أن تحذف بقية مستندات الطلب.
+        $existingDocuments = $serviceRequest->documents;
+        if (is_string($existingDocuments)) {
+            $existingDocuments = json_decode($existingDocuments, true) ?: [];
+        }
+        if (!is_array($existingDocuments)) {
+            $existingDocuments = [];
+        }
+
+        $incomingDocuments = $request->input('documents');
+        if (is_string($incomingDocuments)) {
+            $incomingDocuments = json_decode($incomingDocuments, true) ?: [];
+        }
+        if (!is_array($incomingDocuments)) {
+            $incomingDocuments = [];
+        }
+
+        // دمج على مستوى أسماء المستندات؛ الجديد يستبدل القديم لنفس المفتاح فقط.
+        $mergedDocuments = array_replace($existingDocuments, $incomingDocuments);
+
         $serviceRequest->update([
             'status' => 'pending',
             'rejection_reason' => null,
             'is_resubmittable' => false,
-            'data' => $request->data ?? $serviceRequest->data,
-            'documents' => $request->documents ?? $serviceRequest->documents,
+            'data' => $request->input('data') ?? $serviceRequest->data,
+            'documents' => $mergedDocuments,
             'resubmission_count' => $serviceRequest->resubmission_count + 1,
             'last_resubmitted_at' => now(),
         ]);
