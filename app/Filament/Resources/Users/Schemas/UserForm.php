@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Users\Schemas;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -151,12 +152,6 @@ class UserForm
                                         'required' => 'يرجى اختيار الفرع',
                                     ]),
 
-                                Toggle::make('is_active')
-                                    ->label('حساب المستخدم نشط')
-                                    ->default(true)
-                                    ->onColor('success')
-                                    ->offColor('danger')
-                                    ->inline(false),
 
                                 Select::make('roles')
                                     ->label('الدور')
@@ -181,6 +176,19 @@ class UserForm
                                     ->validationMessages([
                                         'required' => 'يرجى اختيار دور المستخدم',
                                     ]),
+
+                                Fieldset::make('حالة الحساب')
+                                    ->schema([
+                                        Toggle::make('is_active')
+                                            ->label('حساب المستخدم نشط')
+                                            ->default(true)
+                                            ->onColor('success')
+                                            ->offColor('danger')
+                                            ->onIcon('heroicon-m-check')
+                                            ->offIcon('heroicon-m-x-mark')
+                                            ->inline(),
+                                    ])
+                                    ->columns(1),
                             ]),
                     ])
                     ->columnSpanFull(),
@@ -248,7 +256,7 @@ class UserForm
                                 '1:1',
                             ])
                             ->imagePreviewHeight('200')
-                            ->maxSize(2048)
+                            ->maxSize(5120)
                             ->acceptedFileTypes([
                                 'image/jpeg',
                                 'image/png',

@@ -2,7 +2,6 @@
     <div class="civil-dashboard" dir="rtl">
 
 
-
         <section class="civil-dashboard-stats">
             <div class="civil-stat-card">
                 <div class="civil-stat-info">
@@ -21,7 +20,7 @@
                 </div>
 
                 <div class="civil-stat-icon orange">
-                    <x-heroicon-o-clock />
+                    <x-heroicon-o-clock/>
                 </div>
             </div>
             <div class="civil-stat-card">
@@ -32,7 +31,7 @@
                 </div>
 
                 <div class="civil-stat-icon purple">
-                    <x-heroicon-o-document-text />
+                    <x-heroicon-o-document-text/>
                 </div>
             </div>
 
@@ -44,7 +43,7 @@
                 </div>
 
                 <div class="civil-stat-icon indigo">
-                    <x-heroicon-o-identification />
+                    <x-heroicon-o-identification/>
                 </div>
             </div>
 
@@ -56,7 +55,7 @@
                 </div>
 
                 <div class="civil-stat-icon green">
-                    <x-heroicon-o-user-group />
+                    <x-heroicon-o-user-group/>
                 </div>
             </div>
 
@@ -68,7 +67,7 @@
                 </div>
 
                 <div class="civil-stat-icon orange">
-                    <x-heroicon-o-document-plus />
+                    <x-heroicon-o-document-plus/>
                 </div>
             </div>
 
@@ -80,7 +79,7 @@
                 </div>
 
                 <div class="civil-stat-icon red">
-                    <x-heroicon-o-document-minus />
+                    <x-heroicon-o-document-minus/>
                 </div>
             </div>
 
@@ -195,9 +194,13 @@
                     <span>
                         {{ $citizen->created_at?->format('Y-m-d') }}
                     </span>
-
-                                <span class="civil-citizen-status {{ $citizen->is_active ? 'active' : 'inactive' }}">
-                        {{ $citizen->is_active ? 'نشط' : 'غير نشط' }}
+                    <span class="civil-citizen-status {{ $citizen->verification_status }}">
+                        {{ match($citizen->verification_status) {
+                            'pending' => 'قيد المراجعة',
+                            'approved' => 'معتمد',
+                            'rejected' => 'مرفوض',
+                            default => 'غير محدد',
+                        } }}
                     </span>
 
                             </div>
@@ -225,13 +228,13 @@
 
                             <div class="civil-activity-icon">
                                 @if($activity->event === 'created')
-                                    <x-heroicon-o-plus />
+                                    <x-heroicon-o-plus/>
                                 @elseif($activity->event === 'updated')
-                                    <x-heroicon-o-pencil />
+                                    <x-heroicon-o-pencil/>
                                 @elseif($activity->event === 'deleted')
-                                    <x-heroicon-o-trash />
+                                    <x-heroicon-o-trash/>
                                 @else
-                                    <x-heroicon-o-information-circle />
+                                    <x-heroicon-o-information-circle/>
                                 @endif
                             </div>
 
@@ -283,7 +286,7 @@
                 </div>
 
                 <div class="civil-stat-icon blue">
-                    <x-heroicon-o-users />
+                    <x-heroicon-o-users/>
                 </div>
             </div>
 
@@ -294,7 +297,7 @@
                 </div>
 
                 <div class="civil-stat-icon blue">
-                    <x-heroicon-o-building-office-2 />
+                    <x-heroicon-o-building-office-2/>
                 </div>
             </div>
 
@@ -305,7 +308,7 @@
                 </div>
 
                 <div class="civil-stat-icon purple">
-                    <x-heroicon-o-users />
+                    <x-heroicon-o-users/>
                 </div>
             </div>
 
@@ -316,7 +319,7 @@
                 </div>
 
                 <div class="civil-stat-icon orange">
-                    <x-heroicon-o-building-office />
+                    <x-heroicon-o-building-office/>
                 </div>
             </div>
         </section>

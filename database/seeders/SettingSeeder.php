@@ -15,7 +15,7 @@ class SettingSeeder extends Seeder
         $settings = [
             [
                 'key' => 'system_name',
-                'value' => 'السجل المدني',
+                'value' => 'إنجاز لخدمات الأحوال المدنية',
                 'group' => 'general',
                 'description' => 'اسم النظام',
                 'is_public' => true,
@@ -107,7 +107,7 @@ class SettingSeeder extends Seeder
 
             [
                 'key' => 'brand_logo',
-                'value' => null,
+                'value' => 'branding/01M95818NXKC1M3KREF2WVTX0F.png',
                 'group' => 'appearance',
                 'description' => 'شعار النظام',
                 'is_public' => true,

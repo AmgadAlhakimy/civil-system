@@ -295,7 +295,7 @@ class Settings extends Page
                             ->disk('public')
                             ->directory('branding')
                             ->visibility('public')
-                            ->maxSize(2048)
+                            ->maxSize(5120)
                             ->imagePreviewHeight('120')
                             ->nullable()
                             ->columnSpanFull(),
