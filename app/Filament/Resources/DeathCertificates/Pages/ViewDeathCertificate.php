@@ -150,7 +150,11 @@ class ViewDeathCertificate extends ViewRecord
                         [
                             'certificate' => $this->record,
                         ]
-                    );
+                    )->setOptions([
+                        'isRemoteEnabled' => false,
+                        'isFontSubsettingEnabled' => false,
+                        'chroot' => public_path(),
+                    ]);
 
                     $this->record->increment('print_count');
 

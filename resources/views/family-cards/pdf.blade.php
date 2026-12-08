@@ -360,29 +360,6 @@
             background: #f8fafc;
         }
 
-        .member-photo {
-            width: 6.5mm;
-            height: 8mm;
-            object-fit: cover;
-            border-radius: 0.8mm;
-            border: 1px solid #cbd5e1;
-            display: block;
-            margin: 0 auto;
-        }
-
-        .member-photo-empty {
-            width: 6.5mm;
-            height: 8mm;
-            border: 1px dashed #cbd5e1;
-            border-radius: 0.8mm;
-            text-align: center;
-            line-height: 8mm;
-            font-size: 6.5px;
-            color: #64748b;
-            background: #f1f5f9;
-            margin: 0 auto;
-        }
-
         .empty-members {
             background: #ffffff;
             border: 1px dashed #cbd5e1;
@@ -633,7 +610,6 @@
 
     $membersSectionTitle = $shapeArabic('بيانات أفراد الأسرة المسجلين');
     $colIndexLabel = $shapeArabic('م');
-    $colPhotoLabel = $shapeArabic('الصورة');
     $colNameLabel = $shapeArabic('الاسم الكامل');
     $colRelationLabel = $shapeArabic('صلة القرابة');
     $colGenderLabel = $shapeArabic('الجنس');
@@ -643,7 +619,7 @@
     $note1 = $shapeArabic('البطاقة وثيقة رسمية يجب المحافظة عليها');
     $note2 = $shapeArabic('عند الفقدان أو التلف يجب إبلاغ الأحوال المدنية');
 
-    $formattedMembers = $membersCollection->values()->map(function ($member, $idx) use ($buildFullName, $shapeArabic, $translateRelation, $formatDate, $toDataUri, $defaultPhotoData) {
+    $formattedMembers = $membersCollection->values()->map(function ($member, $idx) use ($buildFullName, $shapeArabic, $translateRelation, $formatDate) {
         $memberCitizen = $member->citizen ?? $member;
         $nameRaw = $buildFullName($memberCitizen) ?: ($member->name ?? '-');
         $relationRaw = $member->relationship ?? $member->relation ?? null;
@@ -661,15 +637,8 @@
             default => filled($genderRaw) ? $shapeArabic($genderRaw) : '-',
         };
 
-        $memberPhotoField = $memberCitizen?->photo ?? $member->photo ?? null;
-        $memberPhotoPath = $memberPhotoField
-            ? storage_path('app/public/' . $memberPhotoField)
-            : null;
-        $memberPhotoData = $toDataUri($memberPhotoPath) ?? $defaultPhotoData;
-
         return [
             'index' => $idx + 1,
-            'photo' => $memberPhotoData,
             'name' => $shapeArabic($nameRaw),
             'relation' => $shapeArabic($relationArabic),
             'gender' => $genderFormatted,
@@ -788,11 +757,10 @@
                         <table class="members-table">
                             <thead>
                             <tr>
-                                <th class="col-center" style="width: 17%;">{{ $colBirthDateLabel }}</th>
-                                <th class="col-center" style="width: 11%;">{{ $colGenderLabel }}</th>
-                                <th class="col-center" style="width: 18%;">{{ $colRelationLabel }}</th>
-                                <th style="width: 38%;">{{ $colNameLabel }}</th>
-                                <th class="col-center" style="width: 10%;">{{ $colPhotoLabel }}</th>
+                                <th class="col-center" style="width: 18%;">{{ $colBirthDateLabel }}</th>
+                                <th class="col-center" style="width: 12%;">{{ $colGenderLabel }}</th>
+                                <th class="col-center" style="width: 20%;">{{ $colRelationLabel }}</th>
+                                <th style="width: 44%;">{{ $colNameLabel }}</th>
                                 <th class="col-center" style="width: 6%;">{{ $colIndexLabel }}</th>
                             </tr>
                             </thead>
@@ -803,13 +771,6 @@
                                     <td class="col-center">{{ $memberItem['gender'] }}</td>
                                     <td class="col-center">{{ $memberItem['relation'] }}</td>
                                     <td>{{ $memberItem['name'] }}</td>
-                                    <td class="col-center">
-                                        @if ($memberItem['photo'])
-                                            <img src="{{ $memberItem['photo'] }}" class="member-photo" alt="Photo">
-                                        @else
-                                            <div class="member-photo-empty">-</div>
-                                        @endif
-                                    </td>
                                     <td class="col-center">{{ $memberItem['index'] }}</td>
                                 </tr>
                             @endforeach

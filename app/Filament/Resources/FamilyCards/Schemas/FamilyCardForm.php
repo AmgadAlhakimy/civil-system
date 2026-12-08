@@ -28,22 +28,21 @@ class FamilyCardForm
                             ->columns(fn (string $operation): int => $operation === 'edit' ? 3 : 2)
                             ->schema([
 
+
                                 Select::make('head_id')
                                     ->label('رب الأسرة')
                                     ->relationship(
                                         name: 'head',
                                         titleAttribute: 'first_name',
                                         modifyQueryUsing: function ($query, $record = null) {
-                                            $query->orderBy('first_name')
+                                            $query->where('gender', 'male')
+                                                ->orderBy('first_name')
                                                 ->orderBy('father_name')
                                                 ->orderBy('middle_name')
                                                 ->orderBy('last_name');
 
                                             if (! $record) {
-                                                $query->where(
-                                                    'verification_status',
-                                                    'approved'
-                                                );
+                                                $query->where('verification_status', 'approved');
                                             }
 
                                             return $query;
@@ -55,17 +54,47 @@ class FamilyCardForm
                                             $record->father_name,
                                             $record->middle_name,
                                             $record->last_name,
-                                        ])
-                                            ->filter()
-                                            ->join(' ')
+                                        ])->filter()->join(' ')
                                     )
-                                    ->searchable([
-                                        'first_name',
-                                        'father_name',
-                                        'middle_name',
-                                        'last_name',
-                                    ])
-                                    ->searchPrompt('ابحث باسم المواطن')
+                                    ->searchable()
+                                    ->getSearchResultsUsing(function (string $search) {
+                                        $searchTerms = preg_split(
+                                            '/\s+/u',
+                                            trim($search),
+                                            -1,
+                                            PREG_SPLIT_NO_EMPTY
+                                        );
+
+                                        return Citizen::query()
+                                            ->where('gender', 'male')
+                                            ->where('verification_status', 'approved')
+                                            ->where(function ($query) use ($searchTerms) {
+                                                foreach ($searchTerms as $term) {
+                                                    $query->where(function ($subQuery) use ($term) {
+                                                        $subQuery->where('first_name', 'like', "%{$term}%")
+                                                            ->orWhere('father_name', 'like', "%{$term}%")
+                                                            ->orWhere('middle_name', 'like', "%{$term}%")
+                                                            ->orWhere('last_name', 'like', "%{$term}%");
+                                                    });
+                                                }
+                                            })
+                                            ->orderBy('first_name')
+                                            ->orderBy('father_name')
+                                            ->orderBy('middle_name')
+                                            ->orderBy('last_name')
+                                            ->limit(50)
+                                            ->get()
+                                            ->mapWithKeys(fn ($citizen) => [
+                                                $citizen->id => collect([
+                                                    $citizen->first_name,
+                                                    $citizen->father_name,
+                                                    $citizen->middle_name,
+                                                    $citizen->last_name,
+                                                ])->filter()->join(' '),
+                                            ])
+                                            ->toArray();
+                                    })
+                                    ->searchPrompt('ابحث بالاسم الكامل لرب الأسرة')
                                     ->searchDebounce(500)
                                     ->optionsLimit(50)
                                     ->required()
@@ -77,6 +106,8 @@ class FamilyCardForm
                                     ->validationMessages([
                                         'required' => 'يرجى اختيار رب الأسرة',
                                     ]),
+
+
                                 Select::make('branch_id')
                                     ->label('جهة الإصدار')
                                     ->relationship(

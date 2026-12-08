@@ -143,6 +143,7 @@ class ViewBirthCertificate extends ViewRecord
                         'child',
                         'father',
                         'mother',
+                        'branch',
                         'issuedBy',
                         'approvedBy',
                     ]);
@@ -152,7 +153,11 @@ class ViewBirthCertificate extends ViewRecord
                         [
                             'birthCertificate' => $this->record,
                         ]
-                    );
+                    )->setOptions([
+                        'isRemoteEnabled' => false,
+                        'isFontSubsettingEnabled' => false,
+                        'chroot' => public_path(),
+                    ]);
 
                     $this->record->increment('print_count');
 
