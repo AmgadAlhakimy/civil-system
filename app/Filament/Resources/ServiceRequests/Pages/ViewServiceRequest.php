@@ -99,6 +99,8 @@ class ViewServiceRequest extends ViewRecord
                 ->requiresConfirmation()
                 ->modalHeading('بدء مراجعة الطلب')
                 ->modalDescription('سيتم تسجيل بدء المراجعة باسم الموظف الحالي ونقل الطلب إلى حالة قيد المراجعة.')
+                ->modalSubmitActionLabel('موافق')
+                ->modalCancelActionLabel('إلغاء')
                 ->visible(fn (ServiceRequest $record): bool =>
                     $record->status === 'pending'
                     && (auth()->user()?->can('service_requests.approve') ?? false)
@@ -132,25 +134,20 @@ class ViewServiceRequest extends ViewRecord
                 ->label('اعتماد الطلب')
                 ->icon('heroicon-o-check-circle')
                 ->color('success')
-                ->modalHeading('اعتماد الطلب بعد مراجعة المستندات')
-                ->modalDescription('تأكد من مراجعة جميع المرفقات والبيانات قبل الاعتماد.')
-                ->modalSubmitActionLabel('تأكيد الاعتماد')
-                ->form([
-                    Textarea::make('notes')
-                        ->label('ملاحظات المراجع')
-                        ->rows(3)
-                        ->maxLength(1000)
-                        ->placeholder('ملاحظات اختيارية حول نتيجة المراجعة...'),
-                ])
+                ->requiresConfirmation()
+                ->modalHeading('اعتماد الطلب')
+                ->modalDescription('هل أنت متأكد من اعتماد هذا الطلب بعد مراجعة جميع المستندات والبيانات؟')
+                ->modalSubmitActionLabel('موافق')
+                ->modalCancelActionLabel('إلغاء')
                 ->visible(fn (ServiceRequest $record): bool =>
                     in_array($record->status, ['pending', 'processing'], true)
                     && (auth()->user()?->can('service_requests.approve') ?? false)
                 )
-                ->action(function (ServiceRequest $record, array $data): void {
+                ->action(function (ServiceRequest $record): void {
                     $result = app(ApproveRequestService::class)->approve(
                         $record,
                         auth()->user(),
-                        $data['notes'] ?? null,
+                        null,
                     );
 
                     if ($result['success']) {
